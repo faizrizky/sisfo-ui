@@ -7,8 +7,8 @@
   "types": "dist/index.d.ts",
   "type": "module",
   "scripts": {
-    "dev": "NODE_ENV=development tsup --watch",
-    "build": "rimraf dist && NODE_ENV=production tsup",
+    "dev": "tsup --watch",
+    "build": "rimraf dist && tsup --minify",
     "bump": "pnpm version patch",
     "format": "pnpm exec eslint \"src\" --ext .ts,.tsx --fix && pnpm exec prettier \"src/**/*.{ts,tsx}\" --write",
     "update": "pnpm exec ncu -i",

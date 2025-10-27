@@ -2,10 +2,10 @@
   "name": "sisfo-remake",
   "version": "0.1.0",
   "scripts": {
-    "dev": "pnpm --filter \"@sisfo-remake/ui\" dev & pnpm --filter \"@sisfo-remake/next\" dev",
-    "build": "pnpm --filter \"@sisfo-remake/ui\" build && pnpm --filter \"@sisfo-remake/next\" build",
-    "bump": "pnpm version patch & pnpm --filter \"@sisfo-remake/ui\" bump & pnpm --filter \"@sisfo-remake/next\" bump",
-    "format": "pnpm --filter \"@sisfo-remake/ui\" format && pnpm --filter \"@sisfo-remake/next\" format",
+    "dev": "pnpm -r --parallel run dev",
+    "build": "pnpm -r --parallel run build",
+    "bump": "pnpm version patch && pnpm -r --parallel run bump",
+    "format": "pnpm -r --parallel run format",
     "update": "pnpm outdated -r "
   }
 }

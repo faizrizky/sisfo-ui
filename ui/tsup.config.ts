@@ -1,8 +1,5 @@
 import { defineConfig } from 'tsup'
 
-// eslint-disable-next-line no-undef
-const isProd = process.env.NODE_ENV === 'production'
-
 export default defineConfig({
   entry: ['src/**/*.{ts,tsx}'],
   format: ['esm', 'cjs'],
@@ -11,7 +8,6 @@ export default defineConfig({
   sourcemap: true,
   clean: false,
   outDir: 'dist',
-  minify: isProd,
   treeshake: false,
   // @ts-expect-error Preserve module still work
   preserveModules: true,
