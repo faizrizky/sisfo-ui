@@ -10,6 +10,7 @@
     "dev": "tsup --watch",
     "build": "rimraf dist && tsup --minify",
     "bump": "pnpm version patch",
+    "lint": "pnpm exec tsc --noEmitOnError",
     "format": "pnpm exec eslint \"src\" --ext .ts,.tsx --fix && pnpm exec prettier \"src/**/*.{ts,tsx}\" --write",
     "update": "pnpm exec ncu -i",
     "tailwind": "pnpm dlx @tailwindcss/cli --input src/globals.css --output dist/globals.css --minify"
@@ -68,6 +69,7 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^16.4.0",
     "npm-check-updates": "^19.1.1",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "^0.7.1",

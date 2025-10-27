@@ -1,10 +1,11 @@
 import js from '@eslint/js'
+import globals from 'globals'
 import tsParser from '@typescript-eslint/parser'
 import tsPlugin from '@typescript-eslint/eslint-plugin'
 import importPlugin from 'eslint-plugin-import'
+import jsxA11y from 'eslint-plugin-jsx-a11y'
 import reactPlugin from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
-import jsxA11y from 'eslint-plugin-jsx-a11y'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { preferDefaultAsNamed, preferNamedExportRule } from './rules/index.mjs'
@@ -41,8 +42,8 @@ export default [
       globals: {
         React: 'readonly',
         JSX: 'readonly',
-        window: 'readonly',
-        document: 'readonly',
+        ...globals.browser,
+        ...globals.node,
       },
     },
     plugins: {

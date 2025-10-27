@@ -1,4 +1,5 @@
 import js from '@eslint/js'
+import globals from 'globals'
 import tsParser from '@typescript-eslint/parser'
 import tsPlugin from '@typescript-eslint/eslint-plugin'
 import importPlugin from 'eslint-plugin-import'
@@ -18,15 +19,7 @@ export default [
   // 1. Ignores
   // =======================================================
   {
-    ignores: [
-      'node_modules/**',
-      '.next/**',
-      'out/**',
-      'build/**',
-      'rules/**',
-      'next-env.d.ts',
-      'eslint.config.{js,ts,mjs}',
-    ],
+    ignores: ['node_modules/**', 'dist/**', '.next/**', 'rules/**', 'eslint.config.{js,ts,mjs}'],
   },
 
   // =======================================================
@@ -50,8 +43,8 @@ export default [
       globals: {
         React: 'readonly',
         JSX: 'readonly',
-        window: 'readonly',
-        document: 'readonly',
+        ...globals.browser,
+        ...globals.node,
       },
     },
     plugins: {
@@ -88,8 +81,6 @@ export default [
     // 4. Rules
     // =======================================================
     rules: {
-      ...pluginNext.configs.recommended.rules,
-      ...pluginNext.configs['core-web-vitals'].rules,
       ...tsPlugin.configs['recommended-type-checked'].rules,
       ...tsPlugin.configs['stylistic-type-checked'].rules,
 
@@ -112,7 +103,7 @@ export default [
             { pattern: 'react-dom', group: 'external', position: 'before' },
             { pattern: 'next/**', group: 'external', position: 'before' },
             { pattern: '@radix-ui/**', group: 'external', position: 'before' },
-            { pattern: '$/**', group: 'internal', position: 'after' },
+            { pattern: '@/**', group: 'internal', position: 'after' },
           ],
           alphabetize: { order: 'desc', caseInsensitive: true },
           pathGroupsExcludedImportTypes: ['type'],

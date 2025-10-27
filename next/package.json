@@ -7,6 +7,7 @@
     "dev": "next dev --turbopack",
     "build": "rimraf .next && next build --turbopack",
     "bump": "pnpm version patch",
+    "lint": "pnpm exec tsc --noEmitOnError",
     "format": "pnpm exec eslint \".\" --ext .ts,.tsx --fix && pnpm exec prettier \"**/*.{ts,tsx}\" --write",
     "update": "pnpm exec ncu -i",
     "start": "next start"
@@ -38,6 +39,8 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^16.4.0",
+    "npm-check-updates": "^19.1.1",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "^0.7.1",
     "rimraf": "^6.0.1",
