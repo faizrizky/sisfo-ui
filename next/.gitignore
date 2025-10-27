@@ -19,10 +19,10 @@
 
 # production
 /build
-/dist
 
 # misc
 .DS_Store
+.npmrc
 *.pem
 
 # debug
