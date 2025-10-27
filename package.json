@@ -6,6 +6,10 @@
     "build": "pnpm -r --parallel run build",
     "bump": "pnpm version patch && pnpm -r --parallel run bump",
     "format": "pnpm -r --parallel run format",
+    "prepare": "husky",
     "update": "pnpm outdated -r "
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
   }
 }

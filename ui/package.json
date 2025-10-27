@@ -30,7 +30,7 @@
   "license": "ISC",
   "publishConfig": {
     "access": "restricted",
-    "registry": "https://npm.pkg.github.com/"
+    "registry": "https://git.falahtech.com/api/v4/packages/npm/"
   },
   "peerDependencies": {
     "next": ">=15.0.0",
