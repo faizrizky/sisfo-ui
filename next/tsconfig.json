@@ -24,12 +24,8 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "$/*": [
-        "./*"
-      ],
-      "@sisfo-remake/ui/*": [
-        "../ui/dist/*"
-      ]
+      "@/*": ["./*"],
+      "@sisfo-remake/ui/*": ["../ui/dist/*"]
     }
   },
   "include": [

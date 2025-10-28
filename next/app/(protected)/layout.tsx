@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import { default as Link } from 'next/link'
 import { BookOpen, DraftingCompass } from 'lucide-react'
 import { SidebarLayout } from '@sisfo-remake/ui/sidebar'
-import { cn } from '$/lib/utils'
+import { cn } from '@/lib/utils'
 
 export default function ClientWrapper({ children }: React.PropsWithChildren) {
   const pathname = usePathname()
