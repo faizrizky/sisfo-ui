@@ -126,7 +126,7 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
       <SidebarMenuButton
         suppressHydrationWarning
         key={itemPath}
-        isActive={fullPath === path}
+        isActive={fullPath === path || path.startsWith(fullPath)}
         tabIndex={fullPath === path ? -1 : void 0}
         tooltip={aliases}
         onClick={() => onClickHandler(fullPath, newTab)}
