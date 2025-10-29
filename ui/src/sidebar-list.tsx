@@ -102,7 +102,7 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
               </SidebarMenuButton>
             </AccordionTrigger>
             <AccordionContent
-              className='pl-7 *:mt-0.5 group-data-[state=collapsed]:invisible in-data-[has-valid-root-path="true"]:hidden'
+              className='pl-7 *:mt-0.5 group-data-[state=collapsed]:hidden in-data-[has-valid-root-path="true"]:hidden'
               data-has-valid-root-path={!hasChild && !!itemPath}
               suppressHydrationWarning
             >
