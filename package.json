@@ -1,6 +1,6 @@
 {
   "name": "sisfo-remake",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "scripts": {
     "dev": "concurrently \"pnpm --filter \"@sisfo-remake/ui\" dev\" \"pnpm --filter \"@sisfo-remake/next\" dev\"",
     "build": "concurrently \"pnpm --filter \"@sisfo-remake/ui\" build\" \"pnpm --filter \"@sisfo-remake/next\" build\"",
@@ -8,7 +8,8 @@
     "lint": "concurrently \"pnpm --filter \"@sisfo-remake/ui\" lint\" \"pnpm --filter \"@sisfo-remake/next\" lint\"",
     "format": "concurrently \"pnpm --filter \"@sisfo-remake/ui\" format\" \"pnpm --filter \"@sisfo-remake/next\" format\"",
     "prepare": "husky",
-    "update": "pnpm outdated -r "
+    "update:check": "pnpm outdated -r",
+    "update:install": "pnpm up --latest -r"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
