@@ -1,59 +1,24 @@
-'use client'
-
-import { TableView } from '@sisfo-remake/ui/table-view'
 import { Container } from '@sisfo-remake/ui/container'
-import { studentProfileColumn } from '@/columns/student-profile'
+import { default as TableClient } from '@/app/(protected)/components/table/client'
+import { getStudents } from '@/actions/student'
 
-export default function TablePage() {
+interface NextPagination<P = object, S = object> {
+  params: Promise<P>
+  searchParams: Promise<
+    S & {
+      page?: string
+      limit?: string
+    }
+  >
+}
+
+export default async function TablePage(props: NextPagination) {
+  const searchParams = await props.searchParams
+  const { items: students, pagination } = await getStudents({ pagination: searchParams })
+
   return (
     <Container>
-      <TableView
-        columns={studentProfileColumn}
-        data={[
-          {
-            id: '1',
-            name: 'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Maxime eum minus cumque facere',
-            type: 'Nasional',
-            category: '-',
-            updatedBy: 'admin1',
-            profileStatus: 'Terverifikasi',
-          },
-          {
-            id: '2',
-            name: 'Lorem ipsum D. S.',
-            type: 'Nasional',
-            category: '-',
-            updatedBy: 'admin1',
-            profileStatus: 'Terverifikasi',
-          },
-          {
-            id: '3',
-            name: 'Lorem ipsum D. S.',
-            type: 'Nasional',
-            category: '-',
-            updatedBy: 'admin1',
-            profileStatus: 'Terverifikasi',
-          },
-          {
-            id: '4',
-            name: 'Lorem ipsum D. S.',
-            type: 'Nasional',
-            category: '-',
-            updatedBy: 'admin1',
-            profileStatus: 'Terverifikasi',
-          },
-          {
-            id: '5',
-            name: 'Lorem ipsum D. S.',
-            type: 'Nasional',
-            category: '-',
-            updatedBy: 'admin1',
-            profileStatus: 'Terverifikasi',
-          },
-        ]}
-      >
-        {/*  */}
-      </TableView>
+      <TableClient {...{ students, pagination }} />
     </Container>
   )
 }
