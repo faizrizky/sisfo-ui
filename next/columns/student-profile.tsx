@@ -3,7 +3,7 @@ import type { StudentProfile } from '@/feat/student/type'
 
 const StudentProfileStatuses: React.FC<CellContext<StudentProfile, unknown>> = ({ row }) => {
   return (
-    <span className='bg-primary text-primary-foreground rounded px-2 py-1'>
+    <span className='bg-primary text-primary-foreground rounded px-2 py-1 whitespace-nowrap'>
       {row.original.profileStatus}
     </span>
   )

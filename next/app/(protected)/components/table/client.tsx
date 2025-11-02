@@ -1,20 +1,16 @@
 'use client'
 
-import type { Pagination } from '@/types'
-import type { default as DUMMY } from '@/dummy.json'
+import type { TableResponse } from '@/types'
+import type { StudentProfile } from '@/feat/student/type'
 import { TableView } from '@sisfo-remake/ui/table-view'
 import { studentProfileColumn } from '@/columns/student-profile'
 
-export default function TableClient({
-  students,
-  pagination,
-}: {
-  students: (typeof DUMMY)['students']
-  pagination: Pagination
-}) {
+export function TableClient({ data, ...pagination }: TableResponse<StudentProfile[]>) {
   return (
-    <TableView columns={studentProfileColumn} data={students} pagination={pagination}>
-      {/*  */}
-    </TableView>
+    <TableView
+      {...{ data, pagination }}
+      columns={studentProfileColumn}
+      searchProps={{ placeholder: 'Cari Nama' }}
+    />
   )
 }

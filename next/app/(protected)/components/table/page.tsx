@@ -1,24 +1,20 @@
+import type { Pagination } from '@/types'
 import { Container } from '@sisfo-remake/ui/container'
-import { default as TableClient } from '@/app/(protected)/components/table/client'
+import { TableClient } from '@/app/(protected)/components/table/client'
 import { getStudents } from '@/actions/student'
 
 interface NextPagination<P = object, S = object> {
   params: Promise<P>
-  searchParams: Promise<
-    S & {
-      page?: string
-      limit?: string
-    }
-  >
+  searchParams: Promise<S & Pagination>
 }
 
 export default async function TablePage(props: NextPagination) {
   const searchParams = await props.searchParams
-  const { items: students, pagination } = await getStudents({ pagination: searchParams })
+  const getStudentTable = await getStudents(searchParams)
 
   return (
     <Container>
-      <TableClient {...{ students, pagination }} />
+      <TableClient {...getStudentTable} />
     </Container>
   )
 }

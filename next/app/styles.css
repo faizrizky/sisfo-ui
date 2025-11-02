@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --primary: green;
+  --primary: oklch(55.124% 0.19438 257.702);
   --primary-foreground: white;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -121,4 +121,18 @@
   body {
     @apply bg-secondary text-foreground;
   }
+}
+
+/* Custom */
+/* For Chrome, Safari, Edge, and Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* For Firefox */
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: none;
 }

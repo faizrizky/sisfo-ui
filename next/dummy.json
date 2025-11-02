@@ -1,44 +1,44 @@
 {
   "students": [
     {
-      "id": "1",
-      "name": "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Maxime eum minus cumque facere",
+      "id": 1,
+      "name": "Rafa Rahmandika",
       "type": "Nasional",
-      "category": "-",
-      "updatedBy": "admin1",
+      "category": "Teknologi",
+      "updatedBy": "admin_joko",
       "profileStatus": "Terverifikasi"
     },
     {
-      "id": "2",
-      "name": "Lorem ipsum D. S.",
+      "id": 2,
+      "name": "Fitriani Zahra",
+      "type": "International",
+      "category": "Sains",
+      "updatedBy": "rahmandika_r",
+      "profileStatus": "Telah diajukan"
+    },
+    {
+      "id": 3,
+      "name": "Muhammad Aditiya Pratama",
       "type": "Nasional",
-      "category": "-",
-      "updatedBy": "admin1",
+      "category": "Bahasa",
+      "updatedBy": "fitrah_dev",
+      "profileStatus": "Draft"
+    },
+    {
+      "id": 4,
+      "name": "Cindy Lestari",
+      "type": "International",
+      "category": "Bisnis",
+      "updatedBy": "staff_admin",
       "profileStatus": "Terverifikasi"
     },
     {
-      "id": "3",
-      "name": "Lorem ipsum D. S.",
+      "id": 5,
+      "name": "Bima Saputra",
       "type": "Nasional",
-      "category": "-",
-      "updatedBy": "admin1",
-      "profileStatus": "Terverifikasi"
-    },
-    {
-      "id": "4",
-      "name": "Lorem ipsum D. S.",
-      "type": "Nasional",
-      "category": "-",
-      "updatedBy": "admin1",
-      "profileStatus": "Terverifikasi"
-    },
-    {
-      "id": "5",
-      "name": "Lorem ipsum D. S.",
-      "type": "Nasional",
-      "category": "-",
-      "updatedBy": "admin1",
-      "profileStatus": "Terverifikasi"
+      "category": "Desain",
+      "updatedBy": "admin_joko",
+      "profileStatus": "Telah diajukan"
     }
   ]
 }

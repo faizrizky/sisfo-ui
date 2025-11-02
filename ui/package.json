@@ -12,7 +12,7 @@
     "bump": "pnpm version patch",
     "lint": "pnpm exec tsc --noEmitOnError",
     "format": "pnpm exec eslint \"src\" --ext .ts,.tsx --fix && pnpm exec prettier \"src/**/*.{ts,tsx}\" --write",
-    "tailwind": "pnpm dlx @tailwindcss/cli --input src/globals.css --output dist/globals.css --minify"
+    "docs": "pnpm exec typedoc --entryPointStrategy Expand src"
   },
   "files": [
     "dist",
@@ -75,6 +75,7 @@
     "rimraf": "^6.0.1",
     "tailwindcss": "4.1.16",
     "tsup": "^8.5.0",
+    "typedoc": "^0.28.14",
     "typescript": "^5.9.3"
   }
 }
