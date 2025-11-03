@@ -1,0 +1,44 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Rafa Rahmandika",
+      "type": "Nasional",
+      "category": "Teknologi",
+      "updatedBy": "admin_joko",
+      "profileStatus": "Terverifikasi"
+    },
+    {
+      "id": 2,
+      "name": "Fitriani Zahra",
+      "type": "International",
+      "category": "Sains",
+      "updatedBy": "rahmandika_r",
+      "profileStatus": "Telah diajukan"
+    },
+    {
+      "id": 3,
+      "name": "Muhammad Aditiya Pratama",
+      "type": "Nasional",
+      "category": "Bahasa",
+      "updatedBy": "fitrah_dev",
+      "profileStatus": "Draft"
+    },
+    {
+      "id": 4,
+      "name": "Cindy Lestari",
+      "type": "International",
+      "category": "Bisnis",
+      "updatedBy": "staff_admin",
+      "profileStatus": "Terverifikasi"
+    },
+    {
+      "id": 5,
+      "name": "Bima Saputra",
+      "type": "Nasional",
+      "category": "Desain",
+      "updatedBy": "admin_joko",
+      "profileStatus": "Telah diajukan"
+    }
+  ]
+}

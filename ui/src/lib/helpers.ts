@@ -1,4 +1,4 @@
-import type { SidebarLayoutOption } from '@/sidebar-layout' // Adjust path if needed
+import type { SidebarLayoutOption } from '@/sidebar-layout'
 import { joinPaths } from '@/lib/utils'
 
 function collectOpenAccordions(navs: SidebarLayoutOption[], currentPath: string): string[] {
