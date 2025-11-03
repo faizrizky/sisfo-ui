@@ -92,13 +92,19 @@ interface TableViewProps<TData, TValue> extends TableViewOptions {
   totalKey?: string
   /**
    * Query string replacement for total page
-   * @default 'total'
+   * @default 'totalPages'
    */
   totalPagesKey?: string
+  /**
+   * Query string replacement for search
+   * @default 'q'
+   */
+  qKey?: string
 }
 
 interface TableViewPaginationInputProps
-  extends Pick<TableViewOptions, 'scroll' | 'keepInputFocus'> {
+  extends Pick<TableViewOptions, 'scroll' | 'keepInputFocus'>,
+    Pick<TableViewProps<unknown, unknown>, 'pageKey'> {
   page: number
   totalPages: number
 }
@@ -128,6 +134,8 @@ function TableViewTooltip({
   tooltipOnOverflow = false,
   ...props
 }: TableViewTooltipProps) {
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
   /**
    * State to control whether the tooltip should be shown.
    * We default to false to prevent a "flash" of the tooltip
@@ -197,6 +205,13 @@ function TableViewTooltip({
     }
   }, [tooltipOnOverflow, targetRef, children]) // Re-run if prop changes or content changes
 
+  useEffect(() => {
+    // Cleanup after params or search params change
+    return () => {
+      onOpenChange(false)
+    }
+  }, [pathname, searchParams])
+
   return (
     <Tooltip
       open={open}
@@ -227,6 +242,7 @@ function TableViewTooltip({
 function TableViewPaginationInput({
   page,
   totalPages,
+  pageKey = '',
   scroll,
   keepInputFocus,
 }: TableViewPaginationInputProps) {
@@ -260,7 +276,7 @@ function TableViewPaginationInput({
           qstring(pathname, {
             // Merge existing search params with the new 'page' value
             ...Object.fromEntries(searchParams),
-            page: selectedPage,
+            [pageKey]: selectedPage,
           }),
           { scroll }
         )
@@ -288,13 +304,14 @@ function TableViewSearchBar({
   searchProps,
   scroll,
   keepInputFocus,
-  pageKey,
+  pageKey = '',
+  qKey = '',
 }: Pick<
   TableViewProps<unknown, unknown>,
-  'searchIcon' | 'searchProps' | 'scroll' | 'keepInputFocus' | 'pageKey'
+  'searchIcon' | 'searchProps' | 'scroll' | 'keepInputFocus' | 'pageKey' | 'qKey'
 >) {
   const searchParams = useSearchParams()
-  const query = searchParams.get('q') ?? ''
+  const query = searchParams.get(qKey ?? '') ?? ''
   const router = useRouter()
   const pathname = usePathname()
   const [search, setSearch] = useState(query)
@@ -309,12 +326,12 @@ function TableViewSearchBar({
         e.preventDefault()
 
         const text = search.trim()
-        const payload = {
+        const payload: Record<string, string> = {
           ...omit(Object.fromEntries(searchParams), [pageKey ?? '']),
-          q: text,
+          [qKey]: text,
         }
 
-        if (payload.q === query) {
+        if (payload.qKey === query) {
           return
         }
 
@@ -322,14 +339,15 @@ function TableViewSearchBar({
           document.activeElement.blur()
         }
 
-        router.push(qstring(pathname, !text && query ? omit(payload, ['q']) : payload), { scroll })
+        router.push(qstring(pathname, !text && qKey ? omit(payload, [qKey]) : payload), {
+          scroll,
+        })
       }}
     >
       <Input
         {...searchProps}
         name='table-search'
         data-slot='table-search-input'
-        // className={cn('w-full max-w-[254px] grow', searchProps?.className)}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         autoComplete={searchProps?.autoComplete ?? 'off'}
@@ -357,6 +375,7 @@ function TableView<TData, TValue>({
   perPageKey = 'perPage',
   totalKey = 'total',
   totalPagesKey = 'totalPages',
+  qKey = 'q',
   scroll = false,
   keepInputFocus = false,
   paginationDataText = '',
@@ -404,7 +423,9 @@ function TableView<TData, TValue>({
         <div className='flex grow justify-end'>
           {beforeSearchBar}
           {!!Object.keys(searchProps).length && (
-            <TableViewSearchBar {...{ pageKey, searchIcon, searchProps, scroll, keepInputFocus }} />
+            <TableViewSearchBar
+              {...{ pageKey, qKey, searchIcon, searchProps, scroll, keepInputFocus }}
+            />
           )}
         </div>
       </div>
@@ -498,7 +519,7 @@ function TableView<TData, TValue>({
                   router.push(
                     qstring(pathname, {
                       ...Object.fromEntries(searchParams),
-                      page: page - 1,
+                      [pageKey]: page - 1,
                     }),
                     { scroll }
                   )
@@ -507,7 +528,9 @@ function TableView<TData, TValue>({
                 <ChevronLeft />
               </Button>
               <div className='flex flex-nowrap items-center gap-3'>
-                <TableViewPaginationInput {...{ page, totalPages, scroll, keepInputFocus }} />
+                <TableViewPaginationInput
+                  {...{ page, totalPages, pageKey, scroll, keepInputFocus }}
+                />
                 <div className='whitespace-nowrap opacity-60'>dari {totalPages}</div>
               </div>
               {/* Next Page Button */}
@@ -519,7 +542,7 @@ function TableView<TData, TValue>({
                   router.push(
                     qstring(pathname, {
                       ...Object.fromEntries(searchParams),
-                      page: page + 1,
+                      [pageKey]: page + 1,
                     }),
                     { scroll }
                   )
