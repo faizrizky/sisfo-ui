@@ -298,7 +298,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<'main'>) {
     <main
       data-slot='sidebar-inset'
       className={cn(
-        'bg-secondary relative flex w-full flex-1 flex-col',
+        'bg-secondary relative flex w-full flex-1 flex-col overflow-hidden',
         'md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2',
         className
       )}
@@ -547,56 +547,6 @@ function SidebarMenuButton({
   )
 }
 
-// function SidebarMenuButton({
-//   asChild = false,
-//   isActive = false,
-//   variant = 'default',
-//   size = 'default',
-//   tooltip,
-//   className,
-//   ...props
-// }: React.ComponentProps<'button'> & {
-//   asChild?: boolean
-//   isActive?: boolean
-//   tooltip?: string | React.ComponentProps<typeof TooltipContent>
-// } & VariantProps<typeof sidebarMenuButtonVariants>) {
-//   const Comp = asChild ? Slot : 'button'
-//   const { isMobile, state } = useSidebar()
-
-//   const button = (
-//     <Comp
-//       data-slot='sidebar-menu-button'
-//       data-sidebar='menu-button'
-//       data-size={size}
-//       data-active={isActive}
-//       className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
-//       {...props}
-//     />
-//   )
-
-//   if (!tooltip) {
-//     return button
-//   }
-
-//   if (typeof tooltip === 'string') {
-//     tooltip = {
-//       children: tooltip,
-//     }
-//   }
-
-//   return (
-//     <Tooltip>
-//       <TooltipTrigger asChild>{button}</TooltipTrigger>
-//       <TooltipContent
-//         side='right'
-//         align='center'
-//         hidden={state !== 'collapsed' || isMobile}
-//         {...tooltip}
-//       />
-//     </Tooltip>
-//   )
-// }
-
 function SidebarMenuAction({
   className,
   asChild = false,
@@ -738,6 +688,8 @@ function SidebarMenuSubButton({
     />
   )
 }
+
+export type { SidebarContextProps }
 
 export {
   Sidebar,
