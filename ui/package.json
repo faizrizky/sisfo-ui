@@ -1,6 +1,6 @@
 {
   "name": "@sisfo-remake/ui",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "A UI component library for Sisfo (Remake) applications.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -12,7 +12,7 @@
     "bump": "pnpm version patch",
     "lint": "pnpm exec tsc --noEmitOnError",
     "format": "pnpm exec eslint \"src\" --ext .ts,.tsx --fix && pnpm exec prettier \"src/**/*.{ts,tsx}\" --write",
-    "tailwind": "pnpm dlx @tailwindcss/cli --input src/globals.css --output dist/globals.css --minify"
+    "docs": "pnpm exec typedoc --entryPointStrategy Expand src"
   },
   "files": [
     "dist",
@@ -46,6 +46,7 @@
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-switch": "^1.2.6",
     "@radix-ui/react-tooltip": "^1.2.8",
+    "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.548.0",
@@ -74,6 +75,7 @@
     "rimraf": "^6.0.1",
     "tailwindcss": "4.1.16",
     "tsup": "^8.5.0",
+    "typedoc": "^0.28.14",
     "typescript": "^5.9.3"
   }
 }

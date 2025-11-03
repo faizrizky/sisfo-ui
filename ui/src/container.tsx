@@ -7,7 +7,7 @@ import { Slot } from '@radix-ui/react-slot'
 import { cn } from '@/lib/utils'
 import { Breadcrumbs, BreadcrumbsLinked } from '@/breadcrumbs'
 
-interface ContainerProps extends React.ComponentPropsWithRef<'div'> {
+interface ContainerProps {
   headline?: React.ReactNode
   afterWrapper?: React.ReactNode
   beforeWrapper?: React.ReactNode
@@ -24,7 +24,7 @@ function Container({
   headerProps,
   wrapperProps,
   ...containerProps
-}: ContainerProps) {
+}: ContainerProps & React.ComponentPropsWithRef<'div'>) {
   const pathname = usePathname()
   const path = pathname.replace(/\/\//g, '/').split('/').filter(Boolean)
   const Headline = isValidElement(headline) ? Slot : 'h2'
@@ -38,7 +38,7 @@ function Container({
     <div
       {...containerProps}
       data-slot='container'
-      className={cn('mx-7 mt-7 flex flex-col gap-6 md:mx-10 md:mt-10', containerProps?.className)}
+      className={cn('mx-7 my-7 flex flex-col gap-6 md:mx-10 md:mt-10', containerProps?.className)}
     >
       <header
         {...headerProps}
