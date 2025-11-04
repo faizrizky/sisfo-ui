@@ -3,15 +3,65 @@
 import type { ColumnDef, TableOptions } from '@tanstack/react-table'
 import { useEffect, useRef, useState } from 'react'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/tooltip'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/table'
+import { Popover, PopoverContent, PopoverTrigger } from '@/popover'
 import { cn, omit, qstring } from '@/lib/utils'
 import { Input } from '@/input'
+import { Combobox } from '@/combobox'
 import { Button } from '@/button'
 
+// --- Default Configuration ---
+
+const DEFAULT_CONFIG = {
+  TOOLTIP_CELL_IDS: ['name'],
+  PAGINATION_TEXT: `Menampilkan %x hingga %y dari %z data`,
+  PAGINATION_SEARCH_PARAMS: {
+    pageKey: 'page',
+    perPageKey: 'perPage',
+    totalKey: 'total',
+    totalPagesKey: 'totalPages',
+    searchKey: 'q',
+  },
+}
+
 // --- Type Definitions ---
+
+interface TableViewProps<TData, TValue> extends TableViewOptions {
+  /**
+   * Column definitions for react-table
+   */
+  columns: ColumnDef<TData, TValue>[]
+  /**
+   * Main data for your table operation
+   */
+  data?: TData[]
+  /**
+   * Allows passing extra react-table options
+   */
+  options?: Omit<TableOptions<TData>, 'data' | 'columns' | 'getCoreRowModel'>
+  /**
+   * Pagination option
+   */
+  pagination?: TableViewOptionsPagination
+  /**
+   * Input element props
+   * @default {}
+   */
+  search?: TableViewSearchProps
+  /**
+   * Tooltip div element props, `line-clamp-1` if `tooltipCellId` matches the id
+   * @default {className:'line-clamp-1'}
+   */
+  tooltip?: TableViewOptionsTooltip
+  /**
+   * Filter group
+   */
+  filter?: TableViewOptionsFilter
+}
+
 interface TableViewOptions {
   /**
    * Elements before search bar
@@ -28,88 +78,82 @@ interface TableViewOptions {
   scroll?: boolean
   /**
    * Prevents blurring the input field after form submission
-   * @default false
+   * @default true
    */
   keepInputFocus?: boolean
+}
+
+interface TableViewOptionsPagination {
+  /**
+   * Object containing pagination metadata (page, total, etc.)
+   * @default {page,perPage,total,totalPages,q}
+   */
+  searchParams?: object
   /**
    * Showing data text in table pagination
    * @default 'Menampilkan %x hingga %y dari %z data'
    */
-  paginationDataText?: string
+  label?: string
+  /**
+   * The query string key option
+   */
+  keyString?: {
+    /**
+     * Query string replacement for current page
+     * @default 'page'
+     */
+    pageKey?: string
+    /**
+     * Query string replacement for max row length
+     * @default 'perPage'
+     */
+    perPageKey?: string
+    /**
+     * Query string replacement for total item of data
+     * @default 'total'
+     */
+    totalKey?: string
+    /**
+     * Query string replacement for total page
+     * @default 'totalPages'
+     */
+    totalPagesKey?: string
+    /**
+     * Query string replacement for search
+     * @default 'q'
+     */
+    searchKey?: string
+  }
+}
+
+interface TableViewOptionsTooltip extends React.ComponentPropsWithRef<'div'> {
   /**
    * Show tooltip if text content is overlapping the table cell
    * @default '[name]'
    */
-  tooltipCellId?: string[]
-  /**
-   * Tooltip div element props, `line-clamp-1` if `tooltipCellId` matches the id
-   * @default {className:'line-clamp-1'}
-   */
-  tooltipDivProps?: React.ComponentPropsWithRef<'div'>
-  /**
-   * Input element props
-   * @default {}
-   */
-  searchProps?: Omit<React.ComponentPropsWithRef<'input'>, 'name' | 'onChange'>
+  cellIds?: string[]
+}
+
+interface TableViewSearchProps
+  extends Omit<React.ComponentPropsWithRef<'input'>, 'name' | 'onChange'>,
+    Pick<TableViewOptions, 'scroll' | 'keepInputFocus'>,
+    Partial<
+      Pick<Required<Required<TableViewOptionsPagination>['keyString']>, 'pageKey' | 'searchKey'>
+    > {
   /**
    * Placeholder icon for table search. Only work if `searchProps` defined
    */
-  searchIcon?: React.ReactNode
+  icon?: React.ReactNode
 }
 
-interface TableViewProps<TData, TValue> extends TableViewOptions {
-  /**
-   * Column definitions for react-table
-   */
-  columns: ColumnDef<TData, TValue>[]
-  /**
-   * Allows passing extra react-table options
-   */
-  config?: Omit<TableOptions<TData>, 'data' | 'columns' | 'getCoreRowModel'>
-  /**
-   * Object containing pagination metadata (page, total, etc.)
-   * @default {page,perPage,total,totalPages}
-   */
-  pagination?: object
-  /**
-   * Main data for your table operation
-   */
-  data?: TData[] // The actual data array
-  /**
-   * Query string replacement for current page
-   * @default 'page'
-   */
-  pageKey?: string
-  /**
-   * Query string replacement for max row length
-   * @default 'perPage'
-   */
-  perPageKey?: string
-  /**
-   * Query string replacement for total item of data
-   * @default 'total'
-   */
-  totalKey?: string
-  /**
-   * Query string replacement for total page
-   * @default 'totalPages'
-   */
-  totalPagesKey?: string
-  /**
-   * Query string replacement for search
-   * @default 'q'
-   */
-  qKey?: string
-}
-
-interface TableViewPaginationInputProps
+interface TableViewPageInputProps
   extends Pick<TableViewOptions, 'scroll' | 'keepInputFocus'>,
-    Pick<TableViewProps<unknown, unknown>, 'pageKey'> {
+    Pick<Required<Required<TableViewOptionsPagination>['keyString']>, 'pageKey'> {
   page: number
   totalPages: number
 }
 
-interface TableViewTooltipProps extends React.ComponentPropsWithRef<'div'> {
+interface TableViewTextTooltipProps extends React.ComponentPropsWithRef<'div'> {
   /**
    * If true, enables logic to show a tooltip *only* when the
    * text overflows and is truncated.
@@ -118,22 +162,36 @@ interface TableViewTooltipProps extends React.ComponentPropsWithRef<'div'> {
   tooltipOnOverflow?: boolean
 }
 
-// --- Component: TableViewTooltip
+interface TableViewOptionsFilter {
+  groups?: {
+    key: string
+    items: { value: string; label: string }[]
+    title?: string
+    placeholder?: {
+      search?: string
+      select?: string
+    }
+  }[]
+  popover?: React.ComponentProps<typeof Popover>
+  popoverContent?: React.ComponentProps<typeof PopoverContent>
+  popoverTrigger?: React.ComponentProps<typeof PopoverTrigger>
+  combobox?: Partial<React.ComponentProps<typeof Combobox>>
+}
+
+// --- Component: TableViewTextTooltip
 
 /**
  * A wrapper component that displays a tooltip ONLY when its
- * text content overflows and is truncated by 'line-clamp-1'.
- *
+ * text content overflows and is truncated by `line-clamp-1`.
  * This prevents unnecessary tooltips for short text.
- * @param {TableViewTooltipProps}
  */
-function TableViewTooltip({
+function TableViewTextTooltip({
   children,
   className,
   ref,
   tooltipOnOverflow = false,
   ...props
-}: TableViewTooltipProps) {
+}: TableViewTextTooltipProps) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   /**
@@ -232,20 +290,19 @@ function TableViewTooltip({
   )
 }
 
-// --- Component: TableViewPaginationInput ---
+// --- Component: TableViewPageInput ---
 
 /**
  * Handles the input field for manually jumping to a page number.
  * It manages its own local state which syncs to the URL parameter on form submission.
- * @param {TableViewPaginationInputProps} props
  */
-function TableViewPaginationInput({
+function TableViewPageInput({
   page,
   totalPages,
   pageKey = '',
   scroll,
   keepInputFocus,
-}: TableViewPaginationInputProps) {
+}: TableViewPageInputProps) {
   // Local state for the input value, kept separate from the URL 'page' state.
   const [selectedPage, setSelectedPage] = useState(page)
   const pathname = usePathname()
@@ -271,15 +328,16 @@ function TableViewPaginationInput({
           document.activeElement.blur()
         }
 
+        // Merge existing search params with the new 'page' value
+        const payload = {
+          ...Object.fromEntries(searchParams),
+          [pageKey]: selectedPage,
+        }
+
         // 3. Navigation: Update the URL query string to trigger a new data fetch.
-        router.push(
-          qstring(pathname, {
-            // Merge existing search params with the new 'page' value
-            ...Object.fromEntries(searchParams),
-            [pageKey]: selectedPage,
-          }),
-          { scroll }
-        )
+        router.push(qstring(pathname, selectedPage === 1 ? omit(payload, [pageKey]) : payload), {
+          scroll,
+        })
       }}
     >
       <Input
@@ -297,25 +355,23 @@ function TableViewPaginationInput({
   )
 }
 
-// --- Component: TableViewSearchBar ---
+// --- Component: TableViewSearch ---
 
-function TableViewSearchBar({
-  searchIcon,
-  searchProps,
+function TableViewSearch({
+  icon,
   scroll,
   keepInputFocus,
   pageKey = '',
-  qKey = '',
-}: Pick<
-  TableViewProps<unknown, unknown>,
-  'searchIcon' | 'searchProps' | 'scroll' | 'keepInputFocus' | 'pageKey' | 'qKey'
->) {
+  searchKey = '',
+  ...props
+}: TableViewSearchProps) {
   const searchParams = useSearchParams()
-  const query = searchParams.get(qKey ?? '') ?? ''
+  const query = searchParams.get(searchKey) ?? ''
   const router = useRouter()
   const pathname = usePathname()
   const [search, setSearch] = useState(query)
 
+  // Track query string
   useEffect(() => setSearch(query), [query])
 
   return (
@@ -326,12 +382,13 @@ function TableViewSearchBar({
         e.preventDefault()
 
         const text = search.trim()
-        const payload: Record<string, string> = {
-          ...omit(Object.fromEntries(searchParams), [pageKey ?? '']),
-          [qKey]: text,
+        const payload = {
+          // Exclude page from search
+          ...omit(Object.fromEntries(searchParams), [pageKey]),
+          [searchKey]: text,
         }
 
-        if (payload.qKey === query) {
+        if (payload.searchKey === query) {
           return
         }
 
@@ -339,21 +396,78 @@ function TableViewSearchBar({
           document.activeElement.blur()
         }
 
-        router.push(qstring(pathname, !text && qKey ? omit(payload, [qKey]) : payload), {
+        router.push(qstring(pathname, !text && searchKey ? omit(payload, [searchKey]) : payload), {
           scroll,
         })
       }}
     >
       <Input
-        {...searchProps}
+        {...props}
         name='table-search'
         data-slot='table-search-input'
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        autoComplete={searchProps?.autoComplete ?? 'off'}
+        autoComplete={props?.autoComplete ?? 'off'}
       />
-      {searchIcon}
+      {icon}
     </form>
+  )
+}
+
+// --- Component: TableViewFilter ---
+
+function TableViewFilter({ groups = [], ...props }: TableViewOptionsFilter) {
+  const { popover, popoverContent, popoverTrigger, combobox } = { ...props }
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+
+  return (
+    <Popover {...popover}>
+      <PopoverTrigger asChild>
+        <Button variant='outline' {...popoverTrigger} suppressHydrationWarning>
+          <SlidersHorizontal />
+          <span className='hidden md:block'>{popoverTrigger?.children ?? 'Filter'}</span>
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        {...popoverContent}
+        collisionPadding={popoverContent?.collisionPadding ?? 28}
+        className={cn(
+          'flex w-100 max-w-[calc(100vw-56px)] flex-col gap-6',
+          popoverContent?.className
+        )}
+      >
+        {groups.map(({ key, items, title, placeholder }) => (
+          <div key={key} className='flex flex-col gap-2'>
+            <p className='font-bold'>{title}</p>
+            <Combobox
+              {...omit({ ...combobox }, ['items'])}
+              command={{ defaultValue: searchParams.get(key) ?? '-' }}
+              items={items}
+              placeholder={placeholder}
+              popoverContent={{
+                ...combobox?.popoverContent,
+                className: cn('w-92 max-w-[calc(100vw-88px)]', combobox?.popoverContent?.className),
+              }}
+              selected={combobox?.selected ?? searchParams.get(key) ?? ''}
+              onSelect={
+                combobox?.onSelect ??
+                ((value) => {
+                  const payload = { ...Object.fromEntries(searchParams), [key]: value }
+
+                  // Prevent flick during navigation while its closing, duration took equal to the popover animation
+                  setTimeout(
+                    () => router.push(qstring(pathname, !value ? omit(payload, [key]) : payload)),
+                    200
+                  )
+                })
+              }
+            />
+          </div>
+        ))}
+      </PopoverContent>
+    </Popover>
   )
 }
 
@@ -362,27 +476,17 @@ function TableViewSearchBar({
 /**
  * A reusable table component built on `@tanstack/react-table` that integrates with Next.js App Router for URL-based pagination.
  * It's designed to be flexible with different API response structures via customizable key props.
- * @param {TableViewProps<TData, TValue>} props
- * @template TData
- * @template TValue
  */
 function TableView<TData, TValue>({
-  columns,
-  config,
-  pagination,
   data = [],
-  pageKey = 'page',
-  perPageKey = 'perPage',
-  totalKey = 'total',
-  totalPagesKey = 'totalPages',
-  qKey = 'q',
+  columns,
+  options,
+  pagination,
+  tooltip,
+  search,
+  filter,
   scroll = false,
-  keepInputFocus = false,
-  paginationDataText = '',
-  tooltipCellId = ['name'],
-  tooltipDivProps = {},
-  searchIcon,
-  searchProps = {},
+  keepInputFocus = true,
   beforeSearchBar,
   insertBefore,
 }: TableViewProps<TData, TValue>) {
@@ -390,20 +494,31 @@ function TableView<TData, TValue>({
   const router = useRouter()
   const searchParams = useSearchParams()
 
+  // Setup pagination
+  const paginationParams = pagination?.searchParams
+  const { pageKey, perPageKey, totalKey, totalPagesKey, searchKey } = {
+    ...DEFAULT_CONFIG.PAGINATION_SEARCH_PARAMS,
+    ...pagination?.keyString,
+  }
+
+  // Define fallback and speads to listen the value
+  const { cellIds, ...tooltipProps } = { cellIds: DEFAULT_CONFIG.TOOLTIP_CELL_IDS, ...tooltip }
+  const { icon, ...searchProps } = { ...search }
+
   // Hook to create the core table instance from @tanstack/react-table
   const table = useReactTable({
-    ...config,
+    ...options,
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
   })
 
   // --- Pagination Data Extraction and Validation ---
-  // Use the provided keys to safely extract and convert potential string values from 'pagination' object to numbers.
-  const page = +(pagination?.[pageKey as keyof typeof pagination] ?? 1)
-  const perPage = +(pagination?.[perPageKey as keyof typeof pagination] ?? 10)
-  const total = +(pagination?.[totalKey as keyof typeof pagination] ?? -1)
-  const totalPages = +(pagination?.[totalPagesKey as keyof typeof pagination] ?? 1)
+  // Use the provided keys to safely extract and convert potential string values from 'pagination.searchParams' object to numbers.
+  const page = +(searchParams.get(pageKey) ?? 1)
+  const perPage = +(searchParams.get(perPageKey) ?? 10)
+  const total = +(paginationParams?.[totalKey as keyof typeof paginationParams] ?? -1)
+  const totalPages = +(paginationParams?.[totalPagesKey as keyof typeof paginationParams] ?? 1)
 
   // Guardrail for bad data: Throw an error if any value isn't a valid number.
   if (isNaN(page) || isNaN(perPage) || isNaN(total) || isNaN(totalPages)) {
@@ -421,10 +536,12 @@ function TableView<TData, TValue>({
       <div className='flex flex-wrap justify-between gap-2 *:gap-2'>
         <div>{insertBefore}</div>
         <div className='flex grow justify-end'>
+          {filter?.groups?.length && <TableViewFilter {...filter} />}
           {beforeSearchBar}
           {!!Object.keys(searchProps).length && (
-            <TableViewSearchBar
-              {...{ pageKey, qKey, searchIcon, searchProps, scroll, keepInputFocus }}
+            <TableViewSearch
+              {...searchProps}
+              {...{ pageKey, searchKey, icon, scroll, keepInputFocus }}
             />
           )}
         </div>
@@ -462,14 +579,14 @@ function TableView<TData, TValue>({
                   <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
                     {row.getVisibleCells().map((cell) => (
                       <TableCell key={cell.id}>
-                        <TableViewTooltip
-                          {...tooltipDivProps}
-                          tooltipOnOverflow={tooltipCellId
+                        <TableViewTextTooltip
+                          {...tooltipProps}
+                          tooltipOnOverflow={cellIds
                             .map((s) => s.toLowerCase())
                             .includes(cell.column.id.toLowerCase())}
                         >
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                        </TableViewTooltip>
+                        </TableViewTextTooltip>
                       </TableCell>
                     ))}
                   </TableRow>
@@ -504,7 +621,7 @@ function TableView<TData, TValue>({
           <div className='mt-6 flex flex-col flex-wrap justify-between gap-3 lg:flex-row lg:items-center'>
             <div className='grow text-sm opacity-60'>
               {/* Display Logic: Shows "X to Y from Z data" */}
-              {(paginationDataText || `Menampilkan %x hingga %y dari %z data`)
+              {(pagination?.label ?? DEFAULT_CONFIG.PAGINATION_TEXT)
                 .replace(/%x/g, String((page - 1) * perPage + 1))
                 .replace(/%y/g, String(Math.min(page * perPage, total)))
                 .replace(/%z/g, String(total))}
@@ -515,22 +632,23 @@ function TableView<TData, TValue>({
                 variant='ghost'
                 size='icon'
                 disabled={!canPrev}
-                onClick={() =>
+                onClick={() => {
+                  const whereTo = page - 1
+                  const payload = {
+                    ...Object.fromEntries(searchParams),
+                    [pageKey]: page - 1,
+                  }
+
                   router.push(
-                    qstring(pathname, {
-                      ...Object.fromEntries(searchParams),
-                      [pageKey]: page - 1,
-                    }),
+                    qstring(pathname, whereTo === 1 ? omit(payload, [pageKey]) : payload),
                     { scroll }
                   )
-                }
+                }}
               >
                 <ChevronLeft />
               </Button>
               <div className='flex flex-nowrap items-center gap-3'>
-                <TableViewPaginationInput
-                  {...{ page, totalPages, pageKey, scroll, keepInputFocus }}
-                />
+                <TableViewPageInput {...{ page, totalPages, pageKey, scroll, keepInputFocus }} />
                 <div className='whitespace-nowrap opacity-60'>dari {totalPages}</div>
               </div>
               {/* Next Page Button */}
@@ -558,6 +676,14 @@ function TableView<TData, TValue>({
   )
 }
 
-export type { TableViewProps, TableViewOptions, TableViewPaginationInputProps }
+export type {
+  TableViewProps,
+  TableViewOptions,
+  TableViewOptionsPagination,
+  TableViewOptionsTooltip,
+  TableViewSearchProps,
+  TableViewPageInputProps,
+  TableViewTextTooltipProps,
+}
 
 export { TableView }

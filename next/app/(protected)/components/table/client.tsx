@@ -8,9 +8,32 @@ import { studentProfileColumn } from '@/columns/student-profile'
 export function TableClient({ data, ...pagination }: TableResponse<StudentProfile[]>) {
   return (
     <TableView
-      {...{ data, pagination }}
       columns={studentProfileColumn}
-      searchProps={{ placeholder: 'Cari Nama' }}
+      data={data}
+      search={{ placeholder: 'Cari Nama' }}
+      pagination={{ searchParams: pagination }}
+      filter={{
+        groups: [
+          {
+            key: 'target.framework',
+            title: 'Framework',
+            placeholder: { select: 'Select framework...' },
+            items: [
+              { value: 'Next JS', label: 'Next JS' },
+              { value: 'Angular', label: 'Angular' },
+              { value: 'Svelte Kit', label: 'Svelte Kit' },
+            ],
+          },
+          {
+            key: 'key.prefer',
+            title: 'Prefer',
+            items: [
+              { value: 'DX Friendly', label: 'DX Friendly' },
+              { value: 'Flexible', label: 'Flexible' },
+            ],
+          },
+        ],
+      }}
     />
   )
 }

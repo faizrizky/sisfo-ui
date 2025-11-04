@@ -131,7 +131,7 @@ function qstring<T extends object = object>(
   return url + (pairs.length > 0 ? `?${pairs.join('&')}` : '')
 }
 
-function omit<T extends object, K extends keyof T>(obj: T, keys: K[]): Omit<T, K> {
+function omit<T extends object, K extends keyof T>(obj: T, keys: K[]) {
   const clone = { ...obj }
   for (const key of keys) {
     delete clone[key]
