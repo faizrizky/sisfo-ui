@@ -8,16 +8,21 @@ type ValueType<Type extends FieldEntriesType> = 'value' extends keyof InputContr
   : unknown
 
 function createEntry<
-  Label extends string,
-  Entry extends string,
+  const Label,
+  const Entry,
   Type extends FieldEntriesType,
   Value = ValueType<Type>,
-  Options = { value: string; label: string }[],
->(label: Label, entry: Entry, type?: Type, value?: Value, options?: Options) {
+>(
+  label: Label,
+  entry: Entry,
+  type?: Type,
+  value?: Value,
+  options?: { value: string; label: string }[]
+) {
   return {
     label,
     entry,
-    type: type! ?? 'text',
+    type: type ?? 'text',
     value: value ?? '',
     options: options ?? [],
   }

@@ -63,7 +63,7 @@ function FormPage() {
         gender: '',
       },
     ]),
-  ] as const
+  ]
 
   const schema = Yup.object().shape({
     avatar: Yup.mixed<File>().required('Avatar is required'),

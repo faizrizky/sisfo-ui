@@ -83,6 +83,9 @@ function InputController<T extends keyof InputControllerProps>({
     return (
       <Combobox
         {...rest}
+        // Default might be empty string for parent-form
+        // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
+        command={{ defaultValue: rest.selected || '-', ...rest.command }}
         popoverTrigger={{
           'aria-invalid': hasError,
           disabled: isDisabled,

@@ -1,8 +1,8 @@
-import type { Label } from '../label'
+import type { Label } from '@/label'
 import { default as React } from 'react'
 import { cn } from '@/lib/utils'
-import { useFieldContext } from '../hooks/useAppForm'
-import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '../field'
+import { useFieldContext } from '@/hooks/useAppForm'
+import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/field'
 
 interface LabelProps {
   label: string
