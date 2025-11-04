@@ -50,7 +50,7 @@ interface TableViewProps<TData, TValue> extends TableViewOptions {
    * Input element props
    * @default {}
    */
-  search?: TableViewSearchProps
+  search?: Omit<TableViewSearchProps, 'scroll' | 'keepInputFocus' | 'pageKey' | 'searchKey'>
   /**
    * Tooltip div element props, `line-clamp-1` if `tooltipCellId` matches the id
    * @default {className:'line-clamp-1'}
@@ -59,7 +59,7 @@ interface TableViewProps<TData, TValue> extends TableViewOptions {
   /**
    * Filter group
    */
-  filter?: TableViewOptionsFilter
+  filter?: Omit<TableViewOptionsFilter, 'pageKey' | 'scroll'>
 }
 
 interface TableViewOptions {
@@ -162,7 +162,9 @@ interface TableViewTextTooltipProps extends React.ComponentPropsWithRef<'div'> {
   tooltipOnOverflow?: boolean
 }
 
-interface TableViewOptionsFilter {
+interface TableViewOptionsFilter
+  extends Pick<TableViewOptions, 'scroll'>,
+    Partial<Pick<Required<Required<TableViewOptionsPagination>['keyString']>, 'pageKey'>> {
   groups?: {
     key: string
     items: { value: string; label: string }[]
@@ -403,6 +405,7 @@ function TableViewSearch({
     >
       <Input
         {...props}
+        type='search'
         name='table-search'
         data-slot='table-search-input'
         value={search}
@@ -416,18 +419,27 @@ function TableViewSearch({
 
 // --- Component: TableViewFilter ---
 
-function TableViewFilter({ groups = [], ...props }: TableViewOptionsFilter) {
+function TableViewFilter({ groups = [], pageKey = '', scroll, ...props }: TableViewOptionsFilter) {
   const { popover, popoverContent, popoverTrigger, combobox } = { ...props }
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const groupKeys = groups.map((group) => group.key)
+  const activeFilterLength = groupKeys.map((key) => !!searchParams.get(key)).filter(Boolean).length
 
   return (
     <Popover {...popover}>
       <PopoverTrigger asChild>
-        <Button variant='outline' {...popoverTrigger} suppressHydrationWarning>
+        <Button
+          variant='outline'
+          {...popoverTrigger}
+          className={cn('hover:*:last:bg-background font-normal', popoverTrigger?.className)}
+        >
           <SlidersHorizontal />
           <span className='hidden md:block'>{popoverTrigger?.children ?? 'Filter'}</span>
+          <span className='bg-secondary flex h-5 min-w-5 items-center justify-center rounded p-1 text-sm'>
+            {activeFilterLength}
+          </span>
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -440,7 +452,7 @@ function TableViewFilter({ groups = [], ...props }: TableViewOptionsFilter) {
       >
         {groups.map(({ key, items, title, placeholder }) => (
           <div key={key} className='flex flex-col gap-2'>
-            <p className='font-bold'>{title}</p>
+            <p className='font-semibold'>{title}</p>
             <Combobox
               {...omit({ ...combobox }, ['items'])}
               command={{ defaultValue: searchParams.get(key) ?? '-' }}
@@ -454,11 +466,16 @@ function TableViewFilter({ groups = [], ...props }: TableViewOptionsFilter) {
               onSelect={
                 combobox?.onSelect ??
                 ((value) => {
-                  const payload = { ...Object.fromEntries(searchParams), [key]: value }
+                  const payload = omit({ ...Object.fromEntries(searchParams), [key]: value }, [
+                    pageKey,
+                  ])
 
                   // Prevent flick during navigation while its closing, duration took equal to the popover animation
                   setTimeout(
-                    () => router.push(qstring(pathname, !value ? omit(payload, [key]) : payload)),
+                    () =>
+                      router.push(qstring(pathname, !value ? omit(payload, [key]) : payload), {
+                        scroll,
+                      }),
                     200
                   )
                 })
@@ -536,7 +553,7 @@ function TableView<TData, TValue>({
       <div className='flex flex-wrap justify-between gap-2 *:gap-2'>
         <div>{insertBefore}</div>
         <div className='flex grow justify-end'>
-          {filter?.groups?.length && <TableViewFilter {...filter} />}
+          {filter?.groups?.length && <TableViewFilter {...filter} {...{ pageKey, scroll }} />}
           {beforeSearchBar}
           {!!Object.keys(searchProps).length && (
             <TableViewSearch
@@ -548,7 +565,7 @@ function TableView<TData, TValue>({
       </div>
       <div className='before:bg-secondary before:border-border relative before:absolute before:top-0 before:right-0 before:left-0 before:h-15 before:rounded-tl-md before:rounded-tr-md before:border-b'>
         {/* This div handles horizontal scrolling (overflow-x-auto) on small screens. */}
-        <div className='relative overflow-x-auto rounded-md'>
+        <div className='relative min-h-[max(calc(100vh-289px-28px-24px-72px-24px),240px)] overflow-x-auto rounded-md md:min-h-[max(calc(100vh-224px-28px-24px-72px-24px),240px)] lg:min-h-[max(calc(100vh-224px-48px-80px),240px)]'>
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -594,8 +611,11 @@ function TableView<TData, TValue>({
               ) : (
                 // Renders a large empty cell when there's no data.
                 // The actual "Belum ada data." text is rendered separately below for positioning control.
-                <TableRow>
-                  <TableCell colSpan={columns.length} className='h-60' />
+                <TableRow className='border-b-0!'>
+                  <TableCell
+                    colSpan={columns.length}
+                    className='h-[max(calc(100vh-349px-40px-16px),240px)] md:h-[max(calc(100vh-284px-40px-16px),240px)]'
+                  />
                 </TableRow>
               )}
             </TableBody>
@@ -610,7 +630,7 @@ function TableView<TData, TValue>({
             // -mt-6 -translate-y-28.5: These are used to manually push it up into the vertical center
             //                         of the large empty TableCell (h-60) above it.
             // px-4 text-center: Ensures it is visually centered horizontally in the *visible* column.
-            <div className='sticky bottom-0 left-0 -mt-6 -translate-y-28.5 px-4 text-center'>
+            <div className='sticky bottom-0 left-0 -mt-6 -translate-y-[calc(1/2*max(calc(100vh-349px-40px-16px-24px),216px))] px-4 text-center md:-translate-y-[calc(1/2*max(calc(100vh-284px-40px-16px-24px),216px))]'>
               Belum ada data.
             </div>
           )}

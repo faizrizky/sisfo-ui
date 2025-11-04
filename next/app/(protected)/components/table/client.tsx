@@ -3,9 +3,13 @@
 import type { TableResponse } from '@/types'
 import type { StudentProfile } from '@/feat/student/type'
 import { TableView } from '@sisfo-remake/ui/table-view'
+import { default as DUMMY } from '@/dummy.json'
 import { studentProfileColumn } from '@/columns/student-profile'
 
 export function TableClient({ data, ...pagination }: TableResponse<StudentProfile[]>) {
+  const types = [...new Set(DUMMY.students.map((student) => student.type))]
+  const categories = [...new Set(DUMMY.students.map((student) => student.category))]
+
   return (
     <TableView
       columns={studentProfileColumn}
@@ -15,22 +19,16 @@ export function TableClient({ data, ...pagination }: TableResponse<StudentProfil
       filter={{
         groups: [
           {
-            key: 'target.framework',
-            title: 'Framework',
-            placeholder: { select: 'Select framework...' },
-            items: [
-              { value: 'Next JS', label: 'Next JS' },
-              { value: 'Angular', label: 'Angular' },
-              { value: 'Svelte Kit', label: 'Svelte Kit' },
-            ],
+            key: 'type',
+            title: 'Tipe',
+            placeholder: { select: 'Pilih tipe...', search: 'Cari tipe...' },
+            items: types.map((type) => ({ value: type, label: type })),
           },
           {
-            key: 'key.prefer',
-            title: 'Prefer',
-            items: [
-              { value: 'DX Friendly', label: 'DX Friendly' },
-              { value: 'Flexible', label: 'Flexible' },
-            ],
+            key: 'category',
+            title: 'Kategori',
+            placeholder: { select: 'Pilih kategori...', search: 'Cari kategori...' },
+            items: categories.map((type) => ({ value: type, label: type })),
           },
         ],
       }}

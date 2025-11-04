@@ -2,7 +2,11 @@ import type { Pagination } from '@/types'
 
 export async function mockPaginationData<T extends { id: string | number; name?: string }[]>(
   data: T,
-  searchParams?: Pagination
+  searchParams?: Pagination,
+  filterOption?: {
+    key: string
+    values: string[]
+  }[]
 ) {
   await new Promise((res) => setTimeout(res, 100))
 
@@ -13,6 +17,8 @@ export async function mockPaginationData<T extends { id: string | number; name?:
   // Filter
   const filtered = Array.from({ length: 10 }, () => data)
     .flat()
+
+    // Search
     .filter((item) =>
       currentSearch && item.name
         ? item.name
@@ -21,6 +27,24 @@ export async function mockPaginationData<T extends { id: string | number; name?:
             .some((query) => query.startsWith(currentSearch.toLowerCase()))
         : true
     )
+
+    // Option
+    .filter((item) => {
+      if (!filterOption?.length) {
+        return true
+      }
+
+      const anyItemData: Record<string, string | number> = { ...item }
+      const payload: Record<string, string | number> = { ...searchParams }
+      const result = filterOption.every((filter) =>
+        !payload[filter.key] || !anyItemData[filter.key]
+          ? true
+          : String(anyItemData[filter.key]).toLowerCase().trim() ===
+            String(payload[filter.key]).toLowerCase().trim()
+      )
+
+      return result
+    })
 
   // Remap
   const startIndex = (currentPage - 1) * currentLimit

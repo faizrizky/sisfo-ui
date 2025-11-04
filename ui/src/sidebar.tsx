@@ -516,7 +516,7 @@ function SidebarMenuButton({
       data-active={isActive}
       className={cn(
         sidebarMenuButtonVariants({ variant, size }),
-        'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground h-10 items-center rounded',
+        'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground h-10 items-center rounded-sm',
         'data-[active=true]:bg-primary! data-[active=true]:text-primary-foreground! [&_svg:not([class*="text-"])]:opacity-60',
         className
       )}

@@ -1,5 +1,5 @@
 'use client'
-import type { InputOption, InputControllerProps, InputProps } from './type'
+import type { InputOption, InputControllerProps, InputProps } from '@/form/type'
 import { useCallback, useMemo, useRef } from 'react'
 import { User2Icon, X } from 'lucide-react'
 import { useStore } from '@tanstack/react-form'
@@ -63,7 +63,7 @@ function InputController<T extends keyof InputControllerProps>({
     return (
       <RadioGroup {...rest} disabled={isDisabled} className={cn('w-full', className)}>
         {options?.map((item: InputOption, index: number) => (
-          <div className='flex items-center gap-3' key={`${field.name}[${index}]`}>
+          <div className='flex items-center gap-2' key={`${field.name}[${index}]`}>
             <RadioGroupItem
               value={item.value}
               id={`${field.name}[${index}]`}
@@ -87,6 +87,7 @@ function InputController<T extends keyof InputControllerProps>({
         // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
         command={{ defaultValue: rest.selected || '-', ...rest.command }}
         popoverTrigger={{
+          ...props.popoverTrigger,
           'aria-invalid': hasError,
           disabled: isDisabled,
         }}
@@ -143,13 +144,14 @@ function InputController<T extends keyof InputControllerProps>({
     return (
       <div className={cn(className)}>
         {options?.map((item: InputOption, index: number) => (
-          <div className='flex items-center gap-3' key={`${field.name}${index}`}>
+          <div className='flex items-center gap-2' key={`${field.name}${index}`}>
             <Checkbox
               {...rest}
               value={item.value}
               id={`${field.name}[${index}]`}
               name={`${field.name}[${index}]`}
               aria-invalid={hasError}
+              disabled={isDisabled}
               checked={checked?.some((val) => val === item.value)}
               onCheckedChange={() => {
                 if (checked?.includes(item.value)) {
@@ -158,7 +160,6 @@ function InputController<T extends keyof InputControllerProps>({
                   onCheckedChange?.([...(checked ?? []), item.value])
                 }
               }}
-              disabled={isDisabled}
             />
             <Label htmlFor={`${field.name}[${index}]`} className='text-base font-normal'>
               {item.label}

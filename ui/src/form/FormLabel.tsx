@@ -5,12 +5,13 @@ import { useFieldContext } from '@/hooks/useAppForm'
 import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/field'
 
 interface LabelProps {
-  label: string
+  label?: string
   description?: string
   required?: boolean
   orientation?: 'vertical' | 'horizontal' | 'responsive'
-  className?: HTMLLabelElement['className']
+  className?: string
   children?: React.ReactNode
+  surpressHtmlForInput?: boolean
 }
 
 function FormLabel({
@@ -21,6 +22,7 @@ function FormLabel({
   className,
   hidden,
   children,
+  surpressHtmlForInput,
   ...restProps
 }: LabelProps & React.ComponentProps<typeof Label>) {
   const field = useFieldContext()
@@ -29,22 +31,25 @@ function FormLabel({
 
   return (
     <FieldGroup>
-      <Field className='gap-2' orientation={orientation} hidden={hidden}>
+      <Field className='gap-1.5' orientation={orientation} hidden={hidden}>
         <FieldContent
           className={cn(
             'flex-none',
-            {
-              'flex-row flex-wrap justify-between': orientation === 'vertical',
-            },
-            { hidden: !label && !required && !description }
+            orientation === 'vertical' && 'flex-row flex-wrap justify-between',
+            !label && !required && !description && 'hidden'
           )}
         >
-          <FieldLabel {...restProps} className={cn('gap-1 text-base font-semibold', className)}>
-            {label}
-            {required && <span className='text-destructive'>*</span>}
-          </FieldLabel>
+          {label && (
+            <FieldLabel {...restProps} className={cn('gap-0.5 text-base font-semibold', className)}>
+              {label}
+              {required && <span className='text-destructive'>*</span>}
+            </FieldLabel>
+          )}
+          {surpressHtmlForInput && label && (
+            <input type='text' className='sr-only' id={restProps.htmlFor} />
+          )}
         </FieldContent>
-        <div className='flex flex-1 flex-col gap-2'>
+        <div className='flex flex-1 flex-col gap-1.5'>
           {children}
           {isTouched && !!errorMessage ? (
             <FieldError>{errorMessage}</FieldError>

@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect } from 'react'
-import * as Yup from 'yup'
 import { Plus, X } from 'lucide-react'
 import { useStore } from '@tanstack/react-form'
 import {
@@ -16,7 +15,7 @@ import { createEntry, fromEntries } from '@sisfo-remake/ui/lib/form'
 import { useAppForm } from '@sisfo-remake/ui/hooks/useAppForm'
 import { Container } from '@sisfo-remake/ui/container'
 import { Button } from '@sisfo-remake/ui/button'
-import { cn } from '@/lib/utils'
+import { cn, yup } from '@/lib/utils'
 
 function FormPage() {
   const fields = [
@@ -65,39 +64,43 @@ function FormPage() {
     ]),
   ]
 
-  const schema = Yup.object().shape({
-    avatar: Yup.mixed<File>().required('Avatar is required'),
-    fullname: Yup.string().required('Fullname is required'),
-    password: Yup.string().required('Password is required'),
-    address: Yup.string().required('Address is required'),
-    gender: Yup.string().required('Gender is required'),
-    role: Yup.string().required('Role is required'),
-    birthdate: Yup.date()
+  const schema = yup.object().shape({
+    avatar: yup.mixed<File>().required('Avatar is required'),
+    fullname: yup.string().required('Fullname is required'),
+    password: yup.string().required('Password is required'),
+    address: yup.string().required('Address is required'),
+    gender: yup.string().required('Gender is required'),
+    role: yup.string().required('Role is required'),
+    birthdate: yup
+      .date()
       .transform((value: Date, originalValue: string) => (originalValue ? value : null))
       .required('Birthdate is required'),
-    dateRange: Yup.object()
+    dateRange: yup
+      .object()
       .shape({
-        from: Yup.date().required('From is required'),
-        to: Yup.date().required('To is required'),
+        from: yup.date().required('From is required'),
+        to: yup.date().required('To is required'),
       })
       .transform((value: { from: Date; to: Date }) =>
         value instanceof Object && value.from && value.to ? value : null
       )
       .required('Date Range is required'),
-    optionalInput: Yup.string().when('role', {
+    optionalInput: yup.string().when('role', {
       is: '1',
       then: (schema) => schema.required('Required'),
       otherwise: (schema) => schema,
     }),
-    hobby: Yup.array()
-      .of(Yup.string().required())
+    hobby: yup
+      .array()
+      .of(yup.string().required())
       .min(1, 'Required min 1')
       .required('Hobby is required'),
-    arrayOfObject: Yup.array()
+    arrayOfObject: yup
+      .array()
       .of(
-        Yup.object().shape({
-          name: Yup.string().required('Name is required'),
-          gender: Yup.string().required('Gender is required'),
+        yup.object().shape({
+          name: yup.string().required('Name is required'),
+          gender: yup.string().required('Gender is required'),
         })
       )
       .min(1, 'Minimum 1')
@@ -146,11 +149,11 @@ function FormPage() {
   return (
     <Container>
       <form
+        className='bg-background space-y-6 p-6'
         onSubmit={(e) => {
           e.preventDefault()
           void form.handleSubmit()
         }}
-        className='space-y-3 bg-white p-10'
       >
         <form.AppField key='avatar' name='avatar'>
           {(field) => {
@@ -232,9 +235,11 @@ function FormPage() {
         <form.AppField key='gender' name='gender'>
           {(field) => {
             return (
-              <field.Label htmlFor='gender' label='Gender' required>
+              <field.Label htmlFor='gender' label='Gender' surpressHtmlForInput required>
                 <field.InputController
                   type='radio'
+                  id={field.name}
+                  name={field.name}
                   options={[
                     { value: '1', label: 'Male' },
                     { value: '2', label: 'Female' },
@@ -265,6 +270,7 @@ function FormPage() {
                   id='role'
                   name='role'
                   type='select'
+                  popoverTrigger={{ id: 'role' }}
                   items={[
                     { value: '1', label: 'Developer' },
                     { value: '2', label: 'Admin' },
@@ -283,6 +289,8 @@ function FormPage() {
             return (
               <field.Label htmlFor='birthdate' label='Birthdate' required>
                 <field.InputController
+                  id='birthdate'
+                  name='birthdate'
                   type='date'
                   selected={field.state.value}
                   onSelect={(val) => field.handleChange(val!)}
@@ -296,8 +304,10 @@ function FormPage() {
         <form.AppField key='dateRange' name='dateRange'>
           {(field) => {
             return (
-              <field.Label htmlFor='dateRange' label='DateRange' required>
+              <field.Label htmlFor='dateRange' label='dateRange' required>
                 <field.InputController
+                  id='dateRange'
+                  name='dateRange'
                   type='date-range'
                   selected={field.state.value}
                   onSelect={(val) => field.handleChange(val as { from: Date; to: Date })}
@@ -307,12 +317,14 @@ function FormPage() {
           }}
         </form.AppField>
 
-        <form.AppField key='hobby' name='hobby'>
+        <form.AppField name='hobby'>
           {(field) => {
             return (
-              <field.Label htmlFor='hobby' label='Hobby' required>
+              <field.Label htmlFor='hobby' label='Hobby' surpressHtmlForInput required>
                 <field.InputController
                   type='checkbox'
+                  id={field.name}
+                  name={field.name}
                   checked={field.state.value}
                   onCheckedChange={(val) => field.handleChange(val)}
                   options={[
@@ -322,7 +334,7 @@ function FormPage() {
                     { value: 'Playing Games', label: 'Playing Games' },
                     { value: 'Soccer', label: 'Soccer' },
                   ]}
-                  className='grid grid-cols-1 gap-2 md:grid-cols-2 lg:w-1/2'
+                  className='grid grid-cols-1 gap-1.5 md:grid-cols-2 lg:w-1/2'
                 />
               </field.Label>
             )
@@ -359,7 +371,7 @@ function FormPage() {
             const value = field.state.value || []
 
             return (
-              <field.Label label='arrayOfObject'>
+              <field.Label htmlFor='arrayOfObject' label='arrayOfObject' surpressHtmlForInput>
                 <div className='overflow-y-auto'>
                   <Table
                     className={cn({
@@ -375,7 +387,7 @@ function FormPage() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {value.map((item, index) => {
+                      {value.map((_, index) => {
                         return (
                           <TableRow key={index}>
                             <TableCell>
@@ -411,6 +423,8 @@ function FormPage() {
                                     <field.Label label=''>
                                       <field.InputController
                                         type='radio'
+                                        id={subField.name}
+                                        name={subField.name}
                                         value={subField.state.value}
                                         onValueChange={(val) => subField.handleChange(val)}
                                         options={[

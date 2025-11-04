@@ -76,7 +76,7 @@ function Combobox<T extends ComboboxItem>({
           role='combobox'
           aria-expanded={stateOpen}
           className={cn(
-            'w-full justify-between text-[93.75%] font-normal',
+            'w-full justify-between font-normal in-data-[slot=popover-content]:text-[93.75%]',
             popoverTrigger?.className
           )}
         >
