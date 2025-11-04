@@ -79,13 +79,15 @@ function InputController<T extends keyof InputControllerProps>({
   }
 
   if (isType('select', props)) {
-    const { className, options = [], ...rest } = props
+    const { className, items = [], ...rest } = props
     return (
       <Combobox
         {...rest}
-        disabled={isDisabled}
-        aria-invalid={hasError}
-        options={options || []}
+        popoverTrigger={{
+          'aria-invalid': hasError,
+          disabled: isDisabled,
+        }}
+        items={items}
         className={cn('w-full', className)}
       />
     )

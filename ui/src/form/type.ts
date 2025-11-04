@@ -1,9 +1,8 @@
 import type { OnSelectHandler, PropsMulti, PropsRange, PropsSingle } from 'react-day-picker'
-import type { HTMLInputTypeAttribute } from 'react'
 import type * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
 import type * as CheckboxPrimitive from '@radix-ui/react-checkbox'
 import type { TCalendar } from '@/input-calendar'
-import type { ComboboxProps } from '@/combobox'
+import type { ComboboxItem, ComboboxProps } from '@/combobox'
 
 interface InputOption {
   value: string
@@ -19,9 +18,7 @@ type RadioProps = React.ComponentProps<typeof RadioGroupPrimitive.Root> & {
 }
 
 // select props
-type SelectProps = Omit<ComboboxProps, 'type'> & {
-  options: InputOption[]
-}
+type SelectProps = ComboboxProps<ComboboxItem>
 
 type CalendarModeType = 'single' | 'multiple' | 'range'
 
@@ -77,10 +74,26 @@ interface AvatarProps {
   description?: React.ReactNode
 }
 
-type DefaultInputType = Exclude<
-  HTMLInputTypeAttribute,
-  'date' | 'radio' | 'checkbox' | 'hidden' | 'file'
->
+type DefaultInputType =
+  | 'number'
+  | 'button'
+  | 'search'
+  | 'select'
+  | 'time'
+  | 'image'
+  | 'text'
+  | 'color'
+  | 'tel'
+  | 'url'
+  | 'email'
+  | 'submit'
+  | 'reset'
+  | 'range'
+  | 'month'
+  | 'datetime-local'
+  | 'file'
+  | 'password'
+  | 'week'
 
 type InputControllerProps = {
   textarea: TextareaProps

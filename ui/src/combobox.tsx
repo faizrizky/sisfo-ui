@@ -1,10 +1,10 @@
 'use client'
 
-import type { VariantProps } from 'class-variance-authority'
-import type { buttonVariants } from '@/button'
-import * as React from 'react'
-import { ChevronDown, ChevronUp, X } from 'lucide-react'
-import { Popover, PopoverContent, PopoverTrigger } from './popover'
+import type { ComponentProps } from 'react'
+import { useEffect, useState } from 'react'
+import { Check, ChevronsUpDown } from 'lucide-react'
+import { Popover, PopoverContent, PopoverTrigger } from '@/popover'
+import { cn } from '@/lib/utils'
 import {
   Command,
   CommandEmpty,
@@ -12,89 +12,117 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from './command'
-import { Button } from './button'
-import { cn } from '@/lib/utils'
+} from '@/command'
+import { Button } from '@/button'
 
-interface Option {
+interface ComboboxItem {
   value: string
   label: string
 }
-interface BaseProps {
-  options: Option[]
-  value?: string
-  onChange?: React.Dispatch<string>
-  placeholder?: string
+
+interface ComboboxProps<T extends ComboboxItem> {
+  onSelect?: (value: string) => void
+  selected?: string
+  items: T[]
+  placeholder?: {
+    select?: string
+    search?: string
+  }
+  popover?: ComponentProps<typeof Popover>
+  popoverContent?: ComponentProps<typeof PopoverContent>
+  popoverTrigger?: ComponentProps<typeof Button>
+  command?: ComponentProps<typeof Command>
+  commandInput?: ComponentProps<typeof CommandInput>
+  commandList?: ComponentProps<typeof CommandList>
+  commandEmpty?: ComponentProps<typeof CommandEmpty>
+  commandGroup?: ComponentProps<typeof CommandGroup>
+  commandItem?: Omit<ComponentProps<typeof CommandItem>, 'key' | 'children'>
 }
-type ButtonProps = React.ComponentProps<'button'> & VariantProps<typeof buttonVariants>
 
-type ComboboxProps = BaseProps & Omit<ButtonProps, 'value' | 'onChange'>
+function Combobox<T extends ComboboxItem>({
+  onSelect,
+  selected,
+  items,
+  placeholder,
+  popover,
+  popoverTrigger,
+  popoverContent,
+  command,
+  commandInput,
+  commandList,
+  commandEmpty,
+  commandGroup,
+  commandItem,
+}: ComboboxProps<T>) {
+  const [open, setOpen] = useState(false)
+  const [value, setValue] = useState(selected ?? '')
+  const stateOpen = popover?.open ?? open
+  const setStateOpen = popover?.onOpenChange ?? setOpen
 
-function Combobox({
-  options,
-  value: value,
-  onChange,
-  className,
-  placeholder = 'Select',
-  ...restProps
-}: ComboboxProps) {
-  const [open, setOpen] = React.useState(false)
-  const Icon = open ? ChevronUp : ChevronDown
+  // Sync local state with controlled state. Be careful!
+  // Either null/undefined considered as uncontrolled and it will be untracked.
+  useEffect(() => {
+    if (typeof selected === 'string') {
+      setValue(selected)
+    }
+  }, [selected])
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover {...popover} open={stateOpen} onOpenChange={setStateOpen}>
       <PopoverTrigger asChild>
         <Button
-          {...restProps}
-          variant='outline'
+          {...popoverTrigger}
+          variant={popoverTrigger?.variant ?? 'outline'}
           role='combobox'
-          aria-expanded={open}
+          aria-expanded={stateOpen}
           className={cn(
-            'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive justify-between font-normal hover:bg-white',
-            { 'text-muted-foreground hover:text-muted-foreground': !value },
-            {
-              'border-ring ring-ring/50 ring-[3px]': open,
-            },
-            className
+            'w-full justify-between text-[93.75%] font-normal',
+            popoverTrigger?.className
           )}
         >
-          {value ? options.find((opt) => opt.value === value)?.label : placeholder}
-          <div className='flex items-center gap-2'>
-            {value && (
-              <span
-                className='opacity-50 hover:cursor-pointer hover:opacity-100'
-                onClick={(e) => {
-                  e.preventDefault()
-                  onChange?.('')
-                }}
-              >
-                <X />
-              </span>
-            )}
-            <Icon className='opacity-50' />
-          </div>
+          <span className={value ? void 0 : 'opacity-60'}>
+            {items.find((item) => item.value === value)?.label ??
+              placeholder?.select ??
+              'Select item...'}
+          </span>
+          <ChevronsUpDown className='opacity-50' />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className='w-(--radix-popover-trigger-width) p-0'>
-        <Command>
-          <CommandInput placeholder='Search' className='h-9' />
-          <CommandList>
-            <CommandEmpty>No Data</CommandEmpty>
-            <CommandGroup>
-              {options.map((opt) => (
+      <PopoverContent
+        {...popoverContent}
+        className={cn('w-(--radix-popover-trigger-width) p-0', popoverContent?.className)}
+      >
+        <Command {...command}>
+          <CommandInput
+            {...commandInput}
+            placeholder={commandInput?.placeholder ?? placeholder?.search ?? 'Search item...'}
+            className={cn('h-9', commandInput?.className)}
+          />
+          <CommandList {...commandList}>
+            <CommandEmpty {...commandEmpty}>
+              {commandEmpty?.children ?? 'No framework found.'}
+            </CommandEmpty>
+            <CommandGroup {...commandGroup}>
+              {items.map((item) => (
                 <CommandItem
-                  key={opt.value}
-                  value={opt.value}
+                  {...commandItem}
+                  key={item.value}
+                  value={item.value}
                   onSelect={(currentValue) => {
-                    onChange?.(currentValue === value ? '' : currentValue)
+                    const updatedValue = currentValue === value ? '' : currentValue
+
+                    // Local state
+                    setValue(updatedValue)
                     setOpen(false)
+
+                    // Callback
+                    onSelect?.(updatedValue)
                   }}
-                  className={cn('hover:bg-accent! wrap-anywhere data-[selected=true]:bg-white', {
-                    'bg-accent!': value === opt.value,
-                  })}
-                  keywords={[opt.label]}
                 >
-                  {opt.label}
+                  {item.label}
+                  <Check
+                    className={cn('ml-auto', value === item.value ? 'opacity-100' : 'opacity-0')}
+                  />
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -105,5 +133,4 @@ function Combobox({
   )
 }
 
-export { Combobox }
-export type { ComboboxProps }
+export { Combobox, type ComboboxProps, type ComboboxItem }

@@ -52,6 +52,7 @@ function FormPage() {
         { value: 'Soccer', label: 'Soccer' },
       ]
     ),
+    // @ts-expect-error ignore type table, its custom type
     createEntry('arrayOfObject', 'arrayOfObject', 'table', [
       {
         name: '',
@@ -261,14 +262,16 @@ function FormPage() {
             return (
               <field.Label htmlFor='role' label='Role' required>
                 <field.InputController
+                  id='role'
+                  name='role'
                   type='select'
-                  options={[
+                  items={[
                     { value: '1', label: 'Developer' },
                     { value: '2', label: 'Admin' },
                     { value: '3', label: 'Trainee' },
                   ]}
-                  value={field.state.value}
-                  onChange={(val) => field.handleChange(val)}
+                  selected={field.state.value}
+                  onSelect={(val) => field.handleChange(val as string)}
                 />
               </field.Label>
             )
