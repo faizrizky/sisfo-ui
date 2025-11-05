@@ -2,7 +2,7 @@
 
 import { cn } from '$/lib/utils'
 
-export * from '$/ui/table-view'
+export * from '$/components/table-view'
 
 function Table({ className, ...props }: React.ComponentProps<'table'>) {
   return (

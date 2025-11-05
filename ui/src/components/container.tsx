@@ -1,11 +1,11 @@
 'use client'
 
-import type { BreadcrumbsProps } from '$/ui/breadcrumbs'
+import type { BreadcrumbsProps } from '$/components/breadcrumbs'
 import { isValidElement } from 'react'
 import { usePathname } from 'next/navigation'
 import { Slot } from '@radix-ui/react-slot'
-import { Breadcrumbs, BreadcrumbsLinked } from '$/ui/breadcrumbs'
 import { cn } from '$/lib/utils'
+import { Breadcrumbs, BreadcrumbsLinked } from '$/components/breadcrumbs'
 
 interface ContainerProps {
   headline?: React.ReactNode

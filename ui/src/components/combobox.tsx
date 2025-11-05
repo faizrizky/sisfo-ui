@@ -3,7 +3,8 @@
 import type { ComponentProps } from 'react'
 import { useEffect, useState } from 'react'
 import { Check, ChevronsUpDown } from 'lucide-react'
-import { Popover, PopoverContent, PopoverTrigger } from '$/ui/popover'
+import { cn } from '$/lib/utils'
+import { Popover, PopoverContent, PopoverTrigger } from '$/components/popover'
 import {
   Command,
   CommandEmpty,
@@ -11,9 +12,8 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '$/ui/command'
-import { Button } from '$/ui/button'
-import { cn } from '$/lib/utils'
+} from '$/components/command'
+import { Button } from '$/components/button'
 
 interface ComboboxItem {
   value: string

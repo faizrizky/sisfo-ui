@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup'
 
 export default defineConfig({
-  entry: ['src/ui/**/*.{ts,tsx}'],
+  entry: ['src/components/**/*.{ts,tsx}'],
   format: ['esm', 'cjs'],
   dts: true,
   splitting: false,

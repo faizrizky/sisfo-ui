@@ -22,7 +22,7 @@
     "paths": {
       "@/*": ["./*"],
       "$/*": ["../ui/src/*"],
-      "@sisfo-remake/ui/*": ["../ui/src/ui/*"]
+      "@sisfo-remake/ui/*": ["../ui/src/components/*"]
     }
   },
   "include": [
