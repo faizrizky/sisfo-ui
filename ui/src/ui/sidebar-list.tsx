@@ -1,13 +1,13 @@
 'use client'
 
-import type { SidebarLayoutOption } from '@/sidebar-layout'
+import type { SidebarLayoutOption } from '$/ui/sidebar-layout'
 import { useEffect, useRef, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { ChevronDownIcon } from 'lucide-react'
-import { SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/sidebar'
-import { cn, joinPaths } from '@/lib/utils'
-import { collectOpenAccordions } from '@/lib/helpers'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/accordion'
+import { SidebarMenuButton, SidebarMenuItem, useSidebar } from '$/ui/sidebar'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '$/ui/accordion'
+import { cn, joinPaths } from '$/lib/utils'
+import { collectOpenAccordions } from '$/lib/helpers'
 
 interface SidebarListProps {
   items: SidebarLayoutOption[]

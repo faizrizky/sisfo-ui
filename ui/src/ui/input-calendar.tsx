@@ -10,10 +10,10 @@ import { useState } from 'react'
 import { isDateRange } from 'react-day-picker'
 import { CalendarDays, X } from 'lucide-react'
 import { default as dayjs } from 'dayjs'
-import { Popover, PopoverContent, PopoverTrigger } from './popover'
-import { Calendar } from './calendar'
-import { Button } from './button'
-import { cn } from '@/lib/utils'
+import { Popover, PopoverContent, PopoverTrigger } from '$/ui/popover'
+import { Calendar } from '$/ui/calendar'
+import { Button } from '$/ui/button'
+import { cn } from '$/lib/utils'
 
 interface CalendarProps {
   placeholder?: string

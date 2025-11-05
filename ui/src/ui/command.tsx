@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { SearchIcon } from 'lucide-react'
 import { Command as CommandPrimitive } from 'cmdk'
-import { cn } from '@/lib/utils'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '$/ui/dialog'
+import { cn } from '$/lib/utils'
 
 function Command({ className, ...props }: React.ComponentProps<typeof CommandPrimitive>) {
   return (

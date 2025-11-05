@@ -1,8 +1,8 @@
 import type { OnSelectHandler, PropsMulti, PropsRange, PropsSingle } from 'react-day-picker'
 import type * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
 import type * as CheckboxPrimitive from '@radix-ui/react-checkbox'
-import type { TCalendar } from '@/input-calendar'
-import type { ComboboxItem, ComboboxProps } from '@/combobox'
+import type { TCalendar } from '$/ui/input-calendar'
+import type { ComboboxItem, ComboboxProps } from '$/ui/combobox'
 
 interface InputOption {
   value: string

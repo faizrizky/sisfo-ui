@@ -1,11 +1,11 @@
 import type { VariantProps } from 'class-variance-authority'
-import type { buttonVariants } from '@/button'
+import type { buttonVariants } from '$/ui/button'
 import { default as React } from 'react'
 import { LoaderCircle } from 'lucide-react'
 import { useStore } from '@tanstack/react-form'
-import { cn } from '@/lib/utils'
-import { useFormContext } from '@/hooks/useAppForm'
-import { Button } from '@/button'
+import { Button } from '$/ui/button'
+import { cn } from '$/lib/utils'
+import { useFormContext } from '$/hooks/useAppForm'
 
 type SubmitButtonProps = React.ComponentProps<'button'> & VariantProps<typeof buttonVariants>
 

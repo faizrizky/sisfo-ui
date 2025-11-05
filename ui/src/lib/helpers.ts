@@ -1,5 +1,5 @@
-import type { SidebarLayoutOption } from '@/sidebar-layout'
-import { joinPaths } from '@/lib/utils'
+import type { SidebarLayoutOption } from '$/ui/sidebar-layout'
+import { joinPaths } from '$/lib/utils'
 
 function collectOpenAccordions(navs: SidebarLayoutOption[], currentPath: string): string[] {
   const result: string[] = []

@@ -1,5 +1,5 @@
 import type * as Yup from 'yup'
-import type { InputControllerProps } from '@/form/type'
+import type { InputControllerProps } from '$/form/type'
 
 type FieldEntriesType = keyof InputControllerProps
 
