@@ -704,6 +704,7 @@ export type {
   TableViewSearchProps,
   TableViewPageInputProps,
   TableViewTextTooltipProps,
+  TableViewOptionsFilter,
 }
 
 export { TableView }
