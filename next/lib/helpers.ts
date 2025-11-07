@@ -8,7 +8,7 @@ export async function mockPaginationData<T extends { id: string | number; name?:
     values: string[]
   }[]
 ) {
-  await new Promise((res) => setTimeout(res, 100))
+  await new Promise((res) => setTimeout(res, 0))
 
   const currentPage = searchParams?.page && !isNaN(+searchParams.page) ? +searchParams.page : 1
   const currentLimit = searchParams?.perPage && !isNaN(+searchParams.perPage) ? +searchParams.perPage : 10 // prettier-ignore

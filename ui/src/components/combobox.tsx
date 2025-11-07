@@ -77,6 +77,8 @@ function Combobox<T extends ComboboxItem>({
           aria-expanded={stateOpen}
           className={cn(
             'w-full justify-between font-normal in-data-[slot=popover-content]:text-[93.75%]',
+            (!popoverTrigger?.variant || popoverTrigger?.variant === 'outline') &&
+              'hover:bg-transparent',
             popoverTrigger?.className
           )}
         >
@@ -105,8 +107,8 @@ function Combobox<T extends ComboboxItem>({
             <CommandGroup {...commandGroup}>
               {items.map((item) => (
                 <CommandItem
-                  {...commandItem}
                   key={item.value}
+                  {...commandItem}
                   value={item.value}
                   onSelect={(currentValue) => {
                     const updatedValue = currentValue === value ? '' : currentValue
