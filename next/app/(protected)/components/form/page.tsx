@@ -63,6 +63,10 @@ export default function Page() {
   return (
     <Container>
       <FormField
+        onSubmit={(e) => {
+          e.preventDefault()
+          void form.handleSubmit()
+        }}
         form={form}
         column={2}
         groups={[

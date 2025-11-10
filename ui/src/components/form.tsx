@@ -326,12 +326,12 @@ function FormField<T extends FormFieldType, X extends AnyFormApi>({
                             <TableBody>
                               {data.map((_, i) => (
                                 <TableRow key={i}>
-                                  <TableCell className='h-auto max-w-16'>{i + 1}</TableCell>
+                                  <TableCell className='max-w-16'>{i + 1}</TableCell>
                                   {table.fields.map(
                                     ({ type, name, listeners, options = [], ...fieldProps }) => (
                                       <TableCell
                                         key={name}
-                                        className='h-auto min-w-50 not-first:pl-0'
+                                        className='min-w-50 align-top not-first:pl-0'
                                       >
                                         <form.Field
                                           key={i}
@@ -354,7 +354,7 @@ function FormField<T extends FormFieldType, X extends AnyFormApi>({
                                       </TableCell>
                                     )
                                   )}
-                                  <TableCell>
+                                  <TableCell className='pt-4 align-top'>
                                     <Button
                                       type='button'
                                       size='icon'
