@@ -10,7 +10,7 @@ function FieldSet({ className, ...props }: React.ComponentProps<'fieldset'>) {
     <fieldset
       data-slot='field-set'
       className={cn(
-        'flex flex-col gap-6',
+        'flex flex-col gap-1.5',
         'has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3',
         className
       )}
@@ -29,7 +29,7 @@ function FieldLegend({
       data-slot='field-legend'
       data-variant={variant}
       className={cn(
-        'mb-3 text-base font-medium',
+        'text-base font-medium',
         'data-[variant=legend]:text-base',
         'data-[variant=label]:text-base',
         className

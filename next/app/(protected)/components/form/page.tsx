@@ -2,7 +2,7 @@
 
 import type { InferType } from 'yup'
 import { useState } from 'react'
-import { formOptions } from '@tanstack/react-form'
+import { useForm } from '@tanstack/react-form'
 import { FormField } from '$/components/form'
 import { Container } from '$/components/container'
 import { yup } from '@/lib/utils'
@@ -11,7 +11,7 @@ const schema = yup.object().shape({
   fullName: yup.string().default<string>('').required('Fullname is required'),
   email: yup.string().default<string>('').required('Fullname is required'),
   password: yup.string().default<string>('').required('Password is required'),
-  gender: yup.string().default<string>('2').required('Gender is required'),
+  gender: yup.string().default<string>('').required('Gender is required'),
   music: yup.string().default<string>('').required('Music is required'),
   role: yup.string().default<string>('').required('Role is required'),
   coffee: yup.string().when('gender', {
@@ -30,6 +30,17 @@ const schema = yup.object().shape({
     .default(new Date())
     .transform((value: Date, originalValue: string) => (originalValue ? value : null))
     .required('Birthdate is required'),
+  profile: yup
+    .array()
+    .of(
+      yup.object().shape({
+        name: yup.string().required('Name is required').default<string>(''),
+        role: yup.string().required('Role is required').default<string>(''),
+      })
+    )
+    .min(1, 'Minimum 1')
+    .required('Required')
+    .default([]),
 })
 
 export default function Page() {
@@ -38,7 +49,7 @@ export default function Page() {
   })
 
   const data: InferType<typeof schema> = schema.getDefault()
-  const option = formOptions({
+  const form = useForm({
     defaultValues: data,
     validators: {
       onSubmitAsync: schema,
@@ -51,117 +62,148 @@ export default function Page() {
 
   return (
     <Container>
-      <div className='bg-background p-6'>
-        <FormField
-          // config={{ invalidFieldset: true }}
-          option={option}
-          groups={[
-            {
-              title: 'Informasi Detail',
+      <FormField
+        form={form}
+        column={2}
+        groups={[
+          {
+            title: 'Informasi Detail',
+            fields: [
+              {
+                type: 'text',
+                name: 'fullName',
+                label: 'Full Name',
+                placeholder: 'Yow',
+              },
+              {
+                type: 'text',
+                name: 'email',
+                label: 'Email',
+                placeholder: 'email',
+              },
+              {
+                type: 'password',
+                name: 'password',
+                label: 'Password',
+                placeholder: 'Password',
+              },
+              {
+                type: 'combobox',
+                name: 'music',
+                label: 'Music',
+                options: [
+                  {
+                    value: 'guitar',
+                    label: 'Guitar',
+                  },
+                  {
+                    value: 'piano',
+                    label: 'Piano',
+                  },
+                  {
+                    value: 'drum',
+                    label: 'Drum',
+                  },
+                ],
+              },
+              {
+                type: 'radio',
+                name: 'gender',
+                label: 'Gender',
+                options: [
+                  {
+                    value: '1',
+                    label: 'Male',
+                  },
+                  {
+                    value: '2',
+                    label: 'Female',
+                  },
+                ],
+                listeners: {
+                  onChange: ({ value, fieldApi }) => {
+                    if (value !== '1') {
+                      fieldApi.form.resetField('coffee')
+                    }
+
+                    setHide((prev) => ({ ...prev, coffee: value !== '1' }))
+                  },
+                },
+              },
+              {
+                type: 'radio',
+                name: 'coffee',
+                label: 'Like coffee?',
+                hide: hide.coffee,
+                options: [
+                  {
+                    value: '1',
+                    label: 'Yes',
+                  },
+                  {
+                    value: '2',
+                    label: 'No',
+                  },
+                ],
+              },
+              {
+                type: 'checkbox',
+                name: 'skills',
+                label: 'Skills',
+                options: [
+                  {
+                    value: 'javascript',
+                    label: 'Javascript',
+                  },
+                  {
+                    value: 'swift',
+                    label: 'Swift',
+                  },
+                  {
+                    value: 'flutter',
+                    label: 'Flutter',
+                  },
+                ],
+              },
+              {
+                type: 'select',
+                name: 'role',
+                label: 'Role',
+                placeholder: 'Select role...',
+                options: [
+                  {
+                    value: '1',
+                    label: 'Admin',
+                  },
+                  {
+                    value: '2',
+                    label: 'Instructor',
+                  },
+                  {
+                    value: '3',
+                    label: 'Trainee',
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            title: 'Profil Pengguna',
+            table: {
+              name: 'profile',
               fields: [
                 {
                   type: 'text',
-                  name: 'fullName',
-                  label: 'Full Name',
-                  placeholder: 'Yow',
-                  description: 'www',
+                  name: 'name',
+                  label: 'Name',
+                  placeholder: 'Enter name',
                 },
                 {
-                  type: 'text',
-                  name: 'email',
-                  label: 'Email',
-                  placeholder: 'email',
-                },
-                {
-                  type: 'password',
-                  name: 'password',
-                  label: 'Password',
-                  placeholder: 'Password',
-                },
-                {
-                  type: 'number',
-                  name: 'music',
-                  label: 'Music',
-                  placeholder: 'Hellow',
-                  options: [
-                    {
-                      value: 'guitar',
-                      label: 'Guitar',
-                    },
-                    {
-                      value: 'piano',
-                      label: 'Piano',
-                    },
-                    {
-                      value: 'drum',
-                      label: 'Drum',
-                    },
-                  ],
-                },
-                {
-                  type: 'radio',
-                  name: 'gender',
-                  label: 'Gender',
-                  options: [
-                    {
-                      value: '1',
-                      label: 'Male',
-                    },
-                    {
-                      value: '2',
-                      label: 'Female',
-                    },
-                  ],
-                  listeners: {
-                    onChange: ({ value, fieldApi }) => {
-                      if (value !== '1') {
-                        fieldApi.form.resetField('coffee')
-                      }
-
-                      setHide((prev) => ({ ...prev, coffee: value !== '1' }))
-                    },
-                  },
-                },
-                {
-                  type: 'radio',
-                  name: 'coffee',
-                  label: 'Like coffee?',
-                  hide: hide.coffee,
-                  options: [
-                    {
-                      value: '1',
-                      label: 'Yes',
-                    },
-                    {
-                      value: '2',
-                      label: 'No',
-                    },
-                  ],
-                },
-                {
-                  type: 'checkbox',
-                  name: 'skills',
-                  label: 'Skills',
-                  options: [
-                    {
-                      value: 'javascript',
-                      label: 'Javascript',
-                    },
-                    {
-                      value: 'swift',
-                      label: 'Swift',
-                    },
-                    {
-                      value: 'flutter',
-                      label: 'Flutter',
-                    },
-                  ],
-                },
-                {
-                  type: 'select',
+                  type: 'combobox',
                   name: 'role',
                   label: 'Role',
                   placeholder: 'Select role...',
+                  commandInput: { placeholder: 'Search role...' },
                   options: [
                     {
                       value: '1',
@@ -177,18 +219,12 @@ export default function Page() {
                     },
                   ],
                 },
-                {
-                  type: 'calendar-date',
-                  name: 'birthday',
-                  label: 'Birthday',
-                  // options: [],
-                },
               ],
+              // [{ value: 'sss', label: 'sss' }],
             },
-          ]}
-          submit={{ children: 'Simpan' }}
-        />
-      </div>
+          },
+        ]}
+      />
     </Container>
   )
 }

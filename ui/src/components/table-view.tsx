@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
 import { ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
-import { cn, omit, qstring } from '$/lib/utils'
+import { cn, without, qstring } from '$/lib/utils'
 import { Tooltip, TooltipContent, TooltipTrigger } from '$/components/tooltip'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '$/components/table'
 import { Popover, PopoverContent, PopoverTrigger } from '$/components/popover'
@@ -337,7 +337,7 @@ function TableViewPageInput({
         }
 
         // 3. Navigation: Update the URL query string to trigger a new data fetch.
-        router.push(qstring(pathname, selectedPage === 1 ? omit(payload, [pageKey]) : payload), {
+        router.push(qstring(pathname, selectedPage === 1 ? without(payload, [pageKey]) : payload), {
           scroll,
         })
       }}
@@ -386,7 +386,7 @@ function TableViewSearch({
         const text = search.trim()
         const payload = {
           // Exclude page from search
-          ...omit(Object.fromEntries(searchParams), [pageKey]),
+          ...without(Object.fromEntries(searchParams), [pageKey]),
           [searchKey]: text,
         }
 
@@ -398,9 +398,12 @@ function TableViewSearch({
           document.activeElement.blur()
         }
 
-        router.push(qstring(pathname, !text && searchKey ? omit(payload, [searchKey]) : payload), {
-          scroll,
-        })
+        router.push(
+          qstring(pathname, !text && searchKey ? without(payload, [searchKey]) : payload),
+          {
+            scroll,
+          }
+        )
       }}
     >
       <Input
@@ -454,10 +457,10 @@ function TableViewFilter({ groups = [], pageKey = '', scroll, ...props }: TableV
           <div key={key} className='flex flex-col gap-2'>
             <p className='font-semibold'>{title}</p>
             <Combobox
-              {...omit({ ...combobox }, ['items'])}
+              {...without({ ...combobox }, ['items'])}
               command={{ defaultValue: searchParams.get(key) ?? '-' }}
               items={items}
-              placeholder={placeholder}
+              popoverTrigger={{ children: placeholder?.select, ...combobox?.popoverTrigger }}
               popoverContent={{
                 ...combobox?.popoverContent,
                 className: cn('w-92 max-w-[calc(100vw-88px)]', combobox?.popoverContent?.className),
@@ -466,14 +469,14 @@ function TableViewFilter({ groups = [], pageKey = '', scroll, ...props }: TableV
               onSelect={
                 combobox?.onSelect ??
                 ((value) => {
-                  const payload = omit({ ...Object.fromEntries(searchParams), [key]: value }, [
+                  const payload = without({ ...Object.fromEntries(searchParams), [key]: value }, [
                     pageKey,
                   ])
 
                   // Prevent flick during navigation while its closing, duration took equal to the popover animation
                   setTimeout(
                     () =>
-                      router.push(qstring(pathname, !value ? omit(payload, [key]) : payload), {
+                      router.push(qstring(pathname, !value ? without(payload, [key]) : payload), {
                         scroll,
                       }),
                     200
@@ -549,9 +552,9 @@ function TableView<TData, TValue>({
 
   // --- Render ---
   return (
-    <div data-slot='table-container' className='bg-background flex flex-col gap-5 p-6'>
+    <div data-slot='table-container' className='flex flex-col gap-5'>
       <div className='flex flex-wrap justify-between gap-2 *:gap-2'>
-        <div>{insertBefore}</div>
+        {insertBefore && <div>{insertBefore}</div>}
         <div className='flex grow justify-end'>
           {filter?.groups?.length && <TableViewFilter {...filter} {...{ pageKey, scroll }} />}
           {beforeSearchBar}
@@ -563,9 +566,9 @@ function TableView<TData, TValue>({
           )}
         </div>
       </div>
-      <div className='before:bg-secondary before:border-border relative before:absolute before:top-0 before:right-0 before:left-0 before:h-15 before:rounded-tl-md before:rounded-tr-md before:border-b'>
+      <div className='before:bg-secondary before:border-border relative before:absolute before:top-0 before:right-0 before:left-0 before:h-15 before:rounded-tl-sm before:rounded-tr-sm before:border-b'>
         {/* This div handles horizontal scrolling (overflow-x-auto) on small screens. */}
-        <div className='relative min-h-[max(calc(100vh-289px-28px-24px-72px-24px),240px)] overflow-x-auto rounded-md md:min-h-[max(calc(100vh-224px-28px-24px-72px-24px),240px)] lg:min-h-[max(calc(100vh-224px-48px-80px),240px)]'>
+        <div className='relative min-h-[max(calc(100vh-311px),240px)] overflow-x-auto md:min-h-[max(calc(100vh-224px-28px-24px-72px-24px),240px)] lg:min-h-[max(calc(100vh-224px-48px-80px),240px)]'>
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -625,12 +628,7 @@ function TableView<TData, TValue>({
           {/* This element is positioned outside the TableBody but inside the scrolling container. */}
           {/* Using 'sticky left-0' ensures the text stays visually centered in the viewport column when horizontally scrolled. */}
           {isEmpty && (
-            // Class explanation:
-            // sticky bottom-0 left-0: Makes it stick to the bottom-left of the scroll container.
-            // -mt-6 -translate-y-28.5: These are used to manually push it up into the vertical center
-            //                         of the large empty TableCell (h-60) above it.
-            // px-4 text-center: Ensures it is visually centered horizontally in the *visible* column.
-            <div className='sticky bottom-0 left-0 -mt-6 -translate-y-[calc(1/2*max(calc(100vh-349px-40px-16px-24px),216px))] px-4 text-center md:-translate-y-[calc(1/2*max(calc(100vh-284px-40px-16px-24px),216px))]'>
+            <div className='sticky bottom-0 left-0 -mt-6 -translate-y-[calc(1/2*max(calc(100vh-349px-40px-16px-20px),216px))] px-4 text-center md:-translate-y-[calc(1/2*max(calc(100vh-284px-40px-16px-24px),216px))]'>
               Belum ada data.
             </div>
           )}
@@ -660,7 +658,7 @@ function TableView<TData, TValue>({
                   }
 
                   router.push(
-                    qstring(pathname, whereTo === 1 ? omit(payload, [pageKey]) : payload),
+                    qstring(pathname, whereTo === 1 ? without(payload, [pageKey]) : payload),
                     { scroll }
                   )
                 }}
