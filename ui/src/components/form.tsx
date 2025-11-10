@@ -369,6 +369,7 @@ function FormField<T extends FormFieldType, X extends AnyFormApi>({
                               ))}
                             </TableBody>
                           </Table>
+                          <FieldError errors={field.state.meta.errors} className='mt-3' />
                           <Button
                             type='button'
                             variant='secondary'
