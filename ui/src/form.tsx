@@ -37,7 +37,8 @@ type FormFieldUnion = {
 
 interface FormFieldElevated {
   combobox: Partial<React.ComponentProps<typeof Combobox>>
-  select: Partial<React.ComponentProps<typeof SelectValue>>
+  select: Partial<React.ComponentProps<typeof SelectValue>> &
+    Pick<React.ComponentProps<typeof Select>, 'onValueChange'>
   checkbox: Omit<Partial<React.ComponentProps<typeof Checkbox>>, 'type'>
   radio: Partial<React.ComponentProps<typeof RadioGroup>>
   text: Partial<React.ComponentProps<typeof Input>>
@@ -104,6 +105,7 @@ function FormResolver({
   //
   ...rest
 }: FormResolverProps & FormResolverConfig) {
+  const props = rest as React.ComponentProps<'input'>
   const value = (field.state.value ?? '') as string
   const fieldProps = {
     'data-invalid': config?.invalidFieldset ? isInvalid : void 0,
@@ -132,7 +134,10 @@ function FormResolver({
           }}
           items={options ?? []}
           selected={value}
-          onSelect={(val) => field.handleChange(val)}
+          onSelect={(val) => {
+            field.handleChange(val)
+            props.onSelect?.(val)
+          }}
         />
         {isInvalid ? (
           <FieldError errors={field.state.meta.errors} />
@@ -144,12 +149,19 @@ function FormResolver({
   }
 
   if (isType('select', rest)) {
-    const props = omit(rest, ['type'])
+    const { onValueChange, ...props } = omit(rest, ['type'])
 
     return (
       <Field {...fieldProps}>
         <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
-        <Select name={field.name} value={value} onValueChange={(val) => field.handleChange(val)}>
+        <Select
+          name={field.name}
+          value={value}
+          onValueChange={(val) => {
+            field.handleChange(val)
+            onValueChange?.(val)
+          }}
+        >
           <SelectTrigger id={field.name} aria-invalid={isInvalid}>
             <SelectValue {...props} placeholder={props.placeholder ?? 'Select item...'} />
           </SelectTrigger>
@@ -194,6 +206,7 @@ function FormResolver({
                       field.removeValue(index)
                     }
                   }
+                  props.onCheckedChange?.(checked)
                 }}
               />
               <FieldLabel htmlFor={`${field.name}[${index}]`} className='font-normal'>
@@ -221,7 +234,10 @@ function FormResolver({
           {...props}
           name={field.name}
           value={value}
-          onValueChange={(val) => field.handleChange(val)}
+          onValueChange={(val) => {
+            field.handleChange(val)
+            props.onValueChange?.(val)
+          }}
         >
           {options?.map((option, index) => (
             <Fragment key={option.value}>
@@ -252,9 +268,12 @@ function FormResolver({
       <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
       <Input
         autoComplete='new-password'
-        {...rest}
+        {...props}
         value={value}
-        onChange={(e) => field.handleChange(e.target.value)}
+        onChange={(e) => {
+          field.handleChange(e.target.value)
+          props.onChange?.(e)
+        }}
         id={field.name}
         name={field.name}
         aria-invalid={isInvalid}
