@@ -622,7 +622,7 @@ function TableView<TData, TValue>({
                 <TableRow className='border-b-0!'>
                   <TableCell
                     colSpan={columns.length}
-                    className='h-[max(calc(100vh-349px-40px-16px),240px)] md:h-[max(calc(100vh-284px-40px-16px),240px)]'
+                    className='h-[max(calc(100vh-349px-40px-16px),240px)] md:h-[max(calc(100vh-292px-40px-16px),240px)]'
                   />
                 </TableRow>
               )}
@@ -633,7 +633,7 @@ function TableView<TData, TValue>({
           {/* This element is positioned outside the TableBody but inside the scrolling container. */}
           {/* Using 'sticky left-0' ensures the text stays visually centered in the viewport column when horizontally scrolled. */}
           {isEmpty && (
-            <div className='sticky bottom-0 left-0 -mt-6 -translate-y-[calc(1/2*max(calc(100vh-349px-40px-16px-20px),216px))] px-4 text-center md:-translate-y-[calc(1/2*max(calc(100vh-284px-40px-16px-24px),216px))]'>
+            <div className='text-muted-foreground sticky bottom-0 left-0 -mt-6 -translate-y-[calc(1/2*max(calc(100vh-349px-40px-16px-20px),216px))] px-4 text-center md:-translate-y-[calc(1/2*max(calc(100vh-284px-40px-16px-24px),216px))]'>
               Belum ada data.
             </div>
           )}

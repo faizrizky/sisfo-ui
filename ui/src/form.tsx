@@ -313,10 +313,8 @@ function FormField<X extends AnyFormApi>({
               <FieldSet>
                 {title ? (
                   <>
-                    <FieldLegend className='sticky left-0 w-fit font-semibold data-[variant=legend]:text-xl'>
-                      {title}
-                    </FieldLegend>
-                    <FieldSeparator className='my-0 h-5' />
+                    <FieldLegend className='sticky left-0 w-fit'>{title}</FieldLegend>
+                    <FieldSeparator />
                   </>
                 ) : (
                   <FieldLegend className='sr-only'>{`unassigned-name-${index + 1}`}</FieldLegend>

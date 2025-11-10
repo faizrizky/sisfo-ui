@@ -40,7 +40,7 @@ function Container({
     <div
       {...containerProps}
       data-slot='container'
-      className={cn('mx-5 my-5 flex flex-col gap-6 md:mx-10 md:mt-10', containerProps?.className)}
+      className={cn('mx-5 my-5 flex flex-col gap-6 md:mx-10 md:my-10', containerProps?.className)}
     >
       <header
         {...headerProps}

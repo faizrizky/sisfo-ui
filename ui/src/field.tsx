@@ -29,8 +29,8 @@ function FieldLegend({
       data-slot='field-legend'
       data-variant={variant}
       className={cn(
-        'text-base font-medium',
-        'data-[variant=legend]:text-base',
+        'text-base font-semibold',
+        'data-[variant=legend]:text-xl',
         'data-[variant=label]:text-base',
         className
       )}
@@ -153,10 +153,7 @@ function FieldSeparator({
     <div
       data-slot='field-separator'
       data-content={!!children}
-      className={cn(
-        'relative -my-2 h-5 text-base group-data-[variant=outline]/field-group:-mb-2',
-        className
-      )}
+      className={cn('relative h-5 text-base', className)}
       {...props}
     >
       <Separator className='absolute inset-0 top-1/2' />

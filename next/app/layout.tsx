@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Roboto } from 'next/font/google'
+import { Toaster } from '@sisfo-remake/ui/sonner'
 import './styles.css'
 
 const robotoSans = Roboto({
@@ -19,7 +20,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en'>
-      <body className={`${robotoSans.className} text-base antialiased`}>{children}</body>
+      <body className={`${robotoSans.className} text-base antialiased`}>
+        <Toaster />
+        {children}
+      </body>
     </html>
   )
 }
