@@ -29,14 +29,18 @@ type FormFieldType =
 
 type FormFieldExtendedType<T extends FormFieldType> = T extends keyof FormFieldElevated
   ? FormFieldElevated[T]
-  : Record<string, unknown>
+  : React.ComponentProps<'input'>
+
+type FormFieldUnion = {
+  [K in FormFieldType]: FormFields<K> & FormFieldExtendedType<K>
+}[FormFieldType]
 
 interface FormFieldElevated {
-  combobox: React.ComponentProps<typeof Combobox>
-  select: React.ComponentProps<typeof SelectValue>
-  checkbox: React.ComponentProps<typeof Checkbox>
-  radio: React.ComponentProps<typeof RadioGroup>
-  text: React.ComponentProps<typeof Input>
+  combobox: Partial<React.ComponentProps<typeof Combobox>>
+  select: Partial<React.ComponentProps<typeof SelectValue>>
+  checkbox: Omit<Partial<React.ComponentProps<typeof Checkbox>>, 'type'>
+  radio: Partial<React.ComponentProps<typeof RadioGroup>>
+  text: Partial<React.ComponentProps<typeof Input>>
 }
 
 interface FormFieldFieldOption {
@@ -53,16 +57,17 @@ interface FormFields<T extends FormFieldType = 'text'> {
   listeners?: Parameters<ReturnType<typeof useForm>['Field']>[0]['listeners']
   options?: FormFieldFieldOption[]
 }
-interface FormFieldProps<T extends FormFieldType, F extends AnyFormApi>
+
+interface FormFieldProps<F extends AnyFormApi>
   extends React.ComponentProps<'form'>,
     Pick<FormResolverConfig, 'config'> {
   form: F
   groups: {
     title?: string
-    fields?: (FormFields<T> & FormFieldExtendedType<T>)[]
+    fields?: FormFieldUnion[]
     table?: {
       name: string
-      fields: (FormFields<T> & FormFieldExtendedType<T>)[]
+      fields: FormFieldUnion[]
     }
   }[]
   /**
@@ -263,7 +268,7 @@ function FormResolver({
   )
 }
 
-function FormField<T extends FormFieldType, X extends AnyFormApi>({
+function FormField<X extends AnyFormApi>({
   form: _form,
   groups,
   submit,
@@ -271,7 +276,7 @@ function FormField<T extends FormFieldType, X extends AnyFormApi>({
   config,
   column = 2,
   ...props
-}: FormFieldProps<T, X>) {
+}: FormFieldProps<X>) {
   const form = _form as unknown as ReturnType<typeof useForm>
 
   return (
@@ -343,7 +348,6 @@ function FormField<T extends FormFieldType, X extends AnyFormApi>({
                                               {...without(fieldProps, ['label', 'description'])}
                                               {...{ type, options }}
                                               field={subfield as never}
-                                              name={subfield.name}
                                               isInvalid={
                                                 subfield.state.meta.isTouched &&
                                                 !subfield.state.meta.isValid
