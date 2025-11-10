@@ -6,11 +6,9 @@ export default defineConfig({
   dts: true,
   splitting: false,
   sourcemap: true,
-  clean: false,
+  clean: true,
   outDir: 'dist',
   treeshake: false,
-  // @ts-expect-error Preserve module still work
-  preserveModules: true,
   skipNodeModulesBundle: true,
   external: ['react', 'react-dom', 'next'],
 })

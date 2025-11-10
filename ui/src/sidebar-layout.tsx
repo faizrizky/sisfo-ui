@@ -1,8 +1,7 @@
 'use client'
 
 import { Fragment } from 'react'
-import { cn } from '$/lib/utils'
-import { SidebarList } from '$/components/sidebar-list'
+import { SidebarList } from './sidebar-list'
 import {
   Sidebar,
   SidebarContent,
@@ -14,7 +13,8 @@ import {
   SidebarProvider,
   SidebarSeparator,
   SidebarTrigger,
-} from '$/components/sidebar'
+} from './sidebar'
+import { cn } from './lib/utils'
 
 interface SidebarLayoutOption {
   path: string

@@ -1,11 +1,11 @@
 import type { AnyFormApi, useForm } from '@tanstack/react-form'
 import { Fragment } from 'react/jsx-runtime'
 import { Plus, X } from 'lucide-react'
-import { cn, without, omit } from '$/lib/utils'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '$/components/table'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '$/components/select'
-import { RadioGroup, RadioGroupItem } from '$/components/radio-group'
-import { Input } from '$/components/input'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select'
+import { RadioGroup, RadioGroupItem } from './radio-group'
+import { cn, without, omit } from './lib/utils'
+import { Input } from './input'
 import {
   Field,
   FieldDescription,
@@ -16,10 +16,10 @@ import {
   FieldSeparator,
   FieldSet,
   FieldTitle,
-} from '$/components/field'
-import { Combobox } from '$/components/combobox'
-import { Checkbox } from '$/components/checkbox'
-import { Button } from '$/components/button'
+} from './field'
+import { Combobox } from './combobox'
+import { Checkbox } from './checkbox'
+import { Button } from './button'
 
 type ExcludeStringAnd<T> = T extends string ? (string extends T ? never : T) : T
 

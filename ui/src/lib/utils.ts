@@ -1,5 +1,5 @@
 import type { ClassValue } from 'clsx'
-import type { OmitExpand } from '$/type'
+import type { OmitExpand } from './type'
 import { twMerge } from 'tailwind-merge'
 import { clsx } from 'clsx'
 

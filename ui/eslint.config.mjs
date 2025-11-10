@@ -98,7 +98,6 @@ export default [
             { pattern: 'react-dom', group: 'external', position: 'before' },
             { pattern: 'next/**', group: 'external', position: 'before' },
             { pattern: '@radix-ui/**', group: 'external', position: 'before' },
-            { pattern: '$/**', group: 'internal', position: 'after' },
           ],
           alphabetize: { order: 'desc', caseInsensitive: true },
           pathGroupsExcludedImportTypes: ['type'],

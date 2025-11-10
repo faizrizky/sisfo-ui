@@ -5,13 +5,13 @@ import { useEffect, useRef, useState } from 'react'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
 import { ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
-import { cn, without, qstring } from '$/lib/utils'
-import { Tooltip, TooltipContent, TooltipTrigger } from '$/components/tooltip'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '$/components/table'
-import { Popover, PopoverContent, PopoverTrigger } from '$/components/popover'
-import { Input } from '$/components/input'
-import { Combobox } from '$/components/combobox'
-import { Button } from '$/components/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table'
+import { Popover, PopoverContent, PopoverTrigger } from './popover'
+import { cn, without, qstring } from './lib/utils'
+import { Input } from './input'
+import { Combobox } from './combobox'
+import { Button } from './button'
 
 // --- Default Configuration ---
 
@@ -553,19 +553,24 @@ function TableView<TData, TValue>({
   // --- Render ---
   return (
     <div data-slot='table-container' className='flex flex-col gap-5'>
-      <div className='flex flex-wrap justify-between gap-2 *:gap-2'>
-        {insertBefore && <div>{insertBefore}</div>}
-        <div className='flex grow justify-end'>
-          {filter?.groups?.length && <TableViewFilter {...filter} {...{ pageKey, scroll }} />}
-          {beforeSearchBar}
-          {!!Object.keys(searchProps).length && (
-            <TableViewSearch
-              {...searchProps}
-              {...{ pageKey, searchKey, icon, scroll, keepInputFocus }}
-            />
-          )}
+      {(!!insertBefore ||
+        !!beforeSearchBar ||
+        !!filter?.groups?.length ||
+        !!Object.keys(searchProps).length) && (
+        <div className='flex flex-wrap justify-between gap-2 *:gap-2'>
+          {insertBefore && <div>{insertBefore}</div>}
+          <div className='flex grow justify-end'>
+            {filter?.groups?.length && <TableViewFilter {...filter} {...{ pageKey, scroll }} />}
+            {beforeSearchBar}
+            {!!Object.keys(searchProps).length && (
+              <TableViewSearch
+                {...searchProps}
+                {...{ pageKey, searchKey, icon, scroll, keepInputFocus }}
+              />
+            )}
+          </div>
         </div>
-      </div>
+      )}
       <div className='before:bg-secondary before:border-border relative before:absolute before:top-0 before:right-0 before:left-0 before:h-15 before:rounded-tl-sm before:rounded-tr-sm before:border-b'>
         {/* This div handles horizontal scrolling (overflow-x-auto) on small screens. */}
         <div className='relative min-h-[max(calc(100vh-311px),240px)] overflow-x-auto md:min-h-[max(calc(100vh-224px-28px-24px-72px-24px),240px)] lg:min-h-[max(calc(100vh-224px-48px-80px),240px)]'>
@@ -635,7 +640,7 @@ function TableView<TData, TValue>({
         </div>
 
         {/* --- Pagination Footer --- */}
-        {!isEmpty && (
+        {!!paginationParams && !isEmpty && (
           <div className='mt-6 flex flex-col flex-wrap justify-between gap-3 lg:flex-row lg:items-center'>
             <div className='grow text-sm opacity-60'>
               {/* Display Logic: Shows "X to Y from Z data" */}

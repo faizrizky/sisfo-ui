@@ -3,7 +3,7 @@
 import { Fragment } from 'react'
 import { usePathname } from 'next/navigation'
 import { default as Link } from 'next/link'
-import { cn } from '$/lib/utils'
+import { cn } from './lib/utils'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -11,7 +11,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '$/components/breadcrumb'
+} from './breadcrumb'
 
 interface BreadcrumbsForwardedProps {
   breadcrumb?: Omit<React.ComponentProps<typeof Breadcrumb>, 'children'>

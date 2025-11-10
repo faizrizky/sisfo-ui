@@ -21,8 +21,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
-      "$/*": ["../ui/src/*"],
-      "@sisfo-remake/ui/*": ["../ui/src/components/*"]
+      "@sisfo-remake/ui/*": ["../ui/src/*"]
     }
   },
   "include": [

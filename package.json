@@ -1,9 +1,9 @@
 {
   "name": "sisfo-remake",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "scripts": {
     "dev": "concurrently \"pnpm --filter \"@sisfo-remake/ui\" dev\" \"pnpm --filter \"@sisfo-remake/next\" dev\"",
-    "build": "concurrently \"pnpm --filter \"@sisfo-remake/ui\" build\" \"pnpm --filter \"@sisfo-remake/next\" build\"",
+    "build": "concurrently \"pnpm --filter \"@sisfo-remake/ui\" build\"",
     "bump": "concurrently \"pnpm version patch\" \"pnpm --filter \"@sisfo-remake/ui\" bump\" \"pnpm --filter \"@sisfo-remake/next\" bump\"",
     "lint": "concurrently \"pnpm --filter \"@sisfo-remake/ui\" lint\" \"pnpm --filter \"@sisfo-remake/next\" lint\"",
     "format": "concurrently \"pnpm --filter \"@sisfo-remake/ui\" format\" \"pnpm --filter \"@sisfo-remake/next\" format\"",

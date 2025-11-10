@@ -3,8 +3,8 @@
 import type { InferType } from 'yup'
 import { useState } from 'react'
 import { useForm } from '@tanstack/react-form'
-import { FormField } from '$/components/form'
-import { Container } from '$/components/container'
+import { FormField } from '@sisfo-remake/ui/form'
+import { Container } from '@sisfo-remake/ui/container'
 import { yup } from '@/lib/utils'
 
 const schema = yup.object().shape({
