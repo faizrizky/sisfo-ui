@@ -1,10 +1,9 @@
 'use client'
 
-import type { ComponentProps } from 'react'
 import { useEffect, useState } from 'react'
 import { Check, ChevronsUpDown } from 'lucide-react'
-import { Popover, PopoverContent, PopoverTrigger } from '@/popover'
-import { cn } from '@/lib/utils'
+import { cn } from '$/lib/utils'
+import { Popover, PopoverContent, PopoverTrigger } from '$/components/popover'
 import {
   Command,
   CommandEmpty,
@@ -12,8 +11,8 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/command'
-import { Button } from '@/button'
+} from '$/components/command'
+import { Button } from '$/components/button'
 
 interface ComboboxItem {
   value: string
@@ -24,19 +23,16 @@ interface ComboboxProps<T extends ComboboxItem> {
   onSelect?: (value: string) => void
   selected?: string
   items: T[]
-  placeholder?: {
-    select?: string
-    search?: string
-  }
-  popover?: ComponentProps<typeof Popover>
-  popoverContent?: ComponentProps<typeof PopoverContent>
-  popoverTrigger?: ComponentProps<typeof Button>
-  command?: ComponentProps<typeof Command>
-  commandInput?: ComponentProps<typeof CommandInput>
-  commandList?: ComponentProps<typeof CommandList>
-  commandEmpty?: ComponentProps<typeof CommandEmpty>
-  commandGroup?: ComponentProps<typeof CommandGroup>
-  commandItem?: Omit<ComponentProps<typeof CommandItem>, 'key' | 'children'>
+  placeholder?: string
+  popover?: React.ComponentProps<typeof Popover>
+  popoverContent?: React.ComponentProps<typeof PopoverContent>
+  popoverTrigger?: React.ComponentProps<typeof Button>
+  command?: React.ComponentProps<typeof Command>
+  commandInput?: React.ComponentProps<typeof CommandInput>
+  commandList?: React.ComponentProps<typeof CommandList>
+  commandEmpty?: React.ComponentProps<typeof CommandEmpty>
+  commandGroup?: React.ComponentProps<typeof CommandGroup>
+  commandItem?: Omit<React.ComponentProps<typeof CommandItem>, 'key' | 'children'>
 }
 
 function Combobox<T extends ComboboxItem>({
@@ -76,26 +72,26 @@ function Combobox<T extends ComboboxItem>({
           role='combobox'
           aria-expanded={stateOpen}
           className={cn(
-            'w-full justify-between text-[93.75%] font-normal',
+            'w-full justify-between font-normal in-data-[slot=popover-content]:text-[93.75%]',
+            (!popoverTrigger?.variant || popoverTrigger?.variant === 'outline') &&
+              'hover:bg-transparent',
             popoverTrigger?.className
           )}
         >
           <span className={value ? void 0 : 'opacity-60'}>
-            {items.find((item) => item.value === value)?.label ??
-              placeholder?.select ??
-              'Select item...'}
+            {items.find((item) => item.value === value)?.label ?? placeholder ?? 'Select item...'}
           </span>
           <ChevronsUpDown className='opacity-50' />
         </Button>
       </PopoverTrigger>
       <PopoverContent
         {...popoverContent}
-        className={cn('w-[200px] p-0', popoverContent?.className)}
+        className={cn('w-(--radix-popover-trigger-width) p-0', popoverContent?.className)}
       >
         <Command {...command}>
           <CommandInput
             {...commandInput}
-            placeholder={commandInput?.placeholder ?? placeholder?.search ?? 'Search item...'}
+            placeholder={commandInput?.placeholder ?? 'Search item...'}
             className={cn('h-9', commandInput?.className)}
           />
           <CommandList {...commandList}>
@@ -105,8 +101,8 @@ function Combobox<T extends ComboboxItem>({
             <CommandGroup {...commandGroup}>
               {items.map((item) => (
                 <CommandItem
-                  {...commandItem}
                   key={item.value}
+                  {...commandItem}
                   value={item.value}
                   onSelect={(currentValue) => {
                     const updatedValue = currentValue === value ? '' : currentValue
@@ -133,4 +129,4 @@ function Combobox<T extends ComboboxItem>({
   )
 }
 
-export { Combobox }
+export { Combobox, type ComboboxProps, type ComboboxItem }

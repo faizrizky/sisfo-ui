@@ -5,16 +5,16 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { Slot } from '@radix-ui/react-slot'
 import { Menu } from 'lucide-react'
 import { cva } from 'class-variance-authority'
-import { useIsMobile } from '@/use-mobile'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/tooltip'
-import { Skeleton } from '@/skeleton'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/sheet'
-import { Separator } from '@/separator'
-import { cn } from '@/lib/utils'
-import { Input } from '@/input'
-import { Button } from '@/button'
-export * from '@/sidebar-layout'
-export * from '@/sidebar-list'
+import { cn } from '$/lib/utils'
+import { useIsMobile } from '$/hooks/use-mobile'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '$/components/tooltip'
+import { Skeleton } from '$/components/skeleton'
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '$/components/sheet'
+import { Separator } from '$/components/separator'
+import { Input } from '$/components/input'
+import { Button } from '$/components/button'
+export * from '$/components/sidebar-layout'
+export * from '$/components/sidebar-list'
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state'
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -480,7 +480,7 @@ function SidebarButton({ children, className, ...props }: React.ComponentProps<t
     <Button
       variant='ghost'
       className={cn(
-        'focus-visible:before:bg-foreground/5 hover:before:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sidebar-accent-foreground flex h-11 w-full cursor-pointer justify-start py-2.5 text-base tracking-normal *:relative before:pointer-events-none before:absolute before:right-0 before:left-0 before:h-11 before:rounded-sm before:transform-3d focus-visible:ring-0 disabled:opacity-100',
+        'focus-visible:before:bg-foreground/5 hover:before:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sidebar-accent-foreground flex h-10 w-full cursor-pointer justify-start py-2.5 text-base tracking-normal *:relative before:pointer-events-none before:absolute before:right-0 before:left-0 before:h-11 before:rounded-sm before:transform-3d focus-visible:ring-0 disabled:opacity-100',
         className
       )}
       {...props}
@@ -516,7 +516,7 @@ function SidebarMenuButton({
       data-active={isActive}
       className={cn(
         sidebarMenuButtonVariants({ variant, size }),
-        'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground h-11 items-center',
+        'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground h-10 items-center rounded-sm',
         'data-[active=true]:bg-primary! data-[active=true]:text-primary-foreground! [&_svg:not([class*="text-"])]:opacity-60',
         className
       )}

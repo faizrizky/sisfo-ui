@@ -1,8 +1,8 @@
 'use client'
 
-import { cn } from '@/lib/utils'
+import { cn } from '$/lib/utils'
 
-export * from '@/table-view'
+export * from '$/components/table-view'
 
 function Table({ className, ...props }: React.ComponentProps<'table'>) {
   return (

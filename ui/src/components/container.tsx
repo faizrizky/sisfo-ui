@@ -1,11 +1,11 @@
 'use client'
 
-import type { BreadcrumbsProps } from '@/breadcrumbs'
+import type { BreadcrumbsProps } from '$/components/breadcrumbs'
 import { isValidElement } from 'react'
 import { usePathname } from 'next/navigation'
 import { Slot } from '@radix-ui/react-slot'
-import { cn } from '@/lib/utils'
-import { Breadcrumbs, BreadcrumbsLinked } from '@/breadcrumbs'
+import { cn } from '$/lib/utils'
+import { Breadcrumbs, BreadcrumbsLinked } from '$/components/breadcrumbs'
 
 interface ContainerProps {
   headline?: React.ReactNode
@@ -14,6 +14,7 @@ interface ContainerProps {
   breadcrumbs?: Partial<BreadcrumbsProps>
   headerProps?: Omit<React.ComponentPropsWithRef<'div'>, 'children'>
   wrapperProps?: Omit<React.ComponentPropsWithRef<'div'>, 'children'>
+  contentProps?: Omit<React.ComponentPropsWithRef<'div'>, 'children'>
 }
 
 function Container({
@@ -23,6 +24,7 @@ function Container({
   headline,
   headerProps,
   wrapperProps,
+  contentProps,
   ...containerProps
 }: ContainerProps & React.ComponentPropsWithRef<'div'>) {
   const pathname = usePathname()
@@ -38,7 +40,7 @@ function Container({
     <div
       {...containerProps}
       data-slot='container'
-      className={cn('mx-7 my-7 flex flex-col gap-6 md:mx-10 md:mt-10', containerProps?.className)}
+      className={cn('mx-5 my-5 flex flex-col gap-6 md:mx-10 md:mt-10', containerProps?.className)}
     >
       <header
         {...headerProps}
@@ -65,7 +67,13 @@ function Container({
         </div>
         {afterWrapper}
       </header>
-      {containerProps?.children}
+      <div
+        {...contentProps}
+        data-slot='container-content'
+        className={cn('bg-background rounded-md p-5 md:p-6', contentProps?.className)}
+      >
+        {containerProps?.children}
+      </div>
     </div>
   )
 }

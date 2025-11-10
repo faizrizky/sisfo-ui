@@ -96,6 +96,10 @@ export default function ClientWrapper({ children }: React.PropsWithChildren) {
                   path: '/table',
                   aliases: 'Table',
                 },
+                {
+                  path: '/form',
+                  aliases: 'Form',
+                },
               ],
             },
           ],
