@@ -36,7 +36,9 @@ type FormFieldUnion = {
 }[FormFieldType]
 
 interface FormFieldElevated {
-  combobox: Partial<React.ComponentProps<typeof Combobox>>
+  combobox: Partial<React.ComponentProps<typeof Combobox>> & {
+    placeholder?: React.ReactNode
+  }
   select: Partial<React.ComponentProps<typeof SelectValue>> &
     Pick<React.ComponentProps<typeof Select>, 'onValueChange'>
   checkbox: Omit<Partial<React.ComponentProps<typeof Checkbox>>, 'type'>
@@ -136,6 +138,7 @@ function FormResolver({
           popoverTrigger={{
             id: field.name,
             'aria-invalid': isInvalid,
+            children: props?.placeholder,
           }}
           items={options ?? []}
           selected={value}
