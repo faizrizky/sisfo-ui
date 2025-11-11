@@ -100,6 +100,10 @@ export default function ClientWrapper({ children }: React.PropsWithChildren) {
                   path: '/form',
                   aliases: 'Form',
                 },
+                {
+                  path: '/dialog',
+                  aliases: 'Dialog',
+                },
               ],
             },
           ],
