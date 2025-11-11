@@ -453,16 +453,16 @@ function FormField<X extends AnyFormApi>({
               </FieldSet>
             </FieldGroup>
           ))}
-        <Field orientation='horizontal' className='flex'>
+        <Field orientation='horizontal' className='flex justify-end'>
           <Button
             {...submit}
             className={cn('bg-black text-white hover:bg-black/80', submit?.className)}
             type='submit'
           >
-            {submit?.children ?? 'Submit'}
+            {submit?.children ?? 'Simpan'}
           </Button>
           <Button {...cancel} variant='outline' type='button'>
-            {cancel?.children ?? 'Cancel'}
+            {cancel?.children ?? 'Batal'}
           </Button>
         </Field>
       </FieldGroup>
