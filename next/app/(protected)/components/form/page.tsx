@@ -78,18 +78,21 @@ export default function Page() {
                 name: 'fullName',
                 label: 'Full Name',
                 placeholder: 'Yow',
+                required: true,
               },
               {
                 type: 'text',
                 name: 'email',
                 label: 'Email',
                 placeholder: 'email',
+                required: true,
               },
               {
                 type: 'password',
                 name: 'password',
                 label: 'Password',
                 placeholder: 'Password',
+                required: true,
               },
               {
                 type: 'combobox',
@@ -109,6 +112,7 @@ export default function Page() {
                     label: 'Drum',
                   },
                 ],
+                required: true,
               },
               {
                 type: 'radio',
@@ -133,6 +137,7 @@ export default function Page() {
                     setHide((prev) => ({ ...prev, coffee: value !== '1' }))
                   },
                 },
+                required: true,
               },
               {
                 type: 'radio',
@@ -149,6 +154,7 @@ export default function Page() {
                     label: 'No',
                   },
                 ],
+                required: true,
               },
               {
                 type: 'checkbox',
@@ -168,6 +174,7 @@ export default function Page() {
                     label: 'Flutter',
                   },
                 ],
+                required: true,
               },
               {
                 type: 'select',
@@ -188,6 +195,7 @@ export default function Page() {
                     label: 'Trainee',
                   },
                 ],
+                required: true,
               },
             ],
           },

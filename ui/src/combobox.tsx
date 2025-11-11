@@ -23,7 +23,6 @@ interface ComboboxProps<T extends ComboboxItem> {
   onSelect?: (value: string) => void
   selected?: string
   items: T[]
-  placeholder?: string
   popover?: React.ComponentProps<typeof Popover>
   popoverContent?: React.ComponentProps<typeof PopoverContent>
   popoverTrigger?: React.ComponentProps<typeof Button>
@@ -39,7 +38,6 @@ function Combobox<T extends ComboboxItem>({
   onSelect,
   selected,
   items,
-  placeholder,
   popover,
   popoverTrigger,
   popoverContent,
@@ -79,7 +77,9 @@ function Combobox<T extends ComboboxItem>({
           )}
         >
           <span className={value ? void 0 : 'opacity-60'}>
-            {items.find((item) => item.value === value)?.label ?? placeholder ?? 'Select item...'}
+            {items.find((item) => item.value === value)?.label ??
+              popoverTrigger?.children ??
+              'Select item...'}
           </span>
           <ChevronsUpDown className='opacity-50' />
         </Button>
