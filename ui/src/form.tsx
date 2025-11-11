@@ -57,6 +57,7 @@ interface FormFields<T extends FormFieldType = 'text'> {
   description?: string
   listeners?: Parameters<ReturnType<typeof useForm>['Field']>[0]['listeners']
   options?: FormFieldFieldOption[]
+  required?: boolean
 }
 
 interface FormFieldProps<F extends AnyFormApi>
@@ -91,6 +92,7 @@ interface FormResolverProps {
   description?: string
   field: Parameters<Parameters<ReturnType<typeof useForm>['Field']>[0]['children']>[0]
   isInvalid: boolean
+  required?: boolean
 }
 
 function FormResolver({
@@ -102,6 +104,7 @@ function FormResolver({
   config,
   options,
   style,
+  required,
   //
   ...rest
 }: FormResolverProps & FormResolverConfig) {
@@ -124,7 +127,9 @@ function FormResolver({
 
     return (
       <Field {...fieldProps}>
-        <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
+        <FieldLabel htmlFor={field.name} className='gap-0.5'>
+          {label} {required && <span className='text-destructive'>*</span>}
+        </FieldLabel>
         <Combobox
           {...props}
           command={{ defaultValue: value || '-' }}
@@ -153,7 +158,9 @@ function FormResolver({
 
     return (
       <Field {...fieldProps}>
-        <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
+        <FieldLabel htmlFor={field.name} className='gap-0.5'>
+          {label} {required && <span className='text-destructive'>*</span>}
+        </FieldLabel>
         <Select
           name={field.name}
           value={value}
@@ -187,7 +194,9 @@ function FormResolver({
 
     return (
       <Field {...fieldProps}>
-        <FieldTitle>{label}</FieldTitle>
+        <FieldTitle className='gap-0.5'>
+          {label} {required && <span className='text-destructive'>*</span>}
+        </FieldTitle>
         <FieldGroup className='gap-1.5'>
           {options?.map((option, index) => (
             <Field key={option.value} orientation='horizontal'>
@@ -229,7 +238,9 @@ function FormResolver({
 
     return (
       <Field {...fieldProps}>
-        <FieldTitle>{label}</FieldTitle>
+        <FieldTitle className='gap-0.5'>
+          {label} {required && <span className='text-destructive'>*</span>}
+        </FieldTitle>
         <RadioGroup
           {...props}
           name={field.name}
@@ -265,7 +276,9 @@ function FormResolver({
 
   return (
     <Field {...fieldProps}>
-      <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
+      <FieldLabel htmlFor={field.name} className='gap-0.5'>
+        {label} {required && <span className='text-destructive'>*</span>}
+      </FieldLabel>
       <Input
         autoComplete='new-password'
         {...props}
@@ -413,18 +426,28 @@ function FormField<X extends AnyFormApi>({
                       gridTemplateRows: `repeat(${Math.ceil(fields.length / column)},auto)`,
                     }}
                   >
-                    {fields.map(({ type, name, listeners, options = [], ...fieldProps }) => (
-                      <form.Field key={name} listeners={listeners as never} name={name}>
-                        {(field) => (
-                          <FormResolver
-                            {...fieldProps}
-                            {...{ type, config, options }}
-                            field={field as never}
-                            isInvalid={field.state.meta.isTouched && !field.state.meta.isValid}
-                          />
-                        )}
-                      </form.Field>
-                    ))}
+                    {fields.map(
+                      ({
+                        type,
+                        name,
+                        listeners,
+                        options = [],
+                        required = false,
+                        ...fieldProps
+                      }) => (
+                        <form.Field key={name} listeners={listeners as never} name={name}>
+                          {(field) => (
+                            <FormResolver
+                              {...fieldProps}
+                              {...{ type, config, options }}
+                              field={field as never}
+                              isInvalid={field.state.meta.isTouched && !field.state.meta.isValid}
+                              required={required}
+                            />
+                          )}
+                        </form.Field>
+                      )
+                    )}
                   </Field>
                 )}
               </FieldSet>
