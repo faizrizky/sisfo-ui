@@ -16,7 +16,7 @@ export default function Page() {
           <FieldSeparator />
           <p>Documentation:</p>
           <Link
-            className='text-primary underline'
+            className='text-primary wrap-break-word underline'
             target='_blank'
             href='https://www.radix-ui.com/primitives/docs/components/dialog'
           >
@@ -42,7 +42,7 @@ export default function Page() {
           <p>
             Documentation: <br />
             <Link
-              className='text-primary underline'
+              className='text-primary wrap-break-word underline'
               target='_blank'
               href='https://sonner.emilkowal.ski/toast'
             >

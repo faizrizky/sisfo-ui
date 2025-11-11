@@ -1,5 +1,6 @@
 'use client'
 
+import { Trash2 } from 'lucide-react'
 import { cn } from './lib/utils'
 import {
   Dialog,
@@ -22,7 +23,11 @@ interface ModalDialogProps {
   description?: React.ComponentProps<typeof DialogDescription>
   footer?: React.ComponentProps<typeof DialogFooter>
   cancel?: React.ComponentProps<typeof DialogClose>
+  submit?: React.ComponentProps<typeof Button>
   children?: React.ReactNode
+  scroller?: React.ComponentProps<'div'>
+  wrapper?: React.ComponentProps<'div'>
+  centerIcon?: React.ComponentProps<'span'>
 }
 
 interface ModalProps extends ModalDialogProps {
@@ -39,6 +44,10 @@ function Modal({
   footer,
   cancel,
   children,
+  submit,
+  scroller,
+  wrapper,
+  centerIcon,
   withoutX = true,
 }: ModalProps) {
   return (
@@ -49,41 +58,57 @@ function Modal({
       <DialogContent
         {...content}
         data-without-x={withoutX}
-        className={cn(
-          'border-primary group max-h-[calc(100vh-32px)] gap-0 overflow-y-auto border-0 border-t-17 p-0',
-          content?.className
-        )}
+        className={cn('group max-h-[calc(100vh-32px)] gap-0 border-0 p-0', content?.className)}
       >
-        <DialogHeader {...header} className={cn('gap-0', header?.className)}>
-          <DialogTitle
-            {...title}
+        <div {...scroller} className={cn('max-h-[inherit] overflow-y-auto', scroller?.className)}>
+          <div
+            {...wrapper}
             className={cn(
-              'bg-secondary sticky top-0 flex h-17.5 items-center justify-center font-bold uppercase',
-              title?.className
+              'text-primary h-4.25 rounded-tl-lg rounded-tr-lg bg-current',
+              wrapper?.className
             )}
-          />
-          <DialogDescription
-            {...description}
+          >
+            {centerIcon && (
+              <span
+                {...centerIcon}
+                className={cn(
+                  '*:text-primary-foreground absolute -top-4 left-1/2 z-10 inline-flex size-11 -translate-x-1/2 items-center justify-center rounded-sm bg-current',
+                  centerIcon.className
+                )}
+              >
+                <span>{centerIcon.children}</span>
+              </span>
+            )}
+          </div>
+          <DialogHeader {...header} className={cn('gap-0', header?.className)}>
+            <DialogTitle
+              {...title}
+              className={cn(
+                'bg-secondary flex h-17.5 items-center justify-center font-bold uppercase',
+                title?.className
+              )}
+            />
+            <DialogDescription
+              {...description}
+              className={cn(
+                'text-foreground p-4 pb-0 text-center text-base md:p-6 md:pb-0',
+                description?.className
+              )}
+            />
+          </DialogHeader>
+          <DialogFooter
+            {...footer}
             className={cn(
-              'text-foreground p-4 pb-0 text-center text-base md:p-6 md:pb-0',
-              description?.className
+              'bg-background/70 sticky bottom-0 grid grid-cols-1 rounded-br-lg rounded-bl-lg p-4 text-base backdrop-blur-lg md:grid-cols-2 md:p-6',
+              footer?.className
             )}
-          />
-        </DialogHeader>
-        <DialogFooter
-          {...footer}
-          className={cn(
-            'bg-background/70 sticky bottom-0 grid grid-cols-1 rounded-br-md rounded-bl-md p-4 text-base backdrop-blur-lg md:grid-cols-2 md:p-6',
-            footer?.className
-          )}
-        >
-          <Button type='submit' className='bg-foreground text-background'>
-            Save changes
-          </Button>
-          <DialogClose {...cancel} asChild>
-            <Button variant='outline'>{cancel?.children ?? 'Cancel'}</Button>
-          </DialogClose>
-        </DialogFooter>
+          >
+            <Button {...submit}>{submit?.children ?? 'Save changes'}</Button>
+            <DialogClose {...cancel} asChild>
+              <Button variant='outline'>{cancel?.children ?? 'Cancel'}</Button>
+            </DialogClose>
+          </DialogFooter>
+        </div>
       </DialogContent>
     </Dialog>
   )
@@ -93,8 +118,9 @@ function ModalDelete({ children, ...props }: ModalProps) {
   return (
     <Modal
       {...props}
-      content={{ className: cn('border-destructive') }}
+      wrapper={{ ...props.wrapper, className: cn('text-destructive', props.wrapper?.className) }}
       title={{ children: 'HAPUS DATA?', ...props.title }}
+      centerIcon={{ children: <Trash2 /> }}
       description={{
         children: 'Anda akan menghapus data ini secara permanen',
         ...props.description,
