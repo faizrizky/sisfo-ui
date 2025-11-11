@@ -600,22 +600,30 @@ function TableView<TData, TValue>({
             <TableBody>
               {/* Renders the data rows */}
               {!isEmpty ? (
-                table.getRowModel().rows.map((row) => (
-                  <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
-                        <TableViewTextTooltip
-                          {...tooltipProps}
-                          tooltipOnOverflow={cellIds
-                            .map((s) => s.toLowerCase())
-                            .includes(cell.column.id.toLowerCase())}
-                        >
-                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                        </TableViewTextTooltip>
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))
+                table.getRowModel().rows.map((row, index) => {
+                  const rowNumber = (page - 1) * perPage + (index + 1)
+                  return (
+                    <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                      {row.getVisibleCells().map((cell) => {
+                        const isCellId = cell.column.id === 'id'
+                        return (
+                          <TableCell key={cell.id}>
+                            <TableViewTextTooltip
+                              {...tooltipProps}
+                              tooltipOnOverflow={cellIds
+                                .map((s) => s.toLowerCase())
+                                .includes(cell.column.id.toLowerCase())}
+                            >
+                              {isCellId && !cell.column.columnDef.cell
+                                ? rowNumber
+                                : flexRender(cell.column.columnDef.cell, cell.getContext())}
+                            </TableViewTextTooltip>
+                          </TableCell>
+                        )
+                      })}
+                    </TableRow>
+                  )
+                })
               ) : (
                 // Renders a large empty cell when there's no data.
                 // The actual "Belum ada data." text is rendered separately below for positioning control.
