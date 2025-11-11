@@ -2,6 +2,7 @@
 
 import { default as Link } from 'next/link'
 import { toast } from 'sonner'
+import { Modal, ModalDelete } from '@sisfo-remake/ui/modal'
 import { FieldSeparator } from '@sisfo-remake/ui/field'
 import { Container } from '@sisfo-remake/ui/container'
 import { Button } from '@sisfo-remake/ui/button'
@@ -13,7 +14,27 @@ export default function Page() {
         <div>
           <h2 className='text-xl font-medium'>Modal</h2>
           <FieldSeparator />
-          <div>TODO</div>
+          <p>Documentation:</p>
+          <Link
+            className='text-primary underline'
+            target='_blank'
+            href='https://www.radix-ui.com/primitives/docs/components/dialog'
+          >
+            https://www.radix-ui.com/primitives/docs/components/dialog
+          </Link>
+          <div className='mt-4 flex flex-wrap gap-2'>
+            <Modal
+              title={{ children: 'Edit profile' }}
+              description={{
+                children: 'Make changes to your profile here. Click save when youre done.',
+              }}
+            >
+              <Button>Primary</Button>
+            </Modal>
+            <ModalDelete>
+              <Button variant='destructive'>Delete</Button>
+            </ModalDelete>
+          </div>
         </div>
         <div>
           <h2 className='text-xl font-medium'>Toast</h2>

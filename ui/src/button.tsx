@@ -11,6 +11,8 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        monochome:
+          'bg-foreground text-background hover:bg-foreground/80 focus-visible:ring-foreground/20',
         destructive:
           'bg-destructive text-white hover:bg-red-700 dark:hover:bg-red-700/50 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
         outline:
@@ -27,7 +29,7 @@ const buttonVariants = cva(
       },
     },
     defaultVariants: {
-      variant: 'default',
+      variant: 'monochome',
       size: 'default',
     },
   }
