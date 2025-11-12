@@ -1,6 +1,6 @@
 {
   "name": "@sisfo-remake/ui",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "A UI component library for Sisfo (Remake) applications.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -26,6 +26,13 @@
     "typescript",
     "tailwind"
   ],
+  "exports": {
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "require": "./dist/*.cjs"
+    }
+  },
   "author": "Rafa Rahmandika",
   "license": "ISC",
   "publishConfig": {

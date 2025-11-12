@@ -20,8 +20,7 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"],
-      "@sisfo-remake/ui/*": ["../ui/src/*"]
+      "@/*": ["./*"]
     }
   },
   "include": [

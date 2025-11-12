@@ -1,6 +1,6 @@
 {
   "name": "sisfo-remake",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "scripts": {
     "dev": "concurrently \"pnpm --filter \"@sisfo-remake/ui\" dev\" \"pnpm --filter \"@sisfo-remake/next\" dev\"",
     "build": "concurrently \"pnpm --filter \"@sisfo-remake/ui\" build\"",

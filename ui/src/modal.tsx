@@ -60,11 +60,17 @@ function Modal({
         data-without-x={withoutX}
         className={cn('group max-h-[calc(100vh-32px)] gap-0 border-0 p-0', content?.className)}
       >
-        <div {...scroller} className={cn('max-h-[inherit] overflow-y-auto', scroller?.className)}>
+        <div
+          {...scroller}
+          className={cn(
+            'max-h-[inherit] overflow-y-auto rounded-tl-lg rounded-tr-lg',
+            scroller?.className
+          )}
+        >
           <div
             {...wrapper}
             className={cn(
-              'text-primary h-4.25 rounded-tl-lg rounded-tr-lg bg-current',
+              'text-primary absolute top-0 right-0 left-0 h-4.25 rounded-tl-[inherit] rounded-tr-[inherit] bg-current',
               wrapper?.className
             )}
           >
@@ -80,7 +86,7 @@ function Modal({
               </span>
             )}
           </div>
-          <DialogHeader {...header} className={cn('gap-0', header?.className)}>
+          <DialogHeader {...header} className={cn('gap-0 pt-4.25', header?.className)}>
             <DialogTitle
               {...title}
               className={cn(
@@ -99,14 +105,18 @@ function Modal({
           <DialogFooter
             {...footer}
             className={cn(
-              'bg-background/70 sticky bottom-0 grid grid-cols-1 rounded-br-lg rounded-bl-lg p-4 text-base backdrop-blur-lg md:grid-cols-2 md:p-6',
+              'grid grid-cols-1 p-4 text-base md:grid-cols-2 md:p-6',
               footer?.className
             )}
           >
-            <Button {...submit}>{submit?.children ?? 'Save changes'}</Button>
-            <DialogClose {...cancel} asChild>
-              <Button variant='outline'>{cancel?.children ?? 'Cancel'}</Button>
-            </DialogClose>
+            {footer?.children ?? (
+              <>
+                <Button {...submit}>{submit?.children ?? 'Save changes'}</Button>
+                <DialogClose {...cancel} asChild>
+                  <Button variant='outline'>{cancel?.children ?? 'Cancel'}</Button>
+                </DialogClose>
+              </>
+            )}
           </DialogFooter>
         </div>
       </DialogContent>
