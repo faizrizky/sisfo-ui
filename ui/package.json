@@ -26,6 +26,13 @@
     "typescript",
     "tailwind"
   ],
+  "exports": {
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "require": "./dist/*.cjs"
+    }
+  },
   "author": "Rafa Rahmandika",
   "license": "ISC",
   "publishConfig": {
