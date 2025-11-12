@@ -11,11 +11,6 @@ const StudentProfileStatuses: React.FC<CellContext<StudentProfile, unknown>> = (
 
 const studentProfileColumn: ColumnDef<StudentProfile>[] = [
   {
-    accessorKey: 'id',
-    header: () => 'No',
-    size: 50,
-  },
-  {
     accessorKey: 'name',
     header: () => 'Nama',
     size: 275,

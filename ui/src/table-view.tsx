@@ -60,6 +60,10 @@ interface TableViewProps<TData, TValue> extends TableViewOptions {
    * Filter group
    */
   filter?: Omit<TableViewOptionsFilter, 'pageKey' | 'scroll'>
+  /**
+   * Show Row Number
+   */
+  insertRowNumber?: boolean
 }
 
 interface TableViewOptions {
@@ -509,6 +513,7 @@ function TableView<TData, TValue>({
   keepInputFocus = true,
   beforeSearchBar,
   insertBefore,
+  insertRowNumber = true,
 }: TableViewProps<TData, TValue>) {
   const pathname = usePathname()
   const router = useRouter()
@@ -525,11 +530,21 @@ function TableView<TData, TValue>({
   const { cellIds, ...tooltipProps } = { cellIds: DEFAULT_CONFIG.TOOLTIP_CELL_IDS, ...tooltip }
   const { icon, ...searchProps } = { ...search }
 
+  const additionalRowNumber = insertRowNumber
+    ? [
+        {
+          id: 'no',
+          header: () => 'No',
+          size: 50,
+        },
+      ]
+    : []
+
   // Hook to create the core table instance from @tanstack/react-table
   const table = useReactTable({
     ...options,
     data,
-    columns,
+    columns: [...additionalRowNumber, ...columns],
     getCoreRowModel: getCoreRowModel(),
   })
 
@@ -600,22 +615,30 @@ function TableView<TData, TValue>({
             <TableBody>
               {/* Renders the data rows */}
               {!isEmpty ? (
-                table.getRowModel().rows.map((row) => (
-                  <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
-                        <TableViewTextTooltip
-                          {...tooltipProps}
-                          tooltipOnOverflow={cellIds
-                            .map((s) => s.toLowerCase())
-                            .includes(cell.column.id.toLowerCase())}
-                        >
-                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                        </TableViewTextTooltip>
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))
+                table.getRowModel().rows.map((row, index) => {
+                  const rowNumber = (page - 1) * perPage + (index + 1)
+                  return (
+                    <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
+                      {row.getVisibleCells().map((cell) => {
+                        const isRowNumber = cell.column.id === 'no'
+                        return (
+                          <TableCell key={cell.id}>
+                            <TableViewTextTooltip
+                              {...tooltipProps}
+                              tooltipOnOverflow={cellIds
+                                .map((s) => s.toLowerCase())
+                                .includes(cell.column.id.toLowerCase())}
+                            >
+                              {isRowNumber
+                                ? rowNumber
+                                : flexRender(cell.column.columnDef.cell, cell.getContext())}
+                            </TableViewTextTooltip>
+                          </TableCell>
+                        )
+                      })}
+                    </TableRow>
+                  )
+                })
               ) : (
                 // Renders a large empty cell when there's no data.
                 // The actual "Belum ada data." text is rendered separately below for positioning control.
