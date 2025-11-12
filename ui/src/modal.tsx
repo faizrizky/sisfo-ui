@@ -109,10 +109,14 @@ function Modal({
               footer?.className
             )}
           >
-            <Button {...submit}>{submit?.children ?? 'Save changes'}</Button>
-            <DialogClose {...cancel} asChild>
-              <Button variant='outline'>{cancel?.children ?? 'Cancel'}</Button>
-            </DialogClose>
+            {footer?.children ?? (
+              <>
+                <Button {...submit}>{submit?.children ?? 'Save changes'}</Button>
+                <DialogClose {...cancel} asChild>
+                  <Button variant='outline'>{cancel?.children ?? 'Cancel'}</Button>
+                </DialogClose>
+              </>
+            )}
           </DialogFooter>
         </div>
       </DialogContent>
