@@ -70,7 +70,10 @@ function Container({
       <div
         {...contentProps}
         data-slot='container-content'
-        className={cn('bg-background rounded-md p-5 md:p-6', contentProps?.className)}
+        className={cn(
+          'bg-background @container/container-content rounded-md p-5 md:p-6',
+          contentProps?.className
+        )}
       >
         {containerProps?.children}
       </div>
