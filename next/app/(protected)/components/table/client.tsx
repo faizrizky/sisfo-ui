@@ -2,7 +2,9 @@
 
 import type { TableResponse } from '@/types'
 import type { StudentProfile } from '@/feat/student/type'
+import { Plus } from 'lucide-react'
 import { TableView } from '@sisfo-remake/ui/table-view'
+import { Button } from '@sisfo-remake/ui/button'
 import { default as DUMMY } from '@/dummy.json'
 import { studentProfileColumn } from '@/columns/student-profile'
 
@@ -16,6 +18,12 @@ export function TableClient({ data, ...pagination }: TableResponse<StudentProfil
       data={data}
       search={{ placeholder: 'Cari Nama' }}
       pagination={{ searchParams: pagination }}
+      insertBefore={
+        <Button>
+          <Plus />
+          Tambah
+        </Button>
+      }
       filter={{
         groups: [
           {

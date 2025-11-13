@@ -3,7 +3,7 @@
 import type { ColumnDef, TableOptions } from '@tanstack/react-table'
 import { useEffect, useRef, useState } from 'react'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
-import { ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Forward, SlidersHorizontal } from 'lucide-react'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table'
@@ -383,7 +383,7 @@ function TableViewSearch({
   return (
     <form
       data-slot='table-search-form'
-      className='relative flex max-w-[254px] grow items-center justify-end'
+      className='relative flex max-w-[254px] grow items-center justify-end @max-[496px]/table-container:max-w-full'
       onSubmit={(e) => {
         e.preventDefault()
 
@@ -443,8 +443,15 @@ function TableViewFilter({ groups = [], pageKey = '', scroll, ...props }: TableV
           className={cn('hover:*:last:bg-background font-normal', popoverTrigger?.className)}
         >
           <SlidersHorizontal />
-          <span className='hidden md:block'>{popoverTrigger?.children ?? 'Filter'}</span>
-          <span className='bg-secondary flex h-5 min-w-5 items-center justify-center rounded p-1 text-sm'>
+          <span className='@max-[496px]/table-container:sr-only'>
+            {popoverTrigger?.children ?? 'Filter'}
+          </span>
+          <span
+            className={cn(
+              'bg-secondary flex h-5 min-w-5 items-center justify-center rounded p-1 text-sm',
+              !activeFilterLength && 'hidden'
+            )}
+          >
             {activeFilterLength}
           </span>
         </Button>
@@ -567,14 +574,18 @@ function TableView<TData, TValue>({
 
   // --- Render ---
   return (
-    <div data-slot='table-container' className='flex flex-col gap-5'>
+    <div data-slot='table-container' className='@container/table-container flex flex-col gap-5'>
       {(!!insertBefore ||
         !!beforeSearchBar ||
         !!filter?.groups?.length ||
         !!Object.keys(searchProps).length) && (
-        <div className='flex flex-wrap justify-between gap-2 *:gap-2'>
-          {insertBefore && <div>{insertBefore}</div>}
-          <div className='flex grow justify-end'>
+        <div className='flex flex-row justify-between gap-2 *:gap-2 @max-[496px]/table-container:flex-col'>
+          {insertBefore}
+          <div className='@container/table-header flex grow justify-end'>
+            <Button variant='secondary'>
+              <Forward />
+              <span className='@max-[496px]/table-container:sr-only'>Ekspor</span>
+            </Button>
             {filter?.groups?.length && <TableViewFilter {...filter} {...{ pageKey, scroll }} />}
             {beforeSearchBar}
             {!!Object.keys(searchProps).length && (
