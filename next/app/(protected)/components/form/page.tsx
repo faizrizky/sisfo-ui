@@ -5,54 +5,18 @@ import { useState } from 'react'
 import { useForm } from '@tanstack/react-form'
 import { FormField } from '@sisfo-remake/ui/form'
 import { Container } from '@sisfo-remake/ui/container'
-import { yup } from '@/lib/utils'
-
-const schema = yup.object().shape({
-  fullName: yup.string().default<string>('').required('Fullname is required'),
-  email: yup.string().default<string>('').required('Fullname is required'),
-  password: yup.string().default<string>('').required('Password is required'),
-  gender: yup.string().default<string>('').required('Gender is required'),
-  music: yup.string().default<string>('').required('Music is required'),
-  role: yup.string().default<string>('').required('Role is required'),
-  coffee: yup.string().when('gender', {
-    is: '1',
-    then: (schema) => schema.required('This field is required'),
-    otherwise: (schema) => schema,
-  }),
-  skills: yup
-    .array()
-    .of(yup.string().required())
-    .min(1, 'Required min 1')
-    .default([])
-    .required('Hobby is required'),
-  birthday: yup
-    .date()
-    .default(new Date())
-    .transform((value: Date, originalValue: string) => (originalValue ? value : null))
-    .required('Birthdate is required'),
-  profile: yup
-    .array()
-    .of(
-      yup.object().shape({
-        name: yup.string().required('Name is required').default<string>(''),
-        role: yup.string().required('Role is required').default<string>(''),
-      })
-    )
-    .min(1, 'Minimum 1')
-    .required('Required')
-    .default([]),
-})
+import { updateStudentSchema } from '@/feat/student/schema'
 
 export default function Page() {
   const [hide, setHide] = useState({
     coffee: true,
   })
 
-  const data: InferType<typeof schema> = schema.getDefault()
+  const data: InferType<typeof updateStudentSchema> = updateStudentSchema.getDefault()
   const form = useForm({
     defaultValues: data,
     validators: {
-      onSubmitAsync: schema,
+      onSubmitAsync: updateStudentSchema,
     },
     onSubmit: async ({ value }) => {
       await new Promise((resolve) => setTimeout(resolve, 200))
@@ -65,7 +29,8 @@ export default function Page() {
       <FormField
         onSubmit={(e) => {
           e.preventDefault()
-          void form.handleSubmit()
+
+          form.handleSubmit()
         }}
         form={form}
         column={2}

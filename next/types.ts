@@ -1,4 +1,9 @@
-interface TableResponse<T = object> {
+interface NextPageRequest<P = object, S = object> {
+  params: Promise<P>
+  searchParams: Promise<S>
+}
+
+interface PaginationResponse<T = null> {
   page?: string | number
   perPage?: string | number
   total?: string | number
@@ -7,6 +12,6 @@ interface TableResponse<T = object> {
   data?: T
 }
 
-type Pagination<T = object> = Omit<TableResponse<T>, 'data'>
+type Pagination<T = unknown> = Omit<PaginationResponse<T>, 'data'>
 
-export type { TableResponse, Pagination }
+export type { NextPageRequest, PaginationResponse, Pagination }

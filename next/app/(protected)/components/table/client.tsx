@@ -1,45 +1,44 @@
 'use client'
 
-import type { TableResponse } from '@/types'
-import type { StudentProfile } from '@/feat/student/type'
-import { Plus } from 'lucide-react'
+import type { PaginationResponse } from '@/types'
+import type { Student } from '@/feat/student/dto'
 import { TableView } from '@sisfo-remake/ui/table-view'
-import { Button } from '@sisfo-remake/ui/button'
-import { default as DUMMY } from '@/dummy.json'
-import { studentProfileColumn } from '@/columns/student-profile'
+import { studentProfileColumn } from '@/columns/student'
 
-export function TableClient({ data, ...pagination }: TableResponse<StudentProfile[]>) {
-  const types = [...new Set(DUMMY.students.map((student) => student.type))]
-  const categories = [...new Set(DUMMY.students.map((student) => student.category))]
-
+// ✅ [Rule: Always name as client.tsx for clarity]
+//
+// Always name the file as "client.tsx" if your server page requires
+// one single React Client Component as a wrapper.
+//
+// This helps differentiate between:
+// - `page.tsx` → Server Component (async, handles data fetching)
+// - `client.tsx` → Client Component (interactive, handles UI logic)
+//
+// By following this naming pattern, developers can immediately tell
+// where the client-side logic is handled without reading the entire file.
+//
+// ⚠️ Even if your route folder name is in another language
+//     (e.g. `/mahasiswa/daftar/client.tsx`),
+//     always name the component and file in English.
+//
+// Example:
+// Route: /mahasiswa/daftar → File: client.tsx → Component: StudentsListClient
+//
+// Reason:
+// 1. English naming is the global standard in professional codebases.
+// 2. It ensures consistency across the project, no matter the language of routes.
+// 3. It makes collaboration easier for international or future developers.
+// 4. English names also align better with React and Next.js conventions.
+//
+// Following this practice keeps your client components clear, predictable,
+// and easy to locate in large applications.
+export function TableClient({ data, ...pagination }: PaginationResponse<Student[]>) {
   return (
     <TableView
       columns={studentProfileColumn}
       data={data}
       search={{ placeholder: 'Cari Nama' }}
       pagination={{ searchParams: pagination }}
-      insertBefore={
-        <Button>
-          <Plus />
-          Tambah
-        </Button>
-      }
-      filter={{
-        groups: [
-          {
-            key: 'type',
-            title: 'Tipe',
-            placeholder: { select: 'Pilih tipe...', search: 'Cari tipe...' },
-            items: types.map((type) => ({ value: type, label: type })),
-          },
-          {
-            key: 'category',
-            title: 'Kategori',
-            placeholder: { select: 'Pilih kategori...', search: 'Cari kategori...' },
-            items: categories.map((type) => ({ value: type, label: type })),
-          },
-        ],
-      }}
     />
   )
 }

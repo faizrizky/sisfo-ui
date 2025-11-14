@@ -15,6 +15,7 @@
     "@sisfo-remake/ui": "workspace:*",
     "@tanstack/react-form": "^1.23.8",
     "@tanstack/react-table": "^8.21.3",
+    "axios": "^1.13.2",
     "babel-plugin-react-compiler": "^1.0.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.553.0",
