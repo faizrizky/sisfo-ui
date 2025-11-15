@@ -1,5 +1,4 @@
 import type { ClassValue } from 'clsx'
-import type { OmitExpand } from './type'
 import { twMerge } from 'tailwind-merge'
 import { clsx } from 'clsx'
 
@@ -144,8 +143,4 @@ function omit<T extends object, K extends keyof T>(obj: T, keys: K[]): Omit<T, K
   return without(obj, keys)
 }
 
-function omitExpand<T extends object, K extends keyof T>(obj: T, keys: K[]): OmitExpand<T, K> {
-  return without(obj, keys)
-}
-
-export { cn, omit, omitExpand, without, qstring, joinPaths }
+export { cn, omit, without, qstring, joinPaths }

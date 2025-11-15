@@ -1,7 +1,20 @@
-/* eslint-disable custom/prefer-named-export */
+interface ResponseBase<T> {
+  data: T
+  error?: unknown
+}
 
-export type Expand<T> = { [K in keyof T]: T[K] }
+interface ResponseNext<P = object, S = object> {
+  params: Promise<P>
+  searchParams: Promise<S>
+}
 
-export type OmitExpand<T, K extends keyof T> = Expand<{
-  [P in Exclude<keyof T, K>]: T[P]
-}>
+interface Pagination<T = null> {
+  page?: number
+  perPage?: number
+  total?: number
+  totalPages?: number
+  q?: string
+  data: T
+}
+
+export type { Pagination, ResponseBase, ResponseNext }

@@ -1,6 +1,6 @@
 'use client'
 
-import type { Pagination } from '@/types'
+import type { Pagination } from '@sisfo-remake/ui/lib/type'
 import type { Student } from '@/feat/student/dto'
 import { TableView } from '@sisfo-remake/ui/table-view'
 import { studentProfileColumn } from '@/columns/student'
