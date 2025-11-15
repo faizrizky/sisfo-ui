@@ -4,7 +4,7 @@
  * it’s better to put that logic in a separate file named client.tsx.
  * This keeps a clean separation between data fetching (server) and UI behavior (client).
  */
-import type { NextPageRequest, Pagination } from '@/types'
+import type { ResponseNext, Pagination } from '@/types'
 import { Container } from '@sisfo-remake/ui/container'
 import { getStudents } from '@/feat/student/api'
 import { TableClient } from '@/app/(protected)/components/table/client'
@@ -29,9 +29,9 @@ import { TableClient } from '@/app/(protected)/components/table/client'
 // 3. Code is a shared language — English is the standard in the global dev community.
 //
 // Following this rule makes your project clean, predictable, and easy to maintain.
-export default async function TablePage(props: NextPageRequest<unknown, Pagination>) {
+export default async function TablePage(props: ResponseNext<unknown, Pagination>) {
   const searchParams = await props.searchParams
-  const students = await getStudents(searchParams)
+  const { data: students } = await getStudents(searchParams)
 
   return (
     <Container>

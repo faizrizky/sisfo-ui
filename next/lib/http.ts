@@ -1,36 +1,17 @@
 // Helpers for request/response stuff
 
-import type { PaginationResponse } from '@/types'
+import type { ResponseBase } from '@/types'
 
-export interface CreatePaginationResponsePayload<T = null> {
-  data: T
-  total?: number
-  skip?: number
-  limit?: number
+export function createResponseSuccess<T>(data: T): ResponseBase<T> {
+  return { data }
 }
 
-export function createPaginationResponse<T = null>(
-  opt: CreatePaginationResponsePayload<T>
-): PaginationResponse<T> {
-  const { data, total = -1, skip = 0, limit = 30 } = opt
-  const safeLimit = limit > 0 ? limit : 30
-
-  // Fallback ketika total belum diketahui
-  if (total < 0 || Number.isNaN(total)) {
-    return {
-      page: 1,
-      perPage: safeLimit,
-      total: -1,
-      totalPages: 1,
-      data,
-    }
+export function createResponseError<T>(error: unknown, data?: T): ResponseBase<T> {
+  // This will help us debug in development mode.
+  // → It's a good habit to log the error only during development
+  //   so that production users don’t see raw errors.
+  if (process.env.APP_URL_ENV === 'development') {
+    console.log(error)
   }
-
-  return {
-    page: Math.floor(skip / safeLimit) + 1,
-    perPage: safeLimit,
-    total,
-    totalPages: Math.ceil(total / safeLimit),
-    data,
-  }
+  return { data: data as T, error: Boolean(error) }
 }

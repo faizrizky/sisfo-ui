@@ -1,4 +1,4 @@
-import type { AnyFormApi, useForm } from '@tanstack/react-form'
+import type { useForm } from '@tanstack/react-form'
 import { Fragment } from 'react/jsx-runtime'
 import { Plus, X } from 'lucide-react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table'
@@ -62,7 +62,7 @@ interface FormFields<T extends FormFieldType = 'text'> {
   required?: boolean
 }
 
-interface FormFieldProps<F extends AnyFormApi>
+interface FormFieldProps<F>
   extends React.ComponentProps<'form'>,
     Pick<FormResolverConfig, 'config'> {
   form: F
@@ -303,7 +303,7 @@ function FormResolver({
   )
 }
 
-function FormField<X extends AnyFormApi>({
+function FormField<X>({
   form: _form,
   groups,
   submit,

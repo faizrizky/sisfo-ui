@@ -3,7 +3,8 @@
 import type { Pagination } from '@/types'
 import type { Student, StudentPaginationResponseDTO } from '@/feat/student/dto'
 import { qstring } from '@sisfo-remake/ui/lib/utils'
-import { createPaginationResponse } from '@/lib/http'
+import { createResponseError, createResponseSuccess } from '@/lib/http'
+import { createPagination } from '@/lib/helpers'
 import { api } from '@/lib/axios'
 import { getAllStudentsDTO } from '@/feat/student/dto'
 import { ApiRoutes } from '@/config'
@@ -34,17 +35,10 @@ export const getStudents = async (pagination?: Pagination) => {
     //
     // In this case, we transform API data to match our table data model.
     // See the getAllStudentsDTO() function below.
-    return getAllStudentsDTO(response.data)
+    return createResponseSuccess(getAllStudentsDTO(response.data))
   } catch (error) {
-    // This will help us debug in development mode.
-    // → It's a good habit to log the error only during development
-    //   so that production users don’t see raw errors.
-    if (process.env.APP_URL_ENV === 'development') {
-      console.log(error)
-    }
-
     // When something goes wrong, return an empty pagination response.
     // → Always return a predictable structure, never `null` or `undefined`.
-    return createPaginationResponse<Student[]>({ data: [] })
+    return createResponseError(error, createPagination<Student[]>({ data: [] }))
   }
 }

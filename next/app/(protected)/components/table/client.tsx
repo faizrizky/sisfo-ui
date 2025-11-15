@@ -1,6 +1,6 @@
 'use client'
 
-import type { PaginationResponse } from '@/types'
+import type { Pagination } from '@/types'
 import type { Student } from '@/feat/student/dto'
 import { TableView } from '@sisfo-remake/ui/table-view'
 import { studentProfileColumn } from '@/columns/student'
@@ -32,7 +32,7 @@ import { studentProfileColumn } from '@/columns/student'
 //
 // Following this practice keeps your client components clear, predictable,
 // and easy to locate in large applications.
-export function TableClient({ data, ...pagination }: PaginationResponse<Student[]>) {
+export function TableClient({ data, ...pagination }: Pagination<Student[]>) {
   return (
     <TableView
       columns={studentProfileColumn}

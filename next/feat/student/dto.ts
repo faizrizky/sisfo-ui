@@ -1,4 +1,4 @@
-import { createPaginationResponse } from '@/lib/http'
+import { createPagination } from '@/lib/helpers'
 
 // DTO (Data Transfer Object)
 // → A DTO is used to *transform* API data into a shape that fits our app.
@@ -7,7 +7,7 @@ import { createPaginationResponse } from '@/lib/http'
 // but our UI might only need a few simple fields.
 // This function converts (maps) them into our internal structure.
 export function getAllStudentsDTO({ users, ...pagination }: StudentPaginationResponseDTO) {
-  return createPaginationResponse<Student[]>({
+  return createPagination<Student[]>({
     ...pagination,
     // Convert each "user" object into a simplified "Student" object
     data: users.map((user) => ({
