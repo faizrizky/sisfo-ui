@@ -55,7 +55,7 @@ function Container({
         >
           <Headline
             data-slot='container-headline'
-            className='flex flex-row items-center gap-2 text-3xl font-bold capitalize'
+            className='flex flex-row items-center gap-2 text-2xl font-bold uppercase'
           >
             {headline ?? (path[path.length - 1]?.split('-').join(' ') || 'Home')}
           </Headline>

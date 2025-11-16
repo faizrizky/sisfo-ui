@@ -599,7 +599,7 @@ function TableView<TData, TValue>({
       )}
       <div className='before:bg-secondary before:border-border relative before:absolute before:top-0 before:right-0 before:left-0 before:h-15 before:rounded-tl-sm before:rounded-tr-sm before:border-b'>
         {/* This div handles horizontal scrolling (overflow-x-auto) on small screens. */}
-        <div className='relative min-h-[max(calc(100vh-311px),240px)] overflow-x-auto md:min-h-[max(calc(100vh-224px-28px-24px-72px-24px),240px)] lg:min-h-[max(calc(100vh-224px-48px-80px),240px)]'>
+        <div className='relative min-h-60 overflow-x-auto'>
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
@@ -654,10 +654,7 @@ function TableView<TData, TValue>({
                 // Renders a large empty cell when there's no data.
                 // The actual "Belum ada data." text is rendered separately below for positioning control.
                 <TableRow className='border-b-0!'>
-                  <TableCell
-                    colSpan={columns.length}
-                    className='h-[max(calc(100vh-349px-40px-16px),240px)] md:h-[max(calc(100vh-292px-40px-16px),240px)]'
-                  />
+                  <TableCell colSpan={columns.length} className='h-60' />
                 </TableRow>
               )}
             </TableBody>
@@ -667,7 +664,7 @@ function TableView<TData, TValue>({
           {/* This element is positioned outside the TableBody but inside the scrolling container. */}
           {/* Using 'sticky left-0' ensures the text stays visually centered in the viewport column when horizontally scrolled. */}
           {isEmpty && (
-            <div className='text-muted-foreground sticky bottom-0 left-0 -mt-6 -translate-y-[calc(1/2*max(calc(100vh-349px-40px-16px-20px),216px))] px-4 text-center md:-translate-y-[calc(1/2*max(calc(100vh-284px-40px-16px-24px),216px))]'>
+            <div className='text-muted-foreground sticky bottom-0 left-0 -mt-6 -translate-y-[116px] px-4 text-center'>
               Belum ada data.
             </div>
           )}

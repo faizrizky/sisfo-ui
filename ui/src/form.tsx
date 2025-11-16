@@ -62,9 +62,7 @@ interface FormFields<T extends FormFieldType = 'text'> {
   required?: boolean
 }
 
-interface FormFieldProps<F>
-  extends React.ComponentProps<'form'>,
-    Pick<FormResolverConfig, 'config'> {
+interface FormFieldProps<F> extends Pick<FormResolverConfig, 'config'> {
   form: F
   groups: {
     title?: string
@@ -76,6 +74,8 @@ interface FormFieldProps<F>
   }[]
   /**
    * Field column not a table column
+   *
+   * @deprecated Now use container queries instead media queries
    */
   column?: number
   submit?: React.ComponentProps<typeof Button>
@@ -97,6 +97,22 @@ interface FormResolverProps {
   required?: boolean
 }
 
+interface FormResolverWrapperProps {
+  value?: string
+  name?: string
+  isViewMode?: boolean
+  children: React.ReactNode
+}
+
+function FormResolverWrapper({
+  isViewMode = false,
+  name = '',
+  value = '',
+  children,
+}: FormResolverWrapperProps) {
+  return isViewMode ? <p id={name}>{value || '-'}</p> : children
+}
+
 function FormResolver({
   label,
   description,
@@ -105,16 +121,22 @@ function FormResolver({
   //
   config,
   options,
-  style,
   required,
+  isViewMode = false,
   //
   ...rest
-}: FormResolverProps & FormResolverConfig) {
+}: FormResolverProps & FormResolverConfig & { isViewMode?: boolean }) {
   const props = rest as React.ComponentProps<'input'>
   const value = (field.state.value ?? '') as string
   const fieldProps = {
     'data-invalid': config?.invalidFieldset ? isInvalid : void 0,
-    style,
+    className: cn(
+      '*:first:cursor-default *:first:gap-0.5 *:first:select-none *:text-left',
+      'in-data-[form-preview=true]:md:@min-[1080px]/field-group:items-start',
+      'in-data-[form-preview=true]:md:@min-[1080px]/field-group:gap-x-6',
+      'in-data-[form-preview=true]:md:@min-[1080px]/field-group:grid',
+      'in-data-[form-preview=true]:md:@min-[1080px]/field-group:grid-cols-[223px_1fr]'
+    ),
   }
 
   const isType = <T extends FormFieldType, E extends { type: string }>(
@@ -124,34 +146,46 @@ function FormResolver({
     return _props?.type === _type
   }
 
+  // prettier-ignore
+  const ArteriskElement = (
+    required && !isViewMode ? <span className='text-destructive in-[table]:sr-only'>*</span> : null
+  )
+
   if (isType('combobox', rest)) {
     const props = omit(rest, ['type'])
 
     return (
       <Field {...fieldProps}>
-        <FieldLabel htmlFor={field.name} className='gap-0.5'>
-          {label} {required && <span className='text-destructive'>*</span>}
+        <FieldLabel htmlFor={field.name}>
+          {label}
+          {ArteriskElement}
         </FieldLabel>
-        <Combobox
-          {...props}
-          command={{ defaultValue: value || '-' }}
-          popoverTrigger={{
-            id: field.name,
-            'aria-invalid': isInvalid,
-            children: props?.placeholder,
-          }}
-          items={options ?? []}
-          selected={value}
-          onSelect={(val) => {
-            field.handleChange(val)
-            props.onSelect?.(val)
-          }}
-        />
-        {isInvalid ? (
-          <FieldError errors={field.state.meta.errors} />
-        ) : (
-          <FieldDescription>{description}</FieldDescription>
-        )}
+        <FormResolverWrapper
+          {...{ isViewMode }}
+          name={field.name}
+          value={options?.find((opt) => opt.value === value)?.label}
+        >
+          <Combobox
+            {...props}
+            command={{ defaultValue: value || '-' }}
+            popoverTrigger={{
+              id: field.name,
+              'aria-invalid': isInvalid,
+              children: props?.placeholder,
+            }}
+            items={options ?? []}
+            selected={value}
+            onSelect={(val) => {
+              field.handleChange(val)
+              props.onSelect?.(val)
+            }}
+          />
+          {isInvalid ? (
+            <FieldError errors={field.state.meta.errors} />
+          ) : (
+            <FieldDescription>{description}</FieldDescription>
+          )}
+        </FormResolverWrapper>
       </Field>
     )
   }
@@ -161,77 +195,95 @@ function FormResolver({
 
     return (
       <Field {...fieldProps}>
-        <FieldLabel htmlFor={field.name} className='gap-0.5'>
-          {label} {required && <span className='text-destructive'>*</span>}
+        <FieldLabel htmlFor={field.name}>
+          {label}
+          {ArteriskElement}
         </FieldLabel>
-        <Select
+        <FormResolverWrapper
+          {...{ isViewMode }}
           name={field.name}
-          value={value}
-          onValueChange={(val) => {
-            field.handleChange(val)
-            onValueChange?.(val)
-          }}
+          value={options?.find((opt) => opt.value === value)?.label}
         >
-          <SelectTrigger id={field.name} aria-invalid={isInvalid}>
-            <SelectValue {...props} placeholder={props.placeholder ?? 'Select item...'} />
-          </SelectTrigger>
-          <SelectContent>
-            {options?.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {isInvalid ? (
-          <FieldError errors={field.state.meta.errors} />
-        ) : (
-          <FieldDescription>{description}</FieldDescription>
-        )}
+          <Select
+            name={field.name}
+            value={value}
+            onValueChange={(val) => {
+              field.handleChange(val)
+              onValueChange?.(val)
+            }}
+          >
+            <SelectTrigger id={field.name} aria-invalid={isInvalid}>
+              <SelectValue {...props} placeholder={props.placeholder ?? 'Select item...'} />
+            </SelectTrigger>
+            <SelectContent>
+              {options?.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {isInvalid ? (
+            <FieldError errors={field.state.meta.errors} />
+          ) : (
+            <FieldDescription>{description}</FieldDescription>
+          )}
+        </FormResolverWrapper>
       </Field>
     )
   }
 
   if (isType('checkbox', rest)) {
     const props = omit(rest, ['type'])
+    const arrayValue = value as unknown as string[]
 
     return (
       <Field {...fieldProps}>
-        <FieldTitle className='gap-0.5'>
-          {label} {required && <span className='text-destructive'>*</span>}
+        <FieldTitle>
+          {label}
+          {ArteriskElement}
         </FieldTitle>
-        <FieldGroup className='gap-1.5'>
-          {options?.map((option, index) => (
-            <Field key={option.value} orientation='horizontal'>
-              <Checkbox
-                {...props}
-                id={`${field.name}[${index}]`}
-                name={field.name}
-                aria-invalid={isInvalid}
-                checked={value.includes(option.value)}
-                onCheckedChange={(checked) => {
-                  if (checked) {
-                    field.pushValue(option.value as never)
-                  } else {
-                    const index = value.indexOf(option.value)
-                    if (index > -1) {
-                      field.removeValue(index)
+        <FormResolverWrapper
+          {...{ isViewMode }}
+          name={field.name}
+          value={arrayValue
+            .map((val) => options?.find((opt) => opt.value === val)?.label)
+            .filter(Boolean)
+            .join(', ')}
+        >
+          <FieldGroup className='gap-1.5'>
+            {options?.map((option, index) => (
+              <Field key={option.value} orientation='horizontal'>
+                <Checkbox
+                  {...props}
+                  id={`${field.name}[${index}]`}
+                  name={field.name}
+                  aria-invalid={isInvalid}
+                  checked={value.includes(option.value)}
+                  onCheckedChange={(checked) => {
+                    if (checked) {
+                      field.pushValue(option.value as never)
+                    } else {
+                      const index = value.indexOf(option.value)
+                      if (index > -1) {
+                        field.removeValue(index)
+                      }
                     }
-                  }
-                  props.onCheckedChange?.(checked)
-                }}
-              />
-              <FieldLabel htmlFor={`${field.name}[${index}]`} className='font-normal'>
-                {option.label}
-              </FieldLabel>
-            </Field>
-          ))}
-        </FieldGroup>
-        {isInvalid ? (
-          <FieldError errors={field.state.meta.errors} />
-        ) : (
-          <FieldDescription>{description}</FieldDescription>
-        )}
+                    props.onCheckedChange?.(checked)
+                  }}
+                />
+                <FieldLabel htmlFor={`${field.name}[${index}]`} className='font-normal'>
+                  {option.label}
+                </FieldLabel>
+              </Field>
+            ))}
+          </FieldGroup>
+          {isInvalid ? (
+            <FieldError errors={field.state.meta.errors} />
+          ) : (
+            <FieldDescription>{description}</FieldDescription>
+          )}
+        </FormResolverWrapper>
       </Field>
     )
   }
@@ -241,64 +293,74 @@ function FormResolver({
 
     return (
       <Field {...fieldProps}>
-        <FieldTitle className='gap-0.5'>
-          {label} {required && <span className='text-destructive'>*</span>}
+        <FieldTitle>
+          {label}
+          {ArteriskElement}
         </FieldTitle>
-        <RadioGroup
-          {...props}
+        <FormResolverWrapper
+          {...{ isViewMode }}
           name={field.name}
-          value={value}
-          onValueChange={(val) => {
-            field.handleChange(val)
-            props.onValueChange?.(val)
-          }}
+          value={options?.find((opt) => opt.value === value)?.label}
         >
-          {options?.map((option, index) => (
-            <Fragment key={option.value}>
-              <Field {...fieldProps} orientation='horizontal'>
-                <RadioGroupItem
-                  value={option.value}
-                  aria-invalid={isInvalid}
-                  id={`${field.name}[${index}]`}
-                />
-                <FieldLabel htmlFor={`${field.name}[${index}]`} className='font-normal'>
-                  {option.label}
-                </FieldLabel>
-              </Field>
-            </Fragment>
-          ))}
-        </RadioGroup>
-        {isInvalid ? (
-          <FieldError errors={field.state.meta.errors} />
-        ) : (
-          <FieldDescription>{description}</FieldDescription>
-        )}
+          <RadioGroup
+            {...props}
+            name={field.name}
+            value={value}
+            onValueChange={(val) => {
+              field.handleChange(val)
+              props.onValueChange?.(val)
+            }}
+          >
+            {options?.map((option, index) => (
+              <Fragment key={option.value}>
+                <Field {...fieldProps} orientation='horizontal'>
+                  <RadioGroupItem
+                    value={option.value}
+                    aria-invalid={isInvalid}
+                    id={`${field.name}[${index}]`}
+                  />
+                  <FieldLabel htmlFor={`${field.name}[${index}]`} className='font-normal'>
+                    {option.label}
+                  </FieldLabel>
+                </Field>
+              </Fragment>
+            ))}
+          </RadioGroup>
+          {isInvalid ? (
+            <FieldError errors={field.state.meta.errors} />
+          ) : (
+            <FieldDescription>{description}</FieldDescription>
+          )}
+        </FormResolverWrapper>
       </Field>
     )
   }
 
   return (
     <Field {...fieldProps}>
-      <FieldLabel htmlFor={field.name} className='gap-0.5'>
-        {label} {required && <span className='text-destructive'>*</span>}
+      <FieldLabel htmlFor={field.name}>
+        {label}
+        {ArteriskElement}
       </FieldLabel>
-      <Input
-        autoComplete='new-password'
-        {...props}
-        value={value}
-        onChange={(e) => {
-          field.handleChange(e.target.value)
-          props.onChange?.(e)
-        }}
-        id={field.name}
-        name={field.name}
-        aria-invalid={isInvalid}
-      />
-      {isInvalid ? (
-        <FieldError errors={field.state.meta.errors} />
-      ) : (
-        <FieldDescription>{description}</FieldDescription>
-      )}
+      <FormResolverWrapper {...{ value, isViewMode }} name={field.name}>
+        <Input
+          autoComplete='new-password'
+          {...props}
+          value={value}
+          onChange={(e) => {
+            field.handleChange(e.target.value)
+            props.onChange?.(e)
+          }}
+          id={field.name}
+          name={field.name}
+          aria-invalid={isInvalid}
+        />
+        {isInvalid ? (
+          <FieldError errors={field.state.meta.errors} />
+        ) : (
+          <FieldDescription>{description}</FieldDescription>
+        )}
+      </FormResolverWrapper>
     </Field>
   )
 }
@@ -309,13 +371,15 @@ function FormField<X>({
   submit,
   cancel,
   config,
-  column = 2,
   ...props
-}: FormFieldProps<X>) {
+}: FormFieldProps<X> & React.ComponentProps<'form'>) {
   const form = _form as unknown as ReturnType<typeof useForm>
+  const isViewMode = !props.onSubmit || !form.options.validators
+  const isEditMode = !isViewMode
+  const Tagname = isViewMode ? ('div' as 'form') : 'form'
 
   return (
-    <form {...props}>
+    <Tagname {...props}>
       <FieldGroup>
         {groups
           .map((group) => ({
@@ -358,73 +422,94 @@ function FormField<X>({
                                     {item.label}
                                   </TableHead>
                                 ))}
-                                <TableHead className='w-25 max-w-25 min-w-25'>Action</TableHead>
+                                {isEditMode && (
+                                  <TableHead className='w-25 max-w-25 min-w-25'>Action</TableHead>
+                                )}
                               </TableRow>
                             </TableHeader>
                             <TableBody>
-                              {data.map((_, i) => (
-                                <TableRow key={i}>
-                                  <TableCell className='max-w-16'>{i + 1}</TableCell>
-                                  {table.fields.map(
-                                    ({ type, name, listeners, options = [], ...fieldProps }) => (
-                                      <TableCell
-                                        key={name}
-                                        className='min-w-50 align-top not-first:pl-0'
-                                      >
-                                        <form.Field
-                                          key={i}
-                                          name={`${field.name}[${i}].${name}`}
-                                          listeners={listeners as never}
-                                        >
-                                          {(subfield) => (
-                                            <FormResolver
-                                              {...without(fieldProps, ['label', 'description'])}
-                                              {...{ type, options }}
-                                              field={subfield as never}
-                                              isInvalid={
-                                                subfield.state.meta.isTouched &&
-                                                !subfield.state.meta.isValid
-                                              }
-                                            />
-                                          )}
-                                        </form.Field>
-                                      </TableCell>
-                                    )
-                                  )}
-                                  <TableCell className='pt-4 align-top'>
-                                    <Button
-                                      type='button'
-                                      size='icon'
-                                      variant='destructive'
-                                      onClick={() => field.removeValue(i)}
-                                      className='cursor-pointer'
-                                    >
-                                      <X />
-                                    </Button>
+                              {!data.length && isViewMode ? (
+                                <TableRow>
+                                  <TableCell className='text-center' colSpan={3}>
+                                    Belum ada data
                                   </TableCell>
                                 </TableRow>
-                              ))}
+                              ) : (
+                                data.map((_, i) => (
+                                  <TableRow key={i}>
+                                    <TableCell className='max-w-16'>{i + 1}</TableCell>
+                                    {table.fields.map(
+                                      ({
+                                        type,
+                                        name,
+                                        listeners,
+                                        required = false,
+                                        options = [],
+                                        ...fieldProps
+                                      }) => (
+                                        <TableCell
+                                          key={name}
+                                          className='min-w-50 align-top not-first:pl-0'
+                                        >
+                                          <form.Field
+                                            key={i}
+                                            name={`${field.name}[${i}].${name}`}
+                                            listeners={listeners as never}
+                                          >
+                                            {(subfield) => (
+                                              <FormResolver
+                                                {...without(fieldProps, ['label', 'description'])}
+                                                {...{ type, options, required, isViewMode }}
+                                                field={subfield as never}
+                                                isInvalid={
+                                                  subfield.state.meta.isTouched &&
+                                                  !subfield.state.meta.isValid
+                                                }
+                                              />
+                                            )}
+                                          </form.Field>
+                                        </TableCell>
+                                      )
+                                    )}
+                                    {isEditMode && (
+                                      <TableCell className='pt-4 align-top'>
+                                        <Button
+                                          type='button'
+                                          size='icon'
+                                          variant='destructive'
+                                          onClick={() => field.removeValue(i)}
+                                          className='cursor-pointer'
+                                        >
+                                          <X />
+                                        </Button>
+                                      </TableCell>
+                                    )}
+                                  </TableRow>
+                                ))
+                              )}
                             </TableBody>
                           </Table>
                           <FieldError errors={field.state.meta.errors} className='mt-3' />
-                          <Button
-                            type='button'
-                            variant='secondary'
-                            className='sticky left-1 mt-4 ml-1 w-fit'
-                            onClick={() => field.pushValue(emptyState as never)}
-                          >
-                            <Plus /> Add
-                          </Button>
+                          {isEditMode && (
+                            <Button
+                              type='button'
+                              variant='secondary'
+                              className='sticky left-1 mt-4 ml-1 w-fit'
+                              onClick={() => field.pushValue(emptyState as never)}
+                            >
+                              <Plus /> Add
+                            </Button>
+                          )}
                         </div>
                       )
                     }}
                   </form.Field>
                 ) : (
                   <Field
-                    className='grid gap-6 max-lg:grid-cols-1! lg:grid-flow-col'
+                    data-form-preview={isViewMode}
+                    className='grid grid-cols-2 gap-6 @max-[555px]/field-group:grid-cols-1 @min-[555px]/field-group:grid-flow-col'
                     style={{
-                      gridTemplateColumns: `repeat(${column},1fr)`,
-                      gridTemplateRows: `repeat(${Math.ceil(fields.length / column)},auto)`,
+                      gridTemplateRows: `repeat(${Math.ceil(fields.length / 2)},auto)`,
                     }}
                   >
                     {fields.map(
@@ -440,10 +525,9 @@ function FormField<X>({
                           {(field) => (
                             <FormResolver
                               {...fieldProps}
-                              {...{ type, config, options }}
+                              {...{ type, config, options, required, isViewMode }}
                               field={field as never}
                               isInvalid={field.state.meta.isTouched && !field.state.meta.isValid}
-                              required={required}
                             />
                           )}
                         </form.Field>
@@ -454,20 +538,22 @@ function FormField<X>({
               </FieldSet>
             </FieldGroup>
           ))}
-        <Field orientation='horizontal' className='flex justify-end'>
-          <Button
-            {...submit}
-            className={cn('bg-black text-white hover:bg-black/80', submit?.className)}
-            type='submit'
-          >
-            {submit?.children ?? 'Simpan'}
-          </Button>
-          <Button {...cancel} variant='outline' type='button'>
-            {cancel?.children ?? 'Batal'}
-          </Button>
-        </Field>
+        {isEditMode && (
+          <Field orientation='horizontal' className='flex justify-end'>
+            <Button
+              {...submit}
+              className={cn('bg-black text-white hover:bg-black/80', submit?.className)}
+              type='submit'
+            >
+              {submit?.children ?? 'Simpan'}
+            </Button>
+            <Button {...cancel} variant='outline' type='button'>
+              {cancel?.children ?? 'Batal'}
+            </Button>
+          </Field>
+        )}
       </FieldGroup>
-    </form>
+    </Tagname>
   )
 }
 
