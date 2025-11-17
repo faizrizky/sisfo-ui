@@ -8,13 +8,12 @@ import { Container } from '@sisfo-remake/ui/container'
 import { updateStudentSchema } from '@/feat/student/schema'
 
 export default function Page() {
-  const [hide, setHide] = useState({
-    coffee: true,
-  })
-
+  const [hide, setHide] = useState({ coffee: true })
   const data: InferType<typeof updateStudentSchema> = updateStudentSchema.getDefault()
+
+  // Form
   const form = useForm({
-    defaultValues: data,
+    defaultValues: { ...data, music: 'guitar' },
     validators: {
       onSubmitAsync: updateStudentSchema,
     },
@@ -33,7 +32,6 @@ export default function Page() {
           form.handleSubmit()
         }}
         form={form}
-        column={2}
         groups={[
           {
             title: 'Informasi Detail',

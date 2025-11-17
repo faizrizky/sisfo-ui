@@ -1,7 +1,7 @@
 'use server'
 
-import type { Pagination } from '@sisfo-remake/ui/lib/type'
-import type { Student, StudentPaginationResponseDTO } from '@/feat/student/dto'
+import type { Pagination, ResponseBase } from '@sisfo-remake/ui/lib/type'
+import type { Student, StudentPaginationResponseDTO, StudentResponseDTO } from '@/feat/student/dto'
 import { qstring } from '@sisfo-remake/ui/lib/utils'
 import { createResponseError, createResponseSuccess } from '@sisfo-remake/ui/lib/http'
 import { createPagination } from '@/lib/helpers'
@@ -40,5 +40,16 @@ export const getStudents = async (pagination?: Pagination) => {
     // When something goes wrong, return an empty pagination response.
     // → Always return a predictable structure, never `null` or `undefined`.
     return createResponseError(error, createPagination<Student[]>({ data: [] }))
+  }
+}
+
+export const getStudent = async (
+  id: string | number
+): Promise<ResponseBase<StudentResponseDTO | null>> => {
+  try {
+    const response = await api.get<StudentResponseDTO>(`${ApiRoutes.Student}/${id}`)
+    return createResponseSuccess(response.data)
+  } catch (error) {
+    return createResponseError(error, null)
   }
 }

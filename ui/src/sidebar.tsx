@@ -18,7 +18,7 @@ export * from './sidebar-list'
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state'
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
-const SIDEBAR_WIDTH = '19rem'
+const SIDEBAR_WIDTH = 'min(19rem,calc(100vw * 1/3))' /** @default 19rem */
 const SIDEBAR_WIDTH_MOBILE = '19rem'
 const SIDEBAR_WIDTH_ICON = '3.8125rem'
 const SIDEBAR_KEYBOARD_SHORTCUT = 'b'
