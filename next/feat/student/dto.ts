@@ -17,7 +17,7 @@ export function getAllStudentsDTO({ users, ...pagination }: StudentPaginationRes
       // Merge first, maiden, and last names into one full name
       name: [user.firstName, user.maidenName, user.lastName].join(' '),
       // If company info is missing, show "-"
-      jobsRole: user.company?.title ?? '-',
+      role: (user.role ?? '-').charAt(0).toUpperCase() + (user.role ?? '-').slice(1),
       company: user.company?.name ?? '-',
       // Keep email as is
       email: user.email,
@@ -71,7 +71,7 @@ export interface Crypto {
 export interface Student {
   id: string
   name: string
-  jobsRole: string
+  role: string
   company: string
   age: string
   email: string
