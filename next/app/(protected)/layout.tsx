@@ -104,6 +104,10 @@ export default function ClientWrapper({ children }: React.PropsWithChildren) {
                   path: '/dialog',
                   aliases: 'Dialog',
                 },
+                {
+                  path: '/summary-cards',
+                  aliases: 'Summary Cards',
+                },
               ],
             },
           ],
