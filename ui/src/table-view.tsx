@@ -1,7 +1,7 @@
 'use client'
 
-import type { ColumnDef, TableOptions } from '@tanstack/react-table'
-import { useEffect, useRef, useState } from 'react'
+import type { ColumnDef, Row, RowData, TableOptions } from '@tanstack/react-table'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
 import { ChevronLeft, ChevronRight, Forward, SlidersHorizontal } from 'lucide-react'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
@@ -28,6 +28,12 @@ const DEFAULT_CONFIG = {
 }
 
 // --- Type Definitions ---
+declare module '@tanstack/react-table' {
+  interface ColumnMeta<TData extends RowData, TValue> {
+    _?: TData | TValue | undefined
+    className?: HTMLElement['className']
+  }
+}
 
 interface TableViewProps<TData, TValue> extends TableViewOptions {
   /**
@@ -64,6 +70,7 @@ interface TableViewProps<TData, TValue> extends TableViewOptions {
    * Show Row Number
    */
   insertRowNumber?: boolean
+  renderSubComponent?: (props: { row: Row<TData> }) => React.ReactNode
 }
 
 interface TableViewOptions {
@@ -521,6 +528,7 @@ function TableView<TData, TValue>({
   beforeSearchBar,
   insertBefore,
   insertRowNumber = true,
+  renderSubComponent,
 }: TableViewProps<TData, TValue>) {
   const pathname = usePathname()
   const router = useRouter()
@@ -572,6 +580,11 @@ function TableView<TData, TValue>({
   const canPrev = page > 1
   const canNext = page < totalPages
 
+  const isPreviousRowExpanded = useCallback(
+    (index: number) => table.getRowModel().rows[index - 1]?.getIsExpanded(),
+    [table]
+  )
+
   // --- Render ---
   return (
     <div data-slot='table-container' className='@container/table-container flex flex-col gap-5'>
@@ -614,6 +627,7 @@ function TableView<TData, TValue>({
                           minWidth: 0.75 * header.column.getSize(),
                         },
                       }}
+                      className={header.column.columnDef.meta?.className}
                     >
                       {header.isPlaceholder
                         ? null
@@ -628,26 +642,46 @@ function TableView<TData, TValue>({
               {!isEmpty ? (
                 table.getRowModel().rows.map((row, index) => {
                   const rowNumber = (page - 1) * perPage + (index + 1)
+                  const hasRowNumber = !!table.getAllColumns().find((col) => col.id === 'no')
+
                   return (
-                    <TableRow key={row.id} data-state={row.getIsSelected() && 'selected'}>
-                      {row.getVisibleCells().map((cell) => {
-                        const isRowNumber = cell.column.id === 'no'
-                        return (
-                          <TableCell key={cell.id}>
-                            <TableViewTextTooltip
-                              {...tooltipProps}
-                              tooltipOnOverflow={cellIds
-                                .map((s) => s.toLowerCase())
-                                .includes(cell.column.id.toLowerCase())}
-                            >
-                              {isRowNumber
-                                ? rowNumber
-                                : flexRender(cell.column.columnDef.cell, cell.getContext())}
-                            </TableViewTextTooltip>
+                    <Fragment key={row.id}>
+                      <TableRow
+                        data-state={row.getIsSelected() && 'selected'}
+                        className={cn(
+                          row.getIsExpanded() && 'border-b-none',
+                          isPreviousRowExpanded(row.index) && 'border-t-0!'
+                        )}
+                      >
+                        {row.getVisibleCells().map((cell) => {
+                          const isRowNumber = cell.column.id === 'no'
+                          return (
+                            <TableCell key={cell.id}>
+                              <TableViewTextTooltip
+                                {...tooltipProps}
+                                tooltipOnOverflow={cellIds
+                                  .map((s) => s.toLowerCase())
+                                  .includes(cell.column.id.toLowerCase())}
+                              >
+                                {isRowNumber
+                                  ? rowNumber
+                                  : flexRender(cell.column.columnDef.cell, cell.getContext())}
+                              </TableViewTextTooltip>
+                            </TableCell>
+                          )
+                        })}
+                      </TableRow>
+                      {row.getIsExpanded() && (
+                        <TableRow className='bg-secondary/50 border-none'>
+                          {hasRowNumber && <TableCell></TableCell>}
+                          <TableCell
+                            colSpan={row.getVisibleCells().length - (hasRowNumber ? 1 : 0)}
+                          >
+                            {renderSubComponent?.({ row })}
                           </TableCell>
-                        )
-                      })}
-                    </TableRow>
+                        </TableRow>
+                      )}
+                    </Fragment>
                   )
                 })
               ) : (
