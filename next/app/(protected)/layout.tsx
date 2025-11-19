@@ -112,6 +112,10 @@ export default function ClientWrapper({ children }: React.PropsWithChildren) {
                   path: '/expanded-rows',
                   aliases: 'Table Expandable Rows',
                 },
+                {
+                  path: '/badge',
+                  aliases: 'Badge',
+                },
               ],
             },
           ],
