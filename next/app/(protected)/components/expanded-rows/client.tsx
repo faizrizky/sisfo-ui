@@ -10,7 +10,7 @@ import { TableView } from '@sisfo-remake/ui/table-view'
 import { Button } from '@sisfo-remake/ui/button'
 import { studentProfileColumn } from '@/columns/student'
 
-const renderSubComponent = (row: Row<Student>, data: Student[]) => {
+const SubComponent: React.FC<{ row: Row<Student>; data: Student[] }> = ({ row, data }) => {
   return (
     <div className='flex flex-col gap-3'>
       <span className='font-medium'>Employees at {row.original.company}:</span>
@@ -59,7 +59,7 @@ export function TableClient({ data, ...pagination }: Pagination<Student[]>) {
         getRowCanExpand: () => true,
         getExpandedRowModel: getExpandedRowModel(),
       }}
-      renderSubComponent={({ row }) => renderSubComponent(row, data)}
+      renderSubComponent={({ row }) => <SubComponent {...{ row, data }} />}
     />
   )
 }

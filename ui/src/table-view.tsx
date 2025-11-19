@@ -70,7 +70,7 @@ interface TableViewProps<TData, TValue> extends TableViewOptions {
    * Show Row Number
    */
   insertRowNumber?: boolean
-  renderSubComponent?: (props: { row: Row<TData> }) => React.ReactNode
+  renderSubComponent?: React.FC<{ row: Row<TData> }>
 }
 
 interface TableViewOptions {
@@ -528,7 +528,7 @@ function TableView<TData, TValue>({
   beforeSearchBar,
   insertBefore,
   insertRowNumber = true,
-  renderSubComponent,
+  renderSubComponent: SubComponent,
 }: TableViewProps<TData, TValue>) {
   const pathname = usePathname()
   const router = useRouter()
@@ -581,7 +581,7 @@ function TableView<TData, TValue>({
   const canNext = page < totalPages
 
   const isPreviousRowExpanded = useCallback(
-    (index: number) => table.getRowModel().rows[index - 1]?.getIsExpanded(),
+    (index: number) => !!table.getRowModel().rows[index - 1]?.getIsExpanded(),
     [table]
   )
 
@@ -653,31 +653,26 @@ function TableView<TData, TValue>({
                           isPreviousRowExpanded(row.index) && 'border-t-0!'
                         )}
                       >
-                        {row.getVisibleCells().map((cell) => {
-                          const isRowNumber = cell.column.id === 'no'
-                          return (
-                            <TableCell key={cell.id}>
-                              <TableViewTextTooltip
-                                {...tooltipProps}
-                                tooltipOnOverflow={cellIds
-                                  .map((s) => s.toLowerCase())
-                                  .includes(cell.column.id.toLowerCase())}
-                              >
-                                {isRowNumber
-                                  ? rowNumber
-                                  : flexRender(cell.column.columnDef.cell, cell.getContext())}
-                              </TableViewTextTooltip>
-                            </TableCell>
-                          )
-                        })}
+                        {row.getVisibleCells().map((cell) => (
+                          <TableCell key={cell.id}>
+                            <TableViewTextTooltip
+                              {...tooltipProps}
+                              tooltipOnOverflow={cellIds
+                                .map((s) => s.toLowerCase())
+                                .includes(cell.column.id.toLowerCase())}
+                            >
+                              {cell.column.id === 'no'
+                                ? rowNumber
+                                : flexRender(cell.column.columnDef.cell, cell.getContext())}
+                            </TableViewTextTooltip>
+                          </TableCell>
+                        ))}
                       </TableRow>
-                      {row.getIsExpanded() && (
+                      {row.getIsExpanded() && SubComponent && (
                         <TableRow className='bg-secondary/50 border-none'>
-                          {hasRowNumber && <TableCell></TableCell>}
-                          <TableCell
-                            colSpan={row.getVisibleCells().length - (hasRowNumber ? 1 : 0)}
-                          >
-                            {renderSubComponent?.({ row })}
+                          {hasRowNumber && <TableCell />}
+                          <TableCell colSpan={row.getVisibleCells().length - +hasRowNumber}>
+                            <SubComponent row={row} />
                           </TableCell>
                         </TableRow>
                       )}
