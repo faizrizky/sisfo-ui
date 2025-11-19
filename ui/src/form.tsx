@@ -235,7 +235,12 @@ function FormResolver({
 
   if (isType('checkbox', rest)) {
     const props = omit(rest, ['type'])
-    const arrayValue = value as unknown as string[]
+    const defaultValue = Array.isArray(value)
+      ? value
+          .map((val) => options?.find((opt) => opt.value === val)?.label)
+          .filter(Boolean)
+          .join(', ')
+      : ''
 
     return (
       <Field {...fieldProps}>
@@ -243,14 +248,7 @@ function FormResolver({
           {label}
           {ArteriskElement}
         </FieldTitle>
-        <FormResolverWrapper
-          {...{ isViewMode }}
-          name={field.name}
-          value={arrayValue
-            .map((val) => options?.find((opt) => opt.value === val)?.label)
-            .filter(Boolean)
-            .join(', ')}
-        >
+        <FormResolverWrapper {...{ isViewMode }} name={field.name} value={defaultValue}>
           <FieldGroup className='gap-1.5'>
             {options?.map((option, index) => (
               <Field key={option.value} orientation='horizontal'>
@@ -437,7 +435,16 @@ function FormField<X>({
                               ) : (
                                 data.map((_, i) => (
                                   <TableRow key={i}>
-                                    <TableCell className='max-w-16'>{i + 1}</TableCell>
+                                    <TableCell className='max-w-16 align-top'>
+                                      <div
+                                        className={cn(
+                                          'flex items-center',
+                                          isEditMode ? 'h-14' : 'mt-2'
+                                        )}
+                                      >
+                                        {i + 1}
+                                      </div>
+                                    </TableCell>
                                     {table.fields.map(
                                       ({
                                         type,
