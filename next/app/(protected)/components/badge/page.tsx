@@ -1,11 +1,11 @@
 import { Container } from '@sisfo-remake/ui/container'
 import { Badge } from '@sisfo-remake/ui/badge'
 
-const Wrapper = ({ children }: { children: React.ReactNode }) => {
+const Wrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <div className='flex flex-wrap items-center gap-2'>{children}</div>
 }
 
-function BadgePage() {
+export default function Page() {
   return (
     <Container>
       <div className='flex flex-col gap-4'>
@@ -52,5 +52,3 @@ function BadgePage() {
     </Container>
   )
 }
-
-export default BadgePage
