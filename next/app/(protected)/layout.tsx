@@ -108,6 +108,14 @@ export default function ClientWrapper({ children }: React.PropsWithChildren) {
                   path: '/summary-cards',
                   aliases: 'Summary Cards',
                 },
+                {
+                  path: '/expanded-rows',
+                  aliases: 'Table Expandable Rows',
+                },
+                {
+                  path: '/badge',
+                  aliases: 'Badge',
+                },
               ],
             },
           ],
