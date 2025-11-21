@@ -342,7 +342,7 @@ function FormResolver({
   }
 
   if (isType('date', rest)) {
-    const { onSelect, selected, popoverTrigger, ...props } = rest
+    const { onSelect, selected, popoverTrigger, defaultMonth, ...props } = rest
     const rawValue = (field.state.value ?? selected) as typeof selected
     const formatValue = rawValue instanceof Date ? dayjs(rawValue).format('DD MMMM YYYY') : rawValue
 
@@ -369,6 +369,7 @@ function FormResolver({
               field.handleChange(selected)
               onSelect?.(selected, triggerDate, modifiers, e)
             }}
+            defaultMonth={defaultMonth ?? rawValue ?? new Date()}
           />
           {isInvalid ? (
             <FieldError errors={field.state.meta.errors} />
