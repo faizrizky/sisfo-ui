@@ -4,6 +4,7 @@ import type { DatePickerProps } from './datepicker'
 import { Fragment } from 'react/jsx-runtime'
 import { Plus, X } from 'lucide-react'
 import { default as dayjs } from 'dayjs'
+import { Textarea } from './textarea'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select'
 import { RadioGroup, RadioGroupItem } from './radio-group'
@@ -51,6 +52,7 @@ interface FormFieldElevated {
   date: Omit<Partial<DatePickerProps<'single'>>, 'required'> & {
     placeholder?: React.ReactNode
   }
+  textarea: Partial<React.ComponentProps<typeof Textarea>>
 }
 
 interface FormFieldFieldOption {
@@ -117,7 +119,13 @@ function FormResolverWrapper({
   value = '',
   children,
 }: FormResolverWrapperProps) {
-  return isViewMode ? <p id={name}>{value || '-'}</p> : children
+  return isViewMode ? (
+    <p id={name} className='wrap-anywhere'>
+      {value || '-'}
+    </p>
+  ) : (
+    children
+  )
 }
 
 function FormResolver({
@@ -370,6 +378,37 @@ function FormResolver({
               onSelect?.(selected, triggerDate, modifiers, e)
             }}
             defaultMonth={defaultMonth ?? rawValue ?? new Date()}
+          />
+          {isInvalid ? (
+            <FieldError errors={field.state.meta.errors} />
+          ) : (
+            <FieldDescription>{description}</FieldDescription>
+          )}
+        </FormResolverWrapper>
+      </Field>
+    )
+  }
+
+  if (isType('textarea', rest)) {
+    const { onChange, className, ...props } = rest
+    return (
+      <Field {...fieldProps}>
+        <FieldLabel htmlFor={field.name}>
+          {label}
+          {ArteriskElement}
+        </FieldLabel>
+        <FormResolverWrapper {...{ value, isViewMode }} name={field.name}>
+          <Textarea
+            {...props}
+            value={value}
+            onChange={(e) => {
+              field.handleChange(e.target.value)
+              onChange?.(e)
+            }}
+            id={field.name}
+            name={field.name}
+            aria-invalid={isInvalid}
+            className={cn('min-h-[221px]', className)}
           />
           {isInvalid ? (
             <FieldError errors={field.state.meta.errors} />

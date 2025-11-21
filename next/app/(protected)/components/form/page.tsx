@@ -167,6 +167,13 @@ export default function Page() {
                 placeholder: 'Birthday',
                 required: true,
               },
+              {
+                type: 'textarea',
+                name: 'address',
+                label: 'Address',
+                placeholder: 'Address',
+                required: true,
+              },
             ],
           },
           {

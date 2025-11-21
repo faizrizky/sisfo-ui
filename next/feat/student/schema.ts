@@ -7,6 +7,7 @@ export const updateStudentSchema = yup.object().shape({
   gender: yup.string().default<string>('').required('Gender is required'),
   music: yup.string().default<string>('').required('Music is required'),
   role: yup.string().default<string>('').required('Role is required'),
+  address: yup.string().default<string>('').required('Address is required'),
   coffee: yup.string().when('gender', {
     is: '1',
     then: (schema) => schema.required('This field is required'),
