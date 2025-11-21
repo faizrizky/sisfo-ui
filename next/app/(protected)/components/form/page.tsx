@@ -160,6 +160,13 @@ export default function Page() {
                 ],
                 required: true,
               },
+              {
+                type: 'date',
+                name: 'birthday',
+                label: 'Birthday',
+                placeholder: 'Birthday',
+                required: true,
+              },
             ],
           },
           {

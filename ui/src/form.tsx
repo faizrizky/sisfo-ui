@@ -1,6 +1,9 @@
+import type { OnSelectHandler } from 'react-day-picker'
 import type { useForm } from '@tanstack/react-form'
+import type { DatePickerProps } from './datepicker'
 import { Fragment } from 'react/jsx-runtime'
 import { Plus, X } from 'lucide-react'
+import { default as dayjs } from 'dayjs'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select'
 import { RadioGroup, RadioGroupItem } from './radio-group'
@@ -17,6 +20,7 @@ import {
   FieldSet,
   FieldTitle,
 } from './field'
+import { DatePicker } from './datepicker'
 import { Combobox } from './combobox'
 import { Checkbox } from './checkbox'
 import { Button } from './button'
@@ -44,6 +48,9 @@ interface FormFieldElevated {
   checkbox: Omit<Partial<React.ComponentProps<typeof Checkbox>>, 'type'>
   radio: Partial<React.ComponentProps<typeof RadioGroup>>
   text: Partial<React.ComponentProps<typeof Input>>
+  date: Omit<Partial<DatePickerProps<'single'>>, 'required'> & {
+    placeholder?: React.ReactNode
+  }
 }
 
 interface FormFieldFieldOption {
@@ -324,6 +331,45 @@ function FormResolver({
               </Fragment>
             ))}
           </RadioGroup>
+          {isInvalid ? (
+            <FieldError errors={field.state.meta.errors} />
+          ) : (
+            <FieldDescription>{description}</FieldDescription>
+          )}
+        </FormResolverWrapper>
+      </Field>
+    )
+  }
+
+  if (isType('date', rest)) {
+    const { onSelect, selected, popoverTrigger, ...props } = rest
+    const rawValue = (field.state.value ?? selected) as typeof selected
+    const formatValue = rawValue instanceof Date ? dayjs(rawValue).format('DD MMMM YYYY') : rawValue
+
+    return (
+      <Field {...fieldProps}>
+        <FieldLabel htmlFor={field.name}>
+          {label}
+          {ArteriskElement}
+        </FieldLabel>
+        <FormResolverWrapper {...{ value: formatValue, isViewMode }} name={field.name}>
+          <DatePicker
+            {...props}
+            mode='single'
+            popoverTrigger={{
+              children: props?.placeholder,
+              ...popoverTrigger,
+              id: field.name,
+              'aria-invalid': isInvalid,
+            }}
+            selected={rawValue}
+            onSelect={(
+              ...[selected, triggerDate, modifiers, e]: Parameters<OnSelectHandler<typeof rawValue>>
+            ) => {
+              field.handleChange(selected)
+              onSelect?.(selected, triggerDate, modifiers, e)
+            }}
+          />
           {isInvalid ? (
             <FieldError errors={field.state.meta.errors} />
           ) : (
