@@ -49,7 +49,7 @@ interface FormFieldElevated {
   checkbox: Omit<Partial<React.ComponentProps<typeof Checkbox>>, 'type'>
   radio: Partial<React.ComponentProps<typeof RadioGroup>>
   text: Partial<React.ComponentProps<typeof Input>>
-  date: Omit<Partial<DatePickerProps<'single'>>, 'required'> & {
+  calendar: Omit<Partial<DatePickerProps<'single'>>, 'required'> & {
     placeholder?: React.ReactNode
   }
   textarea: Partial<React.ComponentProps<typeof Textarea>>
@@ -349,7 +349,7 @@ function FormResolver({
     )
   }
 
-  if (isType('date', rest)) {
+  if (isType('calendar', rest)) {
     const { onSelect, selected, popoverTrigger, defaultMonth, ...props } = rest
     const rawValue = (field.state.value ?? selected) as typeof selected
     const formatValue = rawValue instanceof Date ? dayjs(rawValue).format('DD MMMM YYYY') : rawValue

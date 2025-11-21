@@ -161,7 +161,7 @@ export default function Page() {
                 required: true,
               },
               {
-                type: 'date',
+                type: 'calendar',
                 name: 'birthday',
                 label: 'Birthday',
                 placeholder: 'Birthday',
