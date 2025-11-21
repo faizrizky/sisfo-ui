@@ -474,7 +474,10 @@ function FormField<X>({
                             <TableBody>
                               {!data.length && isViewMode ? (
                                 <TableRow>
-                                  <TableCell className='text-center' colSpan={3}>
+                                  <TableCell
+                                    className='text-center'
+                                    colSpan={table.fields.length + 1}
+                                  >
                                     Belum ada data
                                   </TableCell>
                                 </TableRow>

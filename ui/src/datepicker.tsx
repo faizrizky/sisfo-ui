@@ -10,7 +10,7 @@ import type {
 } from 'react-day-picker'
 import { useState } from 'react'
 import { isDateRange } from 'react-day-picker'
-import { CalendarDays } from 'lucide-react'
+import { CalendarDays, X } from 'lucide-react'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
 import { cn } from './lib/utils'
 import { Calendar } from './calendar'
@@ -83,7 +83,21 @@ function DatePicker<T extends DateMode = 'single'>({
           <span className={cn(!value && 'opacity-60', 'truncate')}>
             {value || popoverTrigger?.children}
           </span>
-          <CalendarDays className='opacity-50' />
+          <div className='flex items-center gap-2.5'>
+            {!!value && (
+              <div
+                className='cursor-pointer'
+                onClick={(e) => {
+                  e.stopPropagation()
+                  // @ts-expect-error reset value
+                  onSelect?.(null, null, null, e)
+                }}
+              >
+                <X className='size-4' />
+              </div>
+            )}
+            <CalendarDays className='opacity-50' />
+          </div>
         </Button>
       </PopoverTrigger>
       <PopoverContent
