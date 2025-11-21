@@ -194,8 +194,27 @@ export default function Page() {
                     },
                   ],
                 },
+                {
+                  type: 'checkbox',
+                  name: 'skills',
+                  label: 'Skills',
+                  required: true,
+                  options: [
+                    {
+                      value: 'javascript',
+                      label: 'Javascript',
+                    },
+                    {
+                      value: 'swift',
+                      label: 'Swift',
+                    },
+                    {
+                      value: 'flutter',
+                      label: 'Flutter',
+                    },
+                  ],
+                },
               ],
-              // [{ value: 'sss', label: 'sss' }],
             },
           },
         ]}
