@@ -89,8 +89,7 @@ function DatePicker<T extends DateMode = 'single'>({
                 className='cursor-pointer'
                 onClick={(e) => {
                   e.stopPropagation()
-                  // @ts-expect-error reset value
-                  onSelect?.(null, null, null, e)
+                  onSelect?.(undefined, new Date(), {}, e)
                 }}
               >
                 <X className='size-4' />
@@ -110,16 +109,14 @@ function DatePicker<T extends DateMode = 'single'>({
           captionLayout='label'
           {...rest}
           mode={mode}
-          // @ts-expect-error selected value as ModeProps<T>['selected']
-          selected={selected}
           onSelect={(
             selected: ModeProps<T>['selected'],
             triggerDate: Date,
             modifiers: Modifiers,
             e: React.MouseEvent | React.KeyboardEvent
           ) => {
-            // @ts-expect-error selected value as ModeProps<T>['selected']
-            onSelect?.(selected, triggerDate, modifiers, e)
+            onSelect?.(selected as never, triggerDate, modifiers, e)
+
             if (mode === 'single') {
               setStateOpen(false)
             }
