@@ -107,7 +107,7 @@ interface FormResolverProps {
 }
 
 interface FormResolverWrapperProps {
-  value?: string
+  value?: string | string[]
   name?: string
   isViewMode?: boolean
   children: React.ReactNode
@@ -486,14 +486,18 @@ function FormField<X>({
                 {table ? (
                   <form.Field name={table.name} mode='array'>
                     {(field) => {
-                      const data = field.state.value as Record<string, string>[]
-                      const emptyState = table.fields
-                        .map((item) => item.name)
-                        .reduce((a, c) => {
-                          // @ts-expect-error Not a key
-                          a[c] = ''
+                      const emptyState = table.fields.reduce(
+                        (a, { type, name }) => {
+                          a[name] = type === 'checkbox' ? [] : ''
                           return a
-                        }, {})
+                        },
+                        {} as Record<string, string | string[]>
+                      )
+
+                      if (!Array.isArray(field.state.value)) {
+                        console.warn(`Invalid name: "${field.name}" was not found`)
+                        return null
+                      }
 
                       return (
                         <div>
@@ -512,7 +516,7 @@ function FormField<X>({
                               </TableRow>
                             </TableHeader>
                             <TableBody>
-                              {!data.length && isViewMode ? (
+                              {!field.state.value.length && isViewMode ? (
                                 <TableRow>
                                   <TableCell
                                     className='text-center'
@@ -522,7 +526,7 @@ function FormField<X>({
                                   </TableCell>
                                 </TableRow>
                               ) : (
-                                data.map((_, i) => (
+                                field.state.value.map((_, i) => (
                                   <TableRow key={i}>
                                     <TableCell className='max-w-16 align-top'>
                                       <div
