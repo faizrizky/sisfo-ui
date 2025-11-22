@@ -109,6 +109,7 @@ function DatePicker<T extends DateMode = 'single'>({
           captionLayout='label'
           {...rest}
           mode={mode}
+          selected={selected as never}
           onSelect={(
             selected: ModeProps<T>['selected'],
             triggerDate: Date,
