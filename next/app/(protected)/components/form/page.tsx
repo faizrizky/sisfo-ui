@@ -160,6 +160,20 @@ export default function Page() {
                 ],
                 required: true,
               },
+              {
+                type: 'calendar',
+                name: 'birthday',
+                label: 'Birthday',
+                placeholder: 'Birthday',
+                required: true,
+              },
+              {
+                type: 'textarea',
+                name: 'address',
+                label: 'Address',
+                placeholder: 'Address',
+                required: true,
+              },
             ],
           },
           {

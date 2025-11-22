@@ -1,6 +1,10 @@
+import type { OnSelectHandler } from 'react-day-picker'
 import type { useForm } from '@tanstack/react-form'
+import type { DatePickerProps } from './datepicker'
 import { Fragment } from 'react/jsx-runtime'
 import { Plus, X } from 'lucide-react'
+import { default as dayjs } from 'dayjs'
+import { Textarea } from './textarea'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select'
 import { RadioGroup, RadioGroupItem } from './radio-group'
@@ -17,6 +21,7 @@ import {
   FieldSet,
   FieldTitle,
 } from './field'
+import { DatePicker } from './datepicker'
 import { Combobox } from './combobox'
 import { Checkbox } from './checkbox'
 import { Button } from './button'
@@ -44,6 +49,10 @@ interface FormFieldElevated {
   checkbox: Omit<Partial<React.ComponentProps<typeof Checkbox>>, 'type'>
   radio: Partial<React.ComponentProps<typeof RadioGroup>>
   text: Partial<React.ComponentProps<typeof Input>>
+  calendar: Omit<Partial<DatePickerProps<'single'>>, 'required'> & {
+    placeholder?: React.ReactNode
+  }
+  textarea: Partial<React.ComponentProps<typeof Textarea>>
 }
 
 interface FormFieldFieldOption {
@@ -110,7 +119,13 @@ function FormResolverWrapper({
   value = '',
   children,
 }: FormResolverWrapperProps) {
-  return isViewMode ? <p id={name}>{value || '-'}</p> : children
+  return isViewMode ? (
+    <p id={name} className='wrap-anywhere'>
+      {value || '-'}
+    </p>
+  ) : (
+    children
+  )
 }
 
 function FormResolver({
@@ -334,6 +349,77 @@ function FormResolver({
     )
   }
 
+  if (isType('calendar', rest)) {
+    const { onSelect, selected, popoverTrigger, defaultMonth, ...props } = rest
+    const rawValue = (field.state.value ?? selected) as typeof selected
+    const formatValue = rawValue instanceof Date ? dayjs(rawValue).format('DD MMMM YYYY') : rawValue
+
+    return (
+      <Field {...fieldProps}>
+        <FieldLabel htmlFor={field.name}>
+          {label}
+          {ArteriskElement}
+        </FieldLabel>
+        <FormResolverWrapper {...{ value: formatValue, isViewMode }} name={field.name}>
+          <DatePicker
+            {...props}
+            mode='single'
+            popoverTrigger={{
+              children: props?.placeholder,
+              ...popoverTrigger,
+              id: field.name,
+              'aria-invalid': isInvalid,
+            }}
+            selected={rawValue}
+            onSelect={(
+              ...[selected, triggerDate, modifiers, e]: Parameters<OnSelectHandler<typeof rawValue>>
+            ) => {
+              field.handleChange(selected)
+              onSelect?.(selected, triggerDate, modifiers, e)
+            }}
+            defaultMonth={defaultMonth ?? rawValue ?? new Date()}
+          />
+          {isInvalid ? (
+            <FieldError errors={field.state.meta.errors} />
+          ) : (
+            <FieldDescription>{description}</FieldDescription>
+          )}
+        </FormResolverWrapper>
+      </Field>
+    )
+  }
+
+  if (isType('textarea', rest)) {
+    const { onChange, className, ...props } = rest
+    return (
+      <Field {...fieldProps}>
+        <FieldLabel htmlFor={field.name}>
+          {label}
+          {ArteriskElement}
+        </FieldLabel>
+        <FormResolverWrapper {...{ value, isViewMode }} name={field.name}>
+          <Textarea
+            {...props}
+            value={value}
+            onChange={(e) => {
+              field.handleChange(e.target.value)
+              onChange?.(e)
+            }}
+            id={field.name}
+            name={field.name}
+            aria-invalid={isInvalid}
+            className={cn('min-h-[221px]', className)}
+          />
+          {isInvalid ? (
+            <FieldError errors={field.state.meta.errors} />
+          ) : (
+            <FieldDescription>{description}</FieldDescription>
+          )}
+        </FormResolverWrapper>
+      </Field>
+    )
+  }
+
   return (
     <Field {...fieldProps}>
       <FieldLabel htmlFor={field.name}>
@@ -428,7 +514,10 @@ function FormField<X>({
                             <TableBody>
                               {!data.length && isViewMode ? (
                                 <TableRow>
-                                  <TableCell className='text-center' colSpan={3}>
+                                  <TableCell
+                                    className='text-center'
+                                    colSpan={table.fields.length + 1}
+                                  >
                                     Belum ada data
                                   </TableCell>
                                 </TableRow>
