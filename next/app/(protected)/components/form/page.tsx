@@ -192,7 +192,7 @@ export default function Page() {
                   name: 'role',
                   label: 'Role',
                   placeholder: 'Select role...',
-                  commandInput: { placeholder: 'Search role...' },
+                  placeholderSearch: 'Search role...',
                   options: [
                     {
                       value: '1',

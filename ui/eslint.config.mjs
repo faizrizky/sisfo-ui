@@ -84,7 +84,7 @@ export default [
 
       // Custom
       'custom/prefer-default-as-named': 'error',
-      'custom/prefer-named-export': 'error',
+      'custom/prefer-named-export': 'off',
 
       // Import
       'import/no-unresolved': 'error',
@@ -107,6 +107,7 @@ export default [
 
       // TS Rules
       '@typescript-eslint/no-misused-promises': 'off',
+      '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/consistent-type-imports': [
         'warn',

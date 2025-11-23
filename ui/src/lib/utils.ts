@@ -54,7 +54,7 @@ function qstring<T extends object = object>(
   }
 
   // Helper function to handle arrays based on arrayFormat option
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   const formatArray = (key: string, arr: any[]): string[] => {
     if (arr.length === 0) {
       return [`${encodeKey(key)}=`]
