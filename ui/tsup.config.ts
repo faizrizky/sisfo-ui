@@ -20,7 +20,6 @@ export default defineConfig({
   sourcemap: true,
   clean: false,
   outDir: 'dist',
-  // treeshake: false,
   skipNodeModulesBundle: true,
   external: ['react', 'react-dom', 'next'],
 })

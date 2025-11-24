@@ -1,5 +1,5 @@
 import type { DatePickerProps } from '~/types'
-import type { Mode, Modifiers } from 'react-day-picker'
+import type { DateRange, Mode, Modifiers } from 'react-day-picker'
 import { useState } from 'react'
 import { CalendarDays, X } from 'lucide-react'
 import { cn } from '~/lib/utils'
@@ -34,12 +34,12 @@ export function DatePicker<T extends Mode>({
   }
 
   const handleDateSelect = (
-    newSelected: Date | undefined,
+    newSelected: Date & Date[] & DateRange,
     triggerDate: Date,
     modifiers: Modifiers,
     e: React.MouseEvent | React.KeyboardEvent
   ) => {
-    onSelect?.(newSelected as never, triggerDate, modifiers, e)
+    onSelect?.(newSelected, triggerDate, modifiers, e)
 
     // Auto-close for single date selection
     if (mode === 'single') setIsOpen(false)
@@ -88,12 +88,12 @@ export function DatePicker<T extends Mode>({
         {...popoverContent}
         className={cn('w-fit p-0', popoverContent?.className)}
       >
-        {/* @ts-expect-error Calendar follows `mode`, which impossible match all properties during union props */}
         <Calendar
           captionLayout='label'
           {...calendarProps}
           mode={mode}
           selected={selected}
+          // @ts-expect-error Calendar follows `mode`, which impossible to match all properties during union props
           onSelect={handleDateSelect}
         />
       </PopoverContent>
