@@ -1,5 +1,4 @@
-import { Container } from '@sisfo-remake/ui/container'
-import { Badge } from '@sisfo-remake/ui/badge'
+import { Container, Badge } from '@sisfo-remake/ui'
 
 const Wrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <div className='flex flex-wrap items-center gap-2'>{children}</div>

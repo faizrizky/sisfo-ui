@@ -95,6 +95,7 @@ export default [
 
       // Import
       'import/no-unresolved': 'error',
+      'import/no-duplicates': 'error',
       'import/consistent-type-specifier-style': ['warn', 'prefer-top-level'],
       'import/order': [
         'warn',
