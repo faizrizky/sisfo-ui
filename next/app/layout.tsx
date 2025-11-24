@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Roboto } from 'next/font/google'
-import { Toaster } from '@sisfo-remake/ui/sonner'
+import { Toaster } from '@sisfo-remake/ui'
 import './styles.css'
 
 const robotoSans = Roboto({

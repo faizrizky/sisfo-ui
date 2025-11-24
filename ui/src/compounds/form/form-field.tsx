@@ -1,0 +1,81 @@
+import type { FormFieldProps, FormGroup } from '~/types/form'
+import type { useForm } from '@tanstack/react-form'
+import { cn } from '~/lib/utils'
+import { FORM_CONSTANTS } from '~/constants'
+import { useFormMode } from '~/compounds/form/partials/hooks'
+import { FormTable } from '~/compounds/form/form-table'
+import { FormFieldGroup } from '~/compounds/form/form-grup'
+import { Field, FieldGroup, FieldSet, FieldLegend, FieldSeparator } from '~/components/field'
+import { Button } from '~/components/button'
+
+const filterVisibleFields = (group: FormGroup): FormGroup => {
+  return {
+    ...group,
+    fields: (group.fields ?? [])
+      .filter(({ hide = false }) => !hide)
+      .map(({ hide: _, ...field }) => field),
+  }
+}
+
+export function FormField<F = ReturnType<typeof useForm>>({
+  form: _form,
+  groups,
+  submit,
+  cancel,
+  invalidFieldset: _,
+  ...props
+}: FormFieldProps<F> & Omit<React.ComponentProps<'form'>, 'onSubmit'>) {
+  const form = _form as unknown as ReturnType<typeof useForm>
+  const { isViewMode, isEditMode } = useFormMode({ onSubmit: props.onSubmit, form })
+
+  const Tagname = isViewMode ? ('div' as 'form') : 'form'
+  const visibleGroups = groups.map(filterVisibleFields)
+
+  return (
+    <Tagname {...props}>
+      <FieldGroup>
+        {visibleGroups.map((group, groupIndex) => (
+          <FieldGroup key={groupIndex} className={group.table ? 'overflow-x-auto' : undefined}>
+            <FieldSet>
+              {group.title ? (
+                <>
+                  <FieldLegend className='sticky left-0 w-fit'>{group.title}</FieldLegend>
+                  <FieldSeparator />
+                </>
+              ) : (
+                <FieldLegend className='sr-only'>{`unassigned-name-${groupIndex + 1}`}</FieldLegend>
+              )}
+
+              {group.table ? (
+                <FormTable
+                  form={form}
+                  tableName={group.table.name}
+                  fields={group.table.fields}
+                  isViewMode={isViewMode}
+                  isEditMode={isEditMode}
+                />
+              ) : (
+                <FormFieldGroup form={form} fields={group.fields ?? []} isViewMode={isViewMode} />
+              )}
+            </FieldSet>
+          </FieldGroup>
+        ))}
+
+        {isEditMode && (
+          <Field orientation='horizontal' className='flex justify-end'>
+            <Button
+              {...submit}
+              className={cn('bg-black text-white hover:bg-black/80', submit?.className)}
+              type='submit'
+            >
+              {submit?.children ?? FORM_CONSTANTS.SUBMIT_BUTTON_TEXT}
+            </Button>
+            <Button {...cancel} variant='outline' type='button'>
+              {cancel?.children ?? FORM_CONSTANTS.CANCEL_BUTTON_TEXT}
+            </Button>
+          </Field>
+        )}
+      </FieldGroup>
+    </Tagname>
+  )
+}

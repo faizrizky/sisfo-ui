@@ -1,6 +1,6 @@
-import type { Pagination } from './type'
-import type { SidebarLayoutOption } from '../sidebar-layout'
-import { joinPaths } from './utils'
+import type { Pagination } from '~/types/global'
+import type { SidebarLayoutOption } from '~/compounds/sidebar/sidebar-layout'
+import { joinPaths } from '~/lib/utils'
 
 function createPagination<T = null>({ data, ...pagination }: Pagination<T>) {
   const { page = 1, perPage = 10, total = -1, totalPages = 1, ...rest } = { ...pagination }

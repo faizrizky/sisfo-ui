@@ -1,6 +1,6 @@
-import type { ResponseNext } from '@sisfo-remake/ui/lib/type'
+import type { ResponseNext } from '@sisfo-remake/ui/types'
 import { notFound } from 'next/navigation'
-import { Container } from '@sisfo-remake/ui/container'
+import { Container } from '@sisfo-remake/ui'
 import { getStudent } from '@/feat/student/api'
 
 interface StudentDetailAdminProps {

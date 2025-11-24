@@ -3,8 +3,7 @@
 import type { InferType } from 'yup'
 import { useState } from 'react'
 import { useForm } from '@tanstack/react-form'
-import { FormField } from '@sisfo-remake/ui/form'
-import { Container } from '@sisfo-remake/ui/container'
+import { FormField, Container } from '@sisfo-remake/ui'
 import { updateStudentSchema } from '@/feat/student/schema'
 
 export default function Page() {

@@ -1,4 +1,4 @@
-import { Container } from '@sisfo-remake/ui/container'
+import { Container } from '@sisfo-remake/ui'
 
 export default function StudentDetailEditPage() {
   return (

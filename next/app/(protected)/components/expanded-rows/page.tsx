@@ -1,5 +1,5 @@
-import type { ResponseNext, Pagination } from '@sisfo-remake/ui/lib/type'
-import { Container } from '@sisfo-remake/ui/container'
+import type { ResponseNext, Pagination } from '@sisfo-remake/ui/types'
+import { Container } from '@sisfo-remake/ui'
 import { getStudents } from '@/feat/student/api'
 import { TableClient } from '@/app/(protected)/components/expanded-rows/client'
 
