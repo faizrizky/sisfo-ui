@@ -1,0 +1,36 @@
+import type { FieldConfig } from '~/types/form'
+import { TextareaField } from '~/compounds/form/field/textarea-field'
+import { TextField } from '~/compounds/form/field/text-field'
+import { SelectField } from '~/compounds/form/field/select-field'
+import { RadioField } from '~/compounds/form/field/radio-field'
+import { DateSingleField } from '~/compounds/form/field/date-field'
+import { ComboboxField } from '~/compounds/form/field/combobox-field'
+import { CheckboxField } from '~/compounds/form/field/checkbox-field'
+
+type FieldType = FieldConfig['type']
+
+const FIELD_REGISTRY: Record<FieldType, React.ComponentType<any>> = {
+  text: TextField,
+  email: TextField,
+  password: TextField,
+  number: TextField,
+  tel: TextField,
+  url: TextField,
+  textarea: TextareaField,
+  select: SelectField,
+  combobox: ComboboxField,
+  checkbox: CheckboxField,
+  radio: RadioField,
+  calendar: DateSingleField,
+}
+
+export const getFieldComponent = (type: FieldType): React.ComponentType<any> => {
+  const Component = FIELD_REGISTRY[type]
+
+  if (!Component) {
+    console.warn(`Unknown field type: "${type}", falling back to TextField`)
+    return TextField
+  }
+
+  return Component
+}
