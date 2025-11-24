@@ -1,6 +1,6 @@
 // Global helpers
 
-import type { Pagination } from '@sisfo-remake/ui/lib/type'
+import type { Pagination } from '@sisfo-remake/ui/types'
 
 /**
  * @internal

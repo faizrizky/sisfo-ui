@@ -84,10 +84,11 @@ export default [
 
       // Custom
       'custom/prefer-default-as-named': 'error',
-      'custom/prefer-named-export': 'error',
+      'custom/prefer-named-export': 'off',
 
       // Import
       'import/no-unresolved': 'error',
+      'import/no-duplicates': 'error',
       'import/consistent-type-specifier-style': ['warn', 'prefer-top-level'],
       'import/order': [
         'warn',
@@ -98,6 +99,7 @@ export default [
             { pattern: 'react-dom', group: 'external', position: 'before' },
             { pattern: 'next/**', group: 'external', position: 'before' },
             { pattern: '@radix-ui/**', group: 'external', position: 'before' },
+            { pattern: '~/**', group: 'internal', position: 'after' },
           ],
           alphabetize: { order: 'desc', caseInsensitive: true },
           pathGroupsExcludedImportTypes: ['type'],
@@ -107,6 +109,7 @@ export default [
 
       // TS Rules
       '@typescript-eslint/no-misused-promises': 'off',
+      '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/consistent-type-imports': [
         'warn',

@@ -1,8 +1,7 @@
 import type { CellContext, ColumnDef } from '@tanstack/react-table'
 import type { Student } from '@/feat/student/dto'
 import { default as Link } from 'next/link'
-import { ButtonGroup } from '@sisfo-remake/ui/button-group'
-import { Button } from '@sisfo-remake/ui/button'
+import { ButtonGroup, Button } from '@sisfo-remake/ui'
 import { Routes } from '@/config'
 
 const StudentProfileAction: React.FC<CellContext<Student, unknown>> = ({ row }) => {

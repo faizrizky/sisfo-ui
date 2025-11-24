@@ -1,6 +1,5 @@
 import { User } from 'lucide-react'
-import { SummaryCards } from '@sisfo-remake/ui/summary-cards'
-import { Container } from '@sisfo-remake/ui/container'
+import { Container, SummaryCards } from '@sisfo-remake/ui'
 
 const DATA = [
   {
