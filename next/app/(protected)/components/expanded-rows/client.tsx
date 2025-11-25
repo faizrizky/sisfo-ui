@@ -1,13 +1,12 @@
 'use client'
 
 import type { ExpandedState, Row } from '@tanstack/react-table'
-import type { Pagination } from '@sisfo-remake/ui/lib/type'
+import type { Pagination } from '@sisfo-remake/ui/types'
 import type { Student } from '@/feat/student/dto'
 import { useState } from 'react'
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
 import { getExpandedRowModel } from '@tanstack/react-table'
-import { TableView } from '@sisfo-remake/ui/table-view'
-import { Button } from '@sisfo-remake/ui/button'
+import { TableView, Button } from '@sisfo-remake/ui'
 import { studentProfileColumn } from '@/columns/student'
 
 const SubComponent: React.FC<{ row: Row<Student>; data: Student[] }> = ({ row, data }) => {

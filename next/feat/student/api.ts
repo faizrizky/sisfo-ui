@@ -1,9 +1,8 @@
 'use server'
 
-import type { Pagination, ResponseBase } from '@sisfo-remake/ui/lib/type'
+import type { Pagination, ResponseBase } from '@sisfo-remake/ui/types'
 import type { Student, StudentPaginationResponseDTO, StudentResponseDTO } from '@/feat/student/dto'
-import { qstring } from '@sisfo-remake/ui/lib/utils'
-import { createResponseError, createResponseSuccess } from '@sisfo-remake/ui/lib/http'
+import { qstring, createResponseError, createResponseSuccess } from '@sisfo-remake/ui/utils'
 import { createPagination } from '@/lib/helpers'
 import { api } from '@/lib/axios'
 import { getAllStudentsDTO } from '@/feat/student/dto'
