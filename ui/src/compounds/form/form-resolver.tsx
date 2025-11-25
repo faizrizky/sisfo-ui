@@ -19,7 +19,7 @@ export const FormResolver: React.FC<FormResolverProps> = ({ field, config, isVie
       isInvalid={isInvalid}
       isViewMode={isViewMode}
       // Without common props
-      {...omit(config, ['type', 'name', 'hide', 'listeners'])}
+      {...omit(config, ['name', 'hide', 'listeners'])}
     />
   )
 }

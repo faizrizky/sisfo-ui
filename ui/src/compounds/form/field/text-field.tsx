@@ -5,7 +5,7 @@ import { FieldContent } from '~/compounds/form/shared/field-content'
 import { Input } from '~/components/input'
 
 export type TextFieldProps = BaseFieldComponentProps &
-  Omit<TextFieldConfig, 'name' | 'label' | 'description' | 'type' | 'hide' | 'listeners'>
+  Omit<TextFieldConfig, 'name' | 'label' | 'description' | 'hide' | 'listeners'>
 
 export const TextField: React.FC<TextFieldProps> = ({
   field,
@@ -17,6 +17,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   placeholder,
   autoComplete = 'new-password',
   inputProps,
+  type = 'text',
 }) => {
   const value = (field.state.value ?? '') as string
 
@@ -35,6 +36,7 @@ export const TextField: React.FC<TextFieldProps> = ({
             inputProps?.onChange?.(e)
           }}
           aria-invalid={isInvalid}
+          type={type}
         />
         <FieldFeedback isInvalid={isInvalid} errors={field.state.meta.errors}>
           {description}
