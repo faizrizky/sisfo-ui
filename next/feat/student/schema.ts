@@ -21,8 +21,9 @@ export const updateStudentSchema = yup.object().shape({
     .required('Hobby is required'),
   birthday: yup
     .date()
-    .default(undefined)
+    .default(null)
     .transform((value: Date, originalValue: string) => (originalValue ? value : null))
+    .nullable()
     .test('isRequired', 'Birthdate is required', (value) => !!value),
   profile: yup
     .array()
