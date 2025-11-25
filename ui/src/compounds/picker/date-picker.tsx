@@ -29,8 +29,8 @@ export function DatePicker<T extends Mode>({
     e.stopPropagation()
     e.preventDefault()
 
-    // @ts-expect-error Somehow react-day-picker can't see undefined while its value infer it
-    onSelect?.(undefined, new Date(), {}, e)
+    // @ts-expect-error Somehow react-day-picker can't see null while its value infer it
+    onSelect?.(null, new Date(), {}, e)
   }
 
   const handleDateSelect = (
