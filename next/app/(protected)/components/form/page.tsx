@@ -43,6 +43,13 @@ export default function Page() {
                 required: true,
               },
               {
+                type: 'number',
+                name: 'number',
+                label: 'Number',
+                placeholder: 'Number',
+                required: true,
+              },
+              {
                 type: 'text',
                 name: 'email',
                 label: 'Email',
