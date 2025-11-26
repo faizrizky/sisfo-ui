@@ -1,5 +1,3 @@
-'use client'
-
 export * from '~/components/accordion'
 export * from '~/components/aspect-ratio'
 export * from '~/components/alert'
