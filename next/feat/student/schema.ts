@@ -2,6 +2,7 @@ import { yup } from '@/lib/utils'
 
 export const updateStudentSchema = yup.object().shape({
   fullName: yup.string().default<string>('').required('Fullname is required'),
+  number: yup.number().default<number>(0).required('Number is required'),
   email: yup.string().default<string>('').required('Fullname is required'),
   password: yup.string().default<string>('').required('Password is required'),
   gender: yup.string().default<string>('').required('Gender is required'),
@@ -21,7 +22,7 @@ export const updateStudentSchema = yup.object().shape({
     .required('Hobby is required'),
   birthday: yup
     .date()
-    .default(null)
+    .default(new Date())
     .transform((value: Date, originalValue: string) => (originalValue ? value : null))
     .nullable()
     .test('isRequired', 'Birthdate is required', (value) => !!value),
