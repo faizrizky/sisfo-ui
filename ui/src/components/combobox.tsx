@@ -76,7 +76,7 @@ function Combobox<T extends ComboboxItem>({
             popoverTrigger?.className
           )}
         >
-          <span className={value ? void 0 : 'opacity-60'}>
+          <span className={cn('overflow-hidden', !value && 'opacity-60')}>
             {items.find((item) => item.value === value)?.label ??
               popoverTrigger?.children ??
               'Select item...'}

@@ -26,6 +26,7 @@ export const TextField: React.FC<TextFieldProps> = ({
       <FieldContent isViewMode={isViewMode} value={value} name={field.name}>
         <Input
           {...inputProps}
+          type={type}
           id={field.name}
           name={field.name}
           value={value}
@@ -36,7 +37,6 @@ export const TextField: React.FC<TextFieldProps> = ({
             inputProps?.onChange?.(e)
           }}
           aria-invalid={isInvalid}
-          type={type}
         />
         <FieldFeedback isInvalid={isInvalid} errors={field.state.meta.errors}>
           {description}
