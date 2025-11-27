@@ -88,7 +88,16 @@ function Combobox<T extends ComboboxItem>({
         {...popoverContent}
         className={cn('w-(--radix-popover-trigger-width) p-0', popoverContent?.className)}
       >
-        <Command {...command}>
+        <Command
+          {...command}
+          filter={(value, search) => {
+            const label = items.find((opt) => opt.value === value)?.label
+            if (label?.toLowerCase().trim().includes(search.toLowerCase().trim())) {
+              return 1
+            }
+            return 0
+          }}
+        >
           <CommandInput
             {...commandInput}
             placeholder={commandInput?.placeholder ?? 'Search item...'}
