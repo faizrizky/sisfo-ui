@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { default as Link } from 'next/link'
 import { BookOpen, DraftingCompass } from 'lucide-react'
-import { SidebarLayout } from '@sisfo-remake/ui'
+import { SidebarLayout } from '@sisfo-remake/ui/src'
 import { cn } from '@/lib/utils'
 
 export default function ClientWrapper({ children }: React.PropsWithChildren) {

@@ -6,7 +6,7 @@ import type { Student } from '@/feat/student/dto'
 import { useState } from 'react'
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
 import { getExpandedRowModel } from '@tanstack/react-table'
-import { TableView, Button } from '@sisfo-remake/ui'
+import { TableView, Button } from '@sisfo-remake/ui/src'
 import { studentProfileColumn } from '@/columns/student'
 
 const SubComponent: React.FC<{ row: Row<Student>; data: Student[] }> = ({ row, data }) => {

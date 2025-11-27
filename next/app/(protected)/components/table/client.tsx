@@ -2,7 +2,7 @@
 
 import type { Pagination } from '@sisfo-remake/ui/types'
 import type { Student } from '@/feat/student/dto'
-import { TableView } from '@sisfo-remake/ui'
+import { TableView } from '@sisfo-remake/ui/src'
 import { studentProfileColumn } from '@/columns/student'
 
 // ✅ [Rule: Always name as client.tsx for clarity]

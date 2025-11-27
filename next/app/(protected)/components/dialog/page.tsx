@@ -2,7 +2,7 @@
 
 import { default as Link } from 'next/link'
 import { toast } from 'sonner'
-import { Modal, ModalDelete, FieldSeparator, Container, Button } from '@sisfo-remake/ui'
+import { Modal, ModalDelete, FieldSeparator, Container, Button } from '@sisfo-remake/ui/src'
 
 export default function Page() {
   return (
