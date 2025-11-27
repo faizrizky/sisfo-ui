@@ -90,13 +90,15 @@ function Combobox<T extends ComboboxItem>({
       >
         <Command
           {...command}
-          filter={(value, search) => {
-            const label = items.find((opt) => opt.value === value)?.label
-            if (label?.toLowerCase().trim().includes(search.toLowerCase().trim())) {
-              return 1
-            }
-            return 0
-          }}
+          filter={(value, search) =>
+            Number(
+              !!items
+                .find((opt) => opt.value === value)
+                ?.label.toLowerCase()
+                .trim()
+                .includes(search.toLowerCase().trim())
+            )
+          }
         >
           <CommandInput
             {...commandInput}
