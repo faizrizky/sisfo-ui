@@ -1,3 +1,5 @@
+'use no memo'
+
 import type { FieldConfig } from '~/types/form'
 import type { AnyFieldApi } from '@tanstack/react-form'
 import { omit } from '~/lib/utils'
