@@ -72,7 +72,6 @@ export function DatePicker<T extends Mode>({
                 className='cursor-pointer transition-opacity hover:opacity-70'
                 onClick={handleClear}
                 aria-label='Clear date'
-                tabIndex={0}
               >
                 <X className='size-4' />
               </a>
