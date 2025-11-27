@@ -33,6 +33,7 @@ export const DateSingleField: React.FC<DateFieldProps> = ({
             ...datePickerProps?.popoverTrigger,
             id: field.name,
             'aria-invalid': isInvalid,
+            tabIndex: 0,
           }}
           selected={rawValue}
           onSelect={(

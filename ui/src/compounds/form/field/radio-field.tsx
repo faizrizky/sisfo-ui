@@ -48,6 +48,7 @@ export const RadioField: React.FC<RadioFieldProps> = ({
                   value={option.value}
                   aria-invalid={isInvalid}
                   id={`${field.name}[${index}]`}
+                  tabIndex={0}
                 />
                 <FieldLabel htmlFor={`${field.name}[${index}]`} className='font-normal'>
                   {option.label}
