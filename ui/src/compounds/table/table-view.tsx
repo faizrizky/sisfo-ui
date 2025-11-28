@@ -770,4 +770,4 @@ export type {
   TableViewOptionsFilter,
 }
 
-export { TableView }
+export { TableView, TableViewSearch }
