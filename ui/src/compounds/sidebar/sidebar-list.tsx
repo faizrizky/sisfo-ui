@@ -72,7 +72,6 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
           <AccordionItem value={itemPath}>
             <AccordionTrigger asChild>
               <SidebarMenuButton
-                suppressHydrationWarning
                 tooltip={aliases}
                 isActive={isActive || path === itemPath}
                 tabIndex={isActive || path === itemPath ? -1 : void 0}
@@ -109,7 +108,6 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
             <AccordionContent
               className='pl-7 *:mt-1 group-data-[state=collapsed]:hidden in-data-[has-valid-root-path="true"]:hidden'
               data-has-valid-root-path={!hasChild && !!itemPath}
-              suppressHydrationWarning
             >
               {child
                 ?.filter((item) => !item.hide)
@@ -129,7 +127,6 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
 
     return (
       <SidebarMenuButton
-        suppressHydrationWarning
         key={itemPath}
         isActive={fullPath === path || path.startsWith(fullPath)}
         tabIndex={fullPath === path ? -1 : void 0}

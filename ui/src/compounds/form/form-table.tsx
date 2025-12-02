@@ -114,9 +114,8 @@ export const FormTable: React.FC<FormTableProps> = ({
                           <Button
                             type='button'
                             size='icon'
-                            variant='destructive'
+                            variant='outline-destructive'
                             onClick={() => field.removeValue(rowIndex)}
-                            className='cursor-pointer'
                           >
                             <X />
                           </Button>
@@ -132,7 +131,7 @@ export const FormTable: React.FC<FormTableProps> = ({
               <Button
                 type='button'
                 variant='secondary'
-                className='sticky left-1 mt-4 ml-1 w-fit'
+                className='sticky left-1 mt-4 mb-1 ml-1 w-fit'
                 onClick={() => field.pushValue(emptyState as never)}
               >
                 <Plus /> {FORM_CONSTANTS.ADD_BUTTON_TEXT}

@@ -1,6 +1,7 @@
 import type { FieldConfig } from '~/types/form'
 import type { useForm } from '@tanstack/react-form'
 import { useMemo } from 'react'
+import { cn } from '~/lib/utils'
 import { FIELD_LAYOUT } from '~/constants'
 import { FormResolver } from '~/compounds/form/form-resolver'
 import { Field } from '~/components/field'
@@ -22,7 +23,11 @@ export const FormFieldGroup: React.FC<FormFieldGroupProps> = ({ form, fields, is
   return (
     <Field
       data-form-preview={isViewMode}
-      className={`grid grid-cols-${FIELD_LAYOUT.GRID_COLS} gap-6 ${FIELD_LAYOUT.CONTAINER_QUERY_SMALL} ${FIELD_LAYOUT.CONTAINER_QUERY_MEDIUM}`}
+      className={cn(
+        'grid grid-cols-2 gap-6',
+        FIELD_LAYOUT.CONTAINER_QUERY_SMALL,
+        FIELD_LAYOUT.CONTAINER_QUERY_MEDIUM
+      )}
       style={gridStyle}
     >
       {fields.map((fieldConfig) => (

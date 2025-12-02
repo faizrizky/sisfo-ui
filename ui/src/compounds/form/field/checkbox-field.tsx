@@ -43,7 +43,6 @@ export const CheckboxField: React.FC<CheckboxFieldProps> = ({
                 name={field.name}
                 aria-invalid={isInvalid}
                 checked={value.includes(option.value)}
-                tabIndex={0}
                 onCheckedChange={(checked) => {
                   if (checked) {
                     field.pushValue(option.value as never)

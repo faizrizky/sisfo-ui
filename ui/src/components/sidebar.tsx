@@ -482,7 +482,7 @@ function SidebarButton({ children, className, ...props }: React.ComponentProps<t
     <Button
       variant='ghost'
       className={cn(
-        'focus-visible:before:bg-foreground/5 hover:before:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sidebar-accent-foreground flex h-10 w-full cursor-pointer justify-start py-2.5 text-base tracking-normal *:relative before:pointer-events-none before:absolute before:right-0 before:left-0 before:h-11 before:rounded-sm before:transform-3d focus-visible:ring-0 disabled:opacity-100',
+        'focus-visible:before:bg-foreground/5 hover:before:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sidebar-accent-foreground flex h-10 w-full justify-start py-2.5 text-base tracking-normal *:relative before:pointer-events-none before:absolute before:right-0 before:left-0 before:h-11 before:rounded-sm before:transform-3d focus-visible:ring-0 disabled:opacity-100',
         className
       )}
       {...props}
