@@ -4,6 +4,45 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ========================================================= */
+/* ======================= CUSTOM START ==================== */
+/* ========================================================= */
+:where(html:not(.dark)) {
+  input,
+  button,
+  textarea {
+    --input: oklch(50% 0 270);
+    --border: var(--input);
+  }
+}
+
+button:not(:disabled) {
+  @apply cursor-pointer;
+}
+
+button[aria-checked] {
+  @apply bg-foreground/20;
+
+  &:not(:focus-visible) {
+    @apply border-transparent;
+  }
+}
+
+button[aria-checked='true'] {
+  @apply bg-primary;
+}
+
+button[data-slot='popover-trigger'],
+button[data-slot='select-trigger'] {
+  > :first-child + svg,
+  > :first-child + div > svg {
+    @apply text-border opacity-100;
+  }
+}
+/* ========================================================= */
+/* ======================== CUSTOM ENDS ==================== */
+/* ========================================================= */
+
 :root {
   --primary: oklch(55.124% 0.19438 257.702);
   --primary-foreground: white;
@@ -121,18 +160,4 @@
   body {
     @apply bg-secondary text-foreground;
   }
-}
-
-/* Custom */
-/* For Chrome, Safari, Edge, and Opera */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-/* For Firefox */
-input[type='number'] {
-  -moz-appearance: textfield;
-  appearance: none;
 }
