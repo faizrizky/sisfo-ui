@@ -33,22 +33,22 @@ interface SidebarLayoutProps {
   items: { title?: React.ReactNode; menus: SidebarLayoutOption[] }[]
   logo?: React.ReactNode
   props?: {
-    sidebar?: Omit<React.ComponentProps<typeof Sidebar>, 'children'>
+    sidebar?: React.ComponentProps<typeof Sidebar>
     sidebarProvider?: Omit<React.ComponentProps<typeof SidebarProvider>, 'menus'>
-    sidebarInset?: Omit<React.ComponentProps<typeof SidebarInset>, 'children'>
-    sidebarHeader?: Omit<React.ComponentProps<typeof SidebarHeader>, 'children'>
-    sidebarHeaderGroup?: Omit<React.ComponentProps<typeof SidebarGroup>, 'children'>
-    sidebarContent?: Omit<React.ComponentProps<typeof SidebarContent>, 'children'>
-    sidebarContentGroup?: Omit<React.ComponentProps<typeof SidebarGroup>, 'children'>
-    sidebarContentMenu?: Omit<React.ComponentProps<typeof SidebarMenu>, 'children'>
+    sidebarInset?: React.ComponentProps<typeof SidebarInset>
+    sidebarHeader?: React.ComponentProps<typeof SidebarHeader>
+    sidebarHeaderGroup?: React.ComponentProps<typeof SidebarGroup>
+    sidebarContent?: React.ComponentProps<typeof SidebarContent>
+    sidebarContentGroup?: React.ComponentProps<typeof SidebarGroup>
+    sidebarContentMenu?: React.ComponentProps<typeof SidebarMenu>
     sidebarList?: Omit<React.ComponentProps<typeof SidebarList>, 'items'>
-    sidebarFooter?: Omit<React.ComponentProps<typeof SidebarFooter>, 'children'>
+    sidebarFooter?: React.ComponentProps<typeof SidebarFooter>
     sidebarSeparator?: React.ComponentProps<typeof SidebarSeparator>
-    trigger?: Omit<React.ComponentProps<typeof SidebarTrigger>, 'children'>
-    triggerMobile?: Omit<React.ComponentProps<typeof SidebarTrigger>, 'children'>
-    triggerMobileContainer?: Omit<React.ComponentProps<'div'>, 'children'>
-    triggerMobileWrapper?: Omit<React.ComponentProps<'div'>, 'children'>
-    mainWrapper?: Omit<React.ComponentProps<'div'>, 'children'>
+    trigger?: React.ComponentProps<typeof SidebarTrigger>
+    triggerMobile?: React.ComponentProps<typeof SidebarTrigger>
+    triggerMobileContainer?: React.ComponentProps<'div'>
+    triggerMobileWrapper?: React.ComponentProps<'div'>
+    mainWrapper?: React.ComponentProps<'div'>
   }
 }
 
