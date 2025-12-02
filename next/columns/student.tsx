@@ -1,22 +1,17 @@
 import type { CellContext, ColumnDef } from '@tanstack/react-table'
 import type { Student } from '@/feat/student/dto'
-import { default as Link } from 'next/link'
-import { ButtonGroup, Button } from '@sisfo-remake/ui/src'
+import { ButtonGroup, ButtonLink } from '@sisfo-remake/ui/src'
 import { Routes } from '@/config'
 
 const StudentProfileAction: React.FC<CellContext<Student, unknown>> = ({ row }) => {
   return (
     <ButtonGroup>
-      <Button variant='outline' asChild role='button' tabIndex={0}>
-        <Link href={`${Routes.Student}/${row.original.id}`} scroll={false}>
-          View
-        </Link>
-      </Button>
-      <Button variant='outline' asChild role='button' tabIndex={0}>
-        <Link href={`${Routes.Student}/${row.original.id}/edit`} scroll={false}>
-          Edit
-        </Link>
-      </Button>
+      <ButtonLink variant='outline' href={`${Routes.Student}/${row.original.id}`}>
+        View
+      </ButtonLink>
+      <ButtonLink variant='outline' href={`${Routes.Student}/${row.original.id}/edit`}>
+        Edit
+      </ButtonLink>
     </ButtonGroup>
   )
 }

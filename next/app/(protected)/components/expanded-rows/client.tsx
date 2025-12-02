@@ -36,11 +36,7 @@ export function TableClient({ data, ...pagination }: Pagination<Student[]>) {
           header: () => '',
           cell: ({ row }) => (
             <div className='flex justify-end'>
-              <Button
-                onClick={row.getToggleExpandedHandler()}
-                variant='ghost'
-                className='flex cursor-pointer'
-              >
+              <Button onClick={row.getToggleExpandedHandler()} variant='ghost'>
                 {row.getIsExpanded() ? <ChevronUpIcon /> : <ChevronDownIcon />}
               </Button>
             </div>

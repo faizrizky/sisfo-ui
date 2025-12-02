@@ -33,7 +33,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
             onValueChange?.(val)
           }}
         >
-          <SelectTrigger id={field.name} aria-invalid={isInvalid} tabIndex={0}>
+          <SelectTrigger id={field.name} aria-invalid={isInvalid}>
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
           <SelectContent>

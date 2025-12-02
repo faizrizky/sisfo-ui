@@ -8,6 +8,8 @@ export default defineConfig({
     'src/lib/utils.ts',
     'src/hooks/index.ts',
     'src/types/index.ts',
+    'src/dto.ts',
+    'src/enums.ts',
   ],
   format: ['esm', 'cjs'],
   dts: true,

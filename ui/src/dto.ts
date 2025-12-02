@@ -18,7 +18,49 @@ interface Student<T extends BaseProfile = Profile> {
   createdAt: string
   updatedAt: string
   id: string
-  acc?: unknown
+  acc: Account
+}
+
+interface Certificate {
+  name: string
+  path: string
+  certificateUrl: string
+}
+
+interface Account {
+  id: string
+  username: string
+  email: string
+  no_telp: string
+  instansi: string[]
+  pre_role: string
+  meta_properties: Record<string, unknown>
+  created_at: string
+  updated_at: string
+  deleted_at: string | null
+  ssoId: string
+  roles: Role[]
+}
+
+interface Role {
+  id: string
+  name: string
+  appType: string
+  createdAt: string
+  updatedAt: string
+  permissions: Permission[]
+}
+
+interface Permission {
+  id: string
+  name: string
+  appType: string
+  category: string
+  createdAt: string
+  updatedAt: string
+  restrict: {
+    permissions: string[]
+  }
 }
 
 // Common Types
@@ -338,7 +380,7 @@ interface BaseProfile {
   typeAcc: string
   createdAt: string
   updatedAt: string
-  certificates: unknown[]
+  certificates: Certificate[]
   avatarUrl: string | null
   authorName: string | null
   isMaried: boolean
@@ -411,4 +453,8 @@ export type {
   Spouse,
   Children,
   HealthInsurence,
+  Account,
+  Role,
+  Permission,
+  Certificate,
 }
