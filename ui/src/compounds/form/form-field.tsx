@@ -5,6 +5,7 @@ import { FORM_CONSTANTS } from '~/constants'
 import { useFormMode } from '~/compounds/form/partials/hooks'
 import { FormTable } from '~/compounds/form/form-table'
 import { FormFieldGroup } from '~/compounds/form/form-grup'
+import { Spinner } from '~/components/spinner'
 import { Field, FieldGroup, FieldSet, FieldLegend, FieldSeparator } from '~/components/field'
 import { Button } from '~/components/button'
 
@@ -63,13 +64,27 @@ export function FormField<F = ReturnType<typeof useForm>>({
 
         {isEditMode && (
           <Field orientation='horizontal' className='flex justify-end'>
-            <Button
-              {...submit}
-              className={cn('bg-black text-white hover:bg-black/80', submit?.className)}
-              type='submit'
-            >
-              {submit?.children ?? FORM_CONSTANTS.SUBMIT_BUTTON_TEXT}
-            </Button>
+            <form.Subscribe selector={(formState) => [formState.isSubmitting]}>
+              {([isSubmitting]) => (
+                <Button
+                  {...submit}
+                  type='submit'
+                  disabled={submit?.disabled ?? isSubmitting}
+                  className={cn(
+                    'relative bg-black text-white hover:bg-black/80',
+                    submit?.className
+                  )}
+                >
+                  {isSubmitting && (
+                    <Spinner className='absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2' />
+                  )}
+                  <span className={cn(isSubmitting ? 'opacity-0' : '') || void 0}>
+                    {submit?.children ?? FORM_CONSTANTS.SUBMIT_BUTTON_TEXT}
+                  </span>
+                </Button>
+              )}
+            </form.Subscribe>
+
             <Button {...cancel} variant='outline' type='button'>
               {cancel?.children ?? FORM_CONSTANTS.CANCEL_BUTTON_TEXT}
             </Button>

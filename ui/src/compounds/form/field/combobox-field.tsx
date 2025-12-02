@@ -32,7 +32,6 @@ export const ComboboxField: React.FC<ComboboxFieldProps> = ({
             id: field.name,
             'aria-invalid': isInvalid,
             children: placeholder,
-            tabIndex: 0,
           }}
           items={options}
           selected={value}

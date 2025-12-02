@@ -182,6 +182,10 @@ interface TableViewOptionsFilter
     title?: string
     placeholder?: {
       search?: string
+      /**
+       * @deprecated Use combobox props instead
+       * filter={{ combobox: { commandInput: { placeholder: 'Cari Status...' } } }}
+       */
       select?: string
     }
   }[]
