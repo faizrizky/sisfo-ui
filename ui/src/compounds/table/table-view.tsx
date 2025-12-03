@@ -1,11 +1,15 @@
 'use client'
 
+import type { DatePickerProps } from '~/types'
 import type { ColumnDef, Row, RowData, TableOptions } from '@tanstack/react-table'
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
 import { ChevronLeft, ChevronRight, Forward, SlidersHorizontal } from 'lucide-react'
+import { default as customParseFormat } from 'dayjs/plugin/customParseFormat'
+import { default as dayjs } from 'dayjs'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 import { cn, without, qstring } from '~/lib/utils'
+import { DatePicker } from '~/compounds/picker/date-picker'
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/tooltip'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '~/components/table'
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/popover'
@@ -175,27 +179,41 @@ interface TableViewTextTooltipProps extends React.ComponentPropsWithRef<'div'> {
   tooltipOnOverflow?: boolean
 }
 
+interface BaseFilterGroup {
+  key: string
+  title?: string
+  placeholder?: {
+    /**
+     * @deprecated Use combobox props instead
+     * filter={{ combobox: { commandInput: { placeholder: 'Cari Status...' } } }}
+     */
+    search?: string
+    select?: string
+  }
+}
+
+type FilterGroup =
+  // DEFAULT -> combobox
+  | (BaseFilterGroup & {
+      type?: 'combobox'
+      items: { value: string; label: string }[]
+      combobox?: Partial<React.ComponentProps<typeof Combobox>>
+    })
+
+  // CALENDAR
+  | (BaseFilterGroup & {
+      type: 'calendar'
+      calendar?: Partial<DatePickerProps<'single'> & { format?: string }>
+    })
+
 interface TableViewOptionsFilter
   extends
     Pick<TableViewOptions, 'scroll'>,
     Partial<Pick<Required<Required<TableViewOptionsPagination>['keyString']>, 'pageKey'>> {
-  groups?: {
-    key: string
-    items: { value: string; label: string }[]
-    title?: string
-    placeholder?: {
-      search?: string
-      /**
-       * @deprecated Use combobox props instead
-       * filter={{ combobox: { commandInput: { placeholder: 'Cari Status...' } } }}
-       */
-      select?: string
-    }
-  }[]
+  groups?: FilterGroup[]
   popover?: React.ComponentProps<typeof Popover>
   popoverContent?: React.ComponentProps<typeof PopoverContent>
   popoverTrigger?: React.ComponentProps<typeof PopoverTrigger>
-  combobox?: Partial<React.ComponentProps<typeof Combobox>>
 }
 
 // --- Component: TableViewTextTooltip
@@ -440,10 +458,90 @@ function TableViewSearch({
 
 // --- Component: TableViewFilter ---
 
-function TableViewFilter({ groups = [], pageKey = '', scroll, ...props }: TableViewOptionsFilter) {
-  const { popover, popoverContent, popoverTrigger, combobox } = { ...props }
+function FilterComponent(
+  props: Pick<TableViewOptionsFilter, 'pageKey' | 'scroll'> & FilterGroup & { paramsKey: string }
+) {
   const router = useRouter()
   const pathname = usePathname()
+  const searchParams = useSearchParams()
+  dayjs.extend(customParseFormat)
+
+  const { paramsKey: key, placeholder, pageKey = '', scroll, type } = props
+  const paramValue = searchParams.get(key)
+
+  if (type === 'calendar') {
+    const { calendar = {} } = props
+    const { format = 'YYYY-MM-DD', selected, onSelect, defaultMonth } = calendar
+    const rawValue = paramValue ? dayjs(paramValue, format).toDate() : undefined
+
+    return (
+      <DatePicker
+        {...calendar}
+        required
+        mode='single'
+        popoverTrigger={{
+          children: placeholder?.select,
+          ...calendar?.popoverTrigger,
+        }}
+        selected={selected ?? rawValue}
+        onSelect={
+          onSelect ??
+          ((value: Date) => {
+            const payload = without(
+              {
+                ...Object.fromEntries(searchParams),
+                [key]: dayjs(value).format(format),
+              },
+              [pageKey]
+            )
+
+            setTimeout(
+              () =>
+                router.push(qstring(pathname, !value ? without(payload, [key]) : payload), {
+                  scroll,
+                }),
+              200
+            )
+          })
+        }
+        defaultMonth={defaultMonth ?? selected ?? rawValue ?? new Date()}
+      />
+    )
+  }
+
+  const { combobox, items } = props
+  return (
+    <Combobox
+      {...without({ ...combobox }, ['items'])}
+      command={{ defaultValue: searchParams.get(key) ?? '-' }}
+      items={items}
+      popoverTrigger={{ children: placeholder?.select, ...combobox?.popoverTrigger }}
+      popoverContent={{
+        ...combobox?.popoverContent,
+        className: cn('w-92 max-w-[calc(100vw-88px)]', combobox?.popoverContent?.className),
+      }}
+      selected={combobox?.selected ?? searchParams.get(key) ?? ''}
+      onSelect={
+        combobox?.onSelect ??
+        ((value) => {
+          const payload = without({ ...Object.fromEntries(searchParams), [key]: value }, [pageKey])
+
+          // Prevent flick during navigation while its closing, duration took equal to the popover animation
+          setTimeout(
+            () =>
+              router.push(qstring(pathname, !value ? without(payload, [key]) : payload), {
+                scroll,
+              }),
+            200
+          )
+        })
+      }
+    />
+  )
+}
+
+function TableViewFilter({ groups = [], pageKey = '', scroll, ...props }: TableViewOptionsFilter) {
+  const { popover, popoverContent, popoverTrigger } = { ...props }
   const searchParams = useSearchParams()
   const groupKeys = groups.map((group) => group.key)
   const activeFilterLength = groupKeys.map((key) => !!searchParams.get(key)).filter(Boolean).length
@@ -478,39 +576,14 @@ function TableViewFilter({ groups = [], pageKey = '', scroll, ...props }: TableV
           popoverContent?.className
         )}
       >
-        {groups.map(({ key, items, title, placeholder }) => (
-          <div key={key} className='flex flex-col gap-2'>
-            <p className='font-semibold'>{title}</p>
-            <Combobox
-              {...without({ ...combobox }, ['items'])}
-              command={{ defaultValue: searchParams.get(key) ?? '-' }}
-              items={items}
-              popoverTrigger={{ children: placeholder?.select, ...combobox?.popoverTrigger }}
-              popoverContent={{
-                ...combobox?.popoverContent,
-                className: cn('w-92 max-w-[calc(100vw-88px)]', combobox?.popoverContent?.className),
-              }}
-              selected={combobox?.selected ?? searchParams.get(key) ?? ''}
-              onSelect={
-                combobox?.onSelect ??
-                ((value) => {
-                  const payload = without({ ...Object.fromEntries(searchParams), [key]: value }, [
-                    pageKey,
-                  ])
-
-                  // Prevent flick during navigation while its closing, duration took equal to the popover animation
-                  setTimeout(
-                    () =>
-                      router.push(qstring(pathname, !value ? without(payload, [key]) : payload), {
-                        scroll,
-                      }),
-                    200
-                  )
-                })
-              }
-            />
-          </div>
-        ))}
+        {groups.map(({ key, title, ...group }) => {
+          return (
+            <div key={key} className='flex flex-col gap-2'>
+              <p className='font-semibold'>{title}</p>
+              <FilterComponent key={key} {...{ ...group, pageKey, scroll, paramsKey: key }} />
+            </div>
+          )
+        })}
       </PopoverContent>
     </Popover>
   )
