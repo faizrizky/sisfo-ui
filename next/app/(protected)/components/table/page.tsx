@@ -5,7 +5,7 @@
  * This keeps a clean separation between data fetching (server) and UI behavior (client).
  */
 import type { ResponseNext, Pagination } from '@sisfo-remake/ui/types'
-import { Container } from '@sisfo-remake/ui'
+import { Container } from '@sisfo-remake/ui/src'
 import { getStudents } from '@/feat/student/api'
 import { TableClient } from '@/app/(protected)/components/table/client'
 

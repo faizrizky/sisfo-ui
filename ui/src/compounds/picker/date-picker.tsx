@@ -6,7 +6,7 @@ import { cn } from '~/lib/utils'
 import { formatDateValue } from '~/compounds/picker/partials/helpers'
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/popover'
 import { Calendar } from '~/components/calendar'
-import { Button } from '~/components/button'
+import { Button, ButtonLink } from '~/components/button'
 
 export function DatePicker<T extends Mode>({
   mode = 'single' as T,
@@ -67,15 +67,16 @@ export function DatePicker<T extends Mode>({
 
           <div className='flex items-center gap-2.5'>
             {displayValue && (
-              <a
-                type='button'
-                className='cursor-pointer transition-opacity hover:opacity-70'
+              <ButtonLink
+                className='ounded-full size-6 transition-opacity hover:opacity-70'
                 onClick={handleClear}
                 aria-label='Clear date'
-                tabIndex={0}
+                href='#clear-date'
+                variant='link'
+                size='icon'
               >
                 <X className='size-4' />
-              </a>
+              </ButtonLink>
             )}
             <CalendarDays className='size-4 opacity-50' />
           </div>
