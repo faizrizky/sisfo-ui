@@ -69,15 +69,15 @@ export default function Page() {
                 label: 'Music',
                 options: [
                   {
-                    value: 'guitar',
+                    value: '1',
                     label: 'Guitar',
                   },
                   {
-                    value: 'piano',
+                    value: '2',
                     label: 'Piano',
                   },
                   {
-                    value: 'drum',
+                    value: '3',
                     label: 'Drum',
                   },
                 ],
