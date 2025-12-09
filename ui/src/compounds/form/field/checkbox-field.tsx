@@ -36,27 +36,33 @@ export const CheckboxField: React.FC<CheckboxFieldProps> = ({
       </FieldEyebrow>
       <FieldContent isViewMode={isViewMode} value={displayValue} name={field.name}>
         <FieldGroup className='gap-1.5'>
-          {options.map((option, index) => (
-            <Field key={option.value} orientation='horizontal'>
+          {options.map(({ value: val, label, ...option }, index) => (
+            <Field key={val} orientation='horizontal'>
               <Checkbox
+                {...option}
                 id={`${field.name}[${index}]`}
                 name={field.name}
                 aria-invalid={isInvalid}
-                checked={value.includes(option.value)}
+                checked={value.includes(val)}
                 onCheckedChange={(checked) => {
                   if (checked) {
-                    field.pushValue(option.value as never)
+                    field.pushValue(val as never)
                   } else {
-                    const idx = value.indexOf(option.value)
+                    const idx = value.indexOf(val)
                     if (idx > -1) {
                       field.removeValue(idx)
                     }
                   }
+
+                  // For each callback
+                  option.onCheckedChange?.(checked)
+
+                  // For outer callback
                   onCheckedChange?.(checked)
                 }}
               />
               <FieldLabel htmlFor={`${field.name}[${index}]`} className='font-normal'>
-                {option.label}
+                {label}
               </FieldLabel>
             </Field>
           ))}

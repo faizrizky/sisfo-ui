@@ -17,6 +17,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
   required,
   options = [],
   placeholder = FORM_CONSTANTS.SELECT_PLACEHOLDER,
+  triggerProps,
   onValueChange,
 }) => {
   const value = (field.state.value ?? '') as string
@@ -33,7 +34,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
             onValueChange?.(val)
           }}
         >
-          <SelectTrigger id={field.name} aria-invalid={isInvalid}>
+          <SelectTrigger {...triggerProps} id={field.name} aria-invalid={isInvalid}>
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
           <SelectContent>

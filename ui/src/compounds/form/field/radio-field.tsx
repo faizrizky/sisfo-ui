@@ -41,16 +41,17 @@ export const RadioField: React.FC<RadioFieldProps> = ({
             onValueChange?.(val)
           }}
         >
-          {options.map((option, index) => (
-            <Fragment key={option.value}>
+          {options.map(({ value, label, ...option }, index) => (
+            <Fragment key={value}>
               <Field orientation='horizontal'>
                 <RadioGroupItem
-                  value={option.value}
+                  {...option}
+                  value={value}
                   aria-invalid={isInvalid}
                   id={`${field.name}[${index}]`}
                 />
                 <FieldLabel htmlFor={`${field.name}[${index}]`} className='font-normal'>
-                  {option.label}
+                  {label}
                 </FieldLabel>
               </Field>
             </Fragment>

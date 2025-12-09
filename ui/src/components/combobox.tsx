@@ -1,5 +1,6 @@
 'use client'
 
+import type { FieldOption } from '~/types'
 import { useEffect, useState } from 'react'
 import { Check, ChevronsUpDown } from 'lucide-react'
 import { cn } from '~/lib/utils'
@@ -14,15 +15,10 @@ import {
 } from '~/components/command'
 import { Button } from '~/components/button'
 
-interface ComboboxItem {
-  value: string
-  label: string
-}
-
-interface ComboboxProps<T extends ComboboxItem> {
+interface ComboboxProps<T extends FieldOption> {
   onSelect?: (value: string) => void
   selected?: string
-  items: T[]
+  items: (T & React.ComponentProps<typeof CommandItem>)[]
   popover?: React.ComponentProps<typeof Popover>
   popoverContent?: React.ComponentProps<typeof PopoverContent>
   popoverTrigger?: React.ComponentProps<typeof Button>
@@ -31,10 +27,9 @@ interface ComboboxProps<T extends ComboboxItem> {
   commandList?: React.ComponentProps<typeof CommandList>
   commandEmpty?: React.ComponentProps<typeof CommandEmpty>
   commandGroup?: React.ComponentProps<typeof CommandGroup>
-  commandItem?: Omit<React.ComponentProps<typeof CommandItem>, 'key' | 'children'>
 }
 
-function Combobox<T extends ComboboxItem>({
+function Combobox<T extends FieldOption>({
   onSelect,
   selected,
   items,
@@ -46,7 +41,6 @@ function Combobox<T extends ComboboxItem>({
   commandList,
   commandEmpty,
   commandGroup,
-  commandItem,
 }: ComboboxProps<T>) {
   const [open, setOpen] = useState(false)
   const [value, setValue] = useState(selected ?? '')
@@ -99,11 +93,11 @@ function Combobox<T extends ComboboxItem>({
               {commandEmpty?.children ?? 'No framework found.'}
             </CommandEmpty>
             <CommandGroup {...commandGroup}>
-              {items.map((item) => (
+              {items.map(({ value: val, label, ...item }) => (
                 <CommandItem
-                  key={item.value}
-                  {...commandItem}
-                  value={item.value}
+                  key={val}
+                  {...item}
+                  value={val}
                   onSelect={(currentValue) => {
                     const updatedValue = currentValue === value ? '' : currentValue
 
@@ -115,10 +109,8 @@ function Combobox<T extends ComboboxItem>({
                     onSelect?.(updatedValue)
                   }}
                 >
-                  {item.label}
-                  <Check
-                    className={cn('ml-auto', value === item.value ? 'opacity-100' : 'opacity-0')}
-                  />
+                  {label}
+                  <Check className={cn('ml-auto', value === val ? 'opacity-100' : 'opacity-0')} />
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -129,4 +121,4 @@ function Combobox<T extends ComboboxItem>({
   )
 }
 
-export { Combobox, type ComboboxProps, type ComboboxItem }
+export { Combobox, type ComboboxProps }
