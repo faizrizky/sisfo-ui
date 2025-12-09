@@ -18,7 +18,7 @@ interface Student<T extends BaseProfile = Profile> {
   createdAt: string
   updatedAt: string
   id: string
-  acc: Account
+  acc?: Account
 }
 
 interface Certificate {
@@ -31,6 +31,7 @@ interface Account {
   id: string
   username: string
   email: string
+  password?: string // Undefined during edit mode
   no_telp: string
   instansi: string[]
   pre_role: string
@@ -40,6 +41,18 @@ interface Account {
   deleted_at: string | null
   ssoId: string
   roles: Role[]
+}
+
+interface ClassRank {
+  name: string
+  weight: number
+  id: number
+}
+
+interface ClassType {
+  id: number
+  name: string
+  classRanks: ClassRank[]
 }
 
 interface Role {
@@ -156,10 +169,6 @@ interface CourseIntention {
   }
 }
 
-// LangCourseIntention and CourseIntention can also be just numbers (IDs) in some responses
-type LangCourseIntentionValue = LangCourseIntention | number
-type CourseIntentionValue = CourseIntention | number
-
 interface Destination {
   from: string
   to: string
@@ -180,8 +189,8 @@ interface DiklnProfile {
   domicile: Domicile
   histories: History[]
   languageSurvey: LanguageSurvey[]
-  langCourseIntention: LangCourseIntentionValue
-  courseIntention: CourseIntentionValue
+  langCourseIntention: LangCourseIntention
+  courseIntention: CourseIntention
   courseSurvey: CourseSurvey[]
   courseReasons: string
   courseHistories: CourseHistory[]
@@ -213,8 +222,8 @@ interface NasionalProfile {
   domicile?: Domicile
   histories: History[]
   languageSurvey: LanguageSurvey[]
-  langCourseIntention: LangCourseIntentionValue
-  courseIntention: CourseIntentionValue
+  langCourseIntention: LangCourseIntention
+  courseIntention: CourseIntention
   courseSurvey: CourseSurvey[]
   courseReasons?: string
   courseHistories: CourseHistory[]
@@ -436,9 +445,7 @@ export type {
   EducationAssignmentSurvey,
   HigherEducation,
   LangCourseIntention,
-  LangCourseIntentionValue,
   CourseIntention,
-  CourseIntentionValue,
   Destination,
   NamePrefer,
   Position,
@@ -457,4 +464,6 @@ export type {
   Role,
   Permission,
   Certificate,
+  ClassRank,
+  ClassType,
 }
