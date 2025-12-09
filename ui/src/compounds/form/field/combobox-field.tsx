@@ -17,6 +17,8 @@ export const ComboboxField: React.FC<ComboboxFieldProps> = ({
   options = [],
   placeholder,
   placeholderSearch,
+  triggerProps,
+  inputProps,
   onSelect,
 }) => {
   const value = (field.state.value ?? '') as string
@@ -27,11 +29,12 @@ export const ComboboxField: React.FC<ComboboxFieldProps> = ({
       <FieldContent isViewMode={isViewMode} value={selectedOption?.label} name={field.name}>
         <Combobox
           command={{ defaultValue: value || '-' }}
-          commandInput={{ placeholder: placeholderSearch }}
+          commandInput={{ placeholder: placeholderSearch, ...inputProps }}
           popoverTrigger={{
             id: field.name,
             'aria-invalid': isInvalid,
             children: placeholder,
+            ...triggerProps,
           }}
           items={options}
           selected={value}

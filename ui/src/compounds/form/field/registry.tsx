@@ -11,6 +11,7 @@ type FieldType = FieldConfig['type']
 
 const FIELD_REGISTRY: Record<FieldType, React.ComponentType<any>> = {
   text: TextField,
+  hidden: TextField,
   email: TextField,
   password: TextField,
   number: TextField,
