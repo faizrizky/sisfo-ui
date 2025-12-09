@@ -1,6 +1,11 @@
 import type { DatePickerBaseProps, DatePickerProps } from '~/types/calendar'
+import type { CommandInput, CommandItem } from '~/components/command'
+import type { ButtonProps } from '~/components/button'
 import type { OnSelectHandler } from 'react-day-picker'
 import type { useForm, AnyFieldApi } from '@tanstack/react-form'
+import type { SelectTriggerProps } from '@radix-ui/react-select'
+import type { RadioGroupItemProps } from '@radix-ui/react-radio-group'
+import type { CheckboxProps } from '@radix-ui/react-checkbox'
 
 export interface FieldOption {
   value: string
@@ -17,7 +22,7 @@ export interface BaseFieldConfig {
 }
 
 export type TextFieldConfig = BaseFieldConfig & {
-  type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url'
+  type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'hidden'
   placeholder?: string
   autoComplete?: string
   inputProps?: Omit<React.ComponentProps<'input'>, 'type' | 'name'>
@@ -34,26 +39,32 @@ export type SelectFieldConfig = BaseFieldConfig & {
   type: 'select'
   options: FieldOption[]
   placeholder?: string
+  triggerProps?: SelectTriggerProps
   onValueChange?: (value: string) => void
 }
 
 export type ComboboxFieldConfig = BaseFieldConfig & {
   type: 'combobox'
-  options: FieldOption[]
+  options: (FieldOption & React.ComponentProps<typeof CommandItem>)[]
   placeholder?: React.ReactNode
+  /**
+   * @deprecated Use `inputProps` instead
+   */
   placeholderSearch?: string
+  triggerProps?: ButtonProps
+  inputProps?: React.ComponentProps<typeof CommandInput>
   onSelect?: (value: string) => void
 }
 
 export type CheckboxFieldConfig = BaseFieldConfig & {
   type: 'checkbox'
-  options: FieldOption[]
+  options: (FieldOption & CheckboxProps)[]
   onCheckedChange?: (checked: boolean | 'indeterminate') => void
 }
 
 export type RadioFieldConfig = BaseFieldConfig & {
   type: 'radio'
-  options: FieldOption[]
+  options: (FieldOption & RadioGroupItemProps)[]
   onValueChange?: (value: string) => void
 }
 
@@ -100,5 +111,4 @@ export interface BaseFieldComponentProps {
   isInvalid: boolean
   isViewMode: boolean
   required?: boolean
-  options?: FieldOption[]
 }

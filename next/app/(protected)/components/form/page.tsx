@@ -199,6 +199,7 @@ export default function Page() {
                   label: 'Role',
                   placeholder: 'Select role...',
                   placeholderSearch: 'Search role...',
+                  inputProps: { placeholder: 'Search role...' },
                   options: [
                     {
                       value: '1',
