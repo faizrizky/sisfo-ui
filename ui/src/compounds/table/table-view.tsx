@@ -146,7 +146,8 @@ interface TableViewOptionsTooltip extends React.ComponentPropsWithRef<'div'> {
 }
 
 interface TableViewSearchProps
-  extends Omit<React.ComponentPropsWithRef<'input'>, 'name' | 'onChange'>,
+  extends
+    Omit<React.ComponentPropsWithRef<'input'>, 'name' | 'onChange'>,
     Pick<TableViewOptions, 'scroll' | 'keepInputFocus'>,
     Partial<
       Pick<Required<Required<TableViewOptionsPagination>['keyString']>, 'pageKey' | 'searchKey'>
@@ -158,7 +159,8 @@ interface TableViewSearchProps
 }
 
 interface TableViewPageInputProps
-  extends Pick<TableViewOptions, 'scroll' | 'keepInputFocus'>,
+  extends
+    Pick<TableViewOptions, 'scroll' | 'keepInputFocus'>,
     Pick<Required<Required<TableViewOptionsPagination>['keyString']>, 'pageKey'> {
   page: number
   totalPages: number
@@ -174,7 +176,8 @@ interface TableViewTextTooltipProps extends React.ComponentPropsWithRef<'div'> {
 }
 
 interface TableViewOptionsFilter
-  extends Pick<TableViewOptions, 'scroll'>,
+  extends
+    Pick<TableViewOptions, 'scroll'>,
     Partial<Pick<Required<Required<TableViewOptionsPagination>['keyString']>, 'pageKey'>> {
   groups?: {
     key: string

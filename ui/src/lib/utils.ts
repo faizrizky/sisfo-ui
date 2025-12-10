@@ -164,4 +164,35 @@ function createResponseError<T>(e: unknown, data?: T, fallback = ''): ResponseBa
   return { data: fallbackData, error }
 }
 
-export { cn, omit, without, qstring, joinPaths, createResponseSuccess, createResponseError }
+/**
+ * Reverse enum key-value to value-key
+ *
+ * @param enums Enumerable / iterator constant
+ * @returns Map<string, T>
+ */
+function reversedEnum<T>(enums: T) {
+  const map = new Map()
+
+  for (const k in enums) {
+    const v = enums[k]
+
+    if (map.has(v)) {
+      continue
+    }
+
+    map.set(v, k)
+  }
+
+  return map as Map<string, keyof T>
+}
+
+export {
+  cn,
+  omit,
+  without,
+  qstring,
+  joinPaths,
+  reversedEnum,
+  createResponseSuccess,
+  createResponseError,
+}
