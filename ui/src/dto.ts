@@ -10,7 +10,6 @@ import type {
   Qualification,
 } from '~/enums'
 
-// Main Student Interface
 interface Student<T extends BaseProfile = Profile> {
   ssoId: string
   instance: string
@@ -44,9 +43,9 @@ interface Account {
 }
 
 interface ClassRank {
+  id: number
   name: string
   weight: number
-  id: number
 }
 
 interface ClassType {
@@ -76,7 +75,6 @@ interface Permission {
   }
 }
 
-// Common Types
 interface Address {
   address: string
   phoneNumber: string
@@ -90,9 +88,6 @@ interface Room {
     name: string | null
   }
 }
-
-// Room can also be just a number (ID) in list responses
-type RoomValue = Room | number
 
 interface Domicile {
   city: string
@@ -137,15 +132,6 @@ interface EducationAssignmentSurvey {
   country: string
 }
 
-// DIKLN Specific Types
-interface DiklnClassType {
-  name: string
-  classRank: {
-    name: string
-    weight: number
-  }
-}
-
 interface HigherEducation {
   degrees: string
   graduationYear: string
@@ -176,7 +162,7 @@ interface Destination {
 
 interface DiklnProfile {
   registrationNumber: string
-  classType: DiklnClassType
+  classType: ClassType
   position: string
   workUnit: string
   organizationUnit: string
@@ -198,18 +184,9 @@ interface DiklnProfile {
   destination: Destination
 }
 
-// Nasional Specific Types
-interface NasionalClassType {
-  name: string
-  classRank: {
-    name: string
-    weight: number
-  }
-}
-
 interface NasionalProfile {
   registrationNumber: string
-  classType: NasionalClassType
+  classType: ClassType
   position: string
   workUnit: string
   organizationUnit: string
@@ -230,7 +207,6 @@ interface NasionalProfile {
   entranceExamSurvey: EntranceExamSurvey[]
 }
 
-// Internasional Specific Types
 interface NamePrefer {
   fullName: string
   nameInOfficialCorrespondence: string
@@ -371,7 +347,6 @@ interface InternasionalProfile {
   desease: string
 }
 
-// Base Profile Interface
 interface BaseProfile {
   fullName: string
   dateOfBirth: string
@@ -399,7 +374,6 @@ interface BaseProfile {
   age: number
 }
 
-// Profile with conditional types based on profileType
 type ProfileDIKLN = BaseProfile & {
   profileType: 'DIKLN'
   dikln: DiklnProfile
@@ -415,7 +389,6 @@ type ProfileInternational = BaseProfile & {
   internasional: InternasionalProfile
 }
 
-// Profile for Superadmin or other accounts without specific profile type
 type ProfileGeneric = BaseProfile & {
   profileType?: undefined
 }
@@ -435,7 +408,6 @@ export type {
   BaseProfile,
   Address,
   Room,
-  RoomValue,
   Domicile,
   History,
   LanguageSurvey,

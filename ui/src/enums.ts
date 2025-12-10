@@ -6,11 +6,16 @@ export enum VerifState {
   ReviewedProfile = 'Profile Siswa Telah Ditinjau',
 }
 
-export enum StatusStudent {
+export enum Statuses {
   BelumLulus = 'Belum Lulus',
   SudahLulus = 'Sudah Lulus',
   Alumni = 'Alumni',
   CalonSiswa = 'Calon Siswa',
+}
+
+export enum ClassType {
+  TNI = 'TNI',
+  PNS = 'PNS',
 }
 
 export enum ProfileType {
@@ -26,7 +31,7 @@ export enum Gender {
 
 export enum Religion {
   Islam = 'Islam',
-  Protestan = 'Protestan',
+  Protestant = 'Protestan',
   Catholic = 'Katolik',
   Budha = 'Budha',
   Hindu = 'Hindu',
@@ -88,6 +93,13 @@ export enum Hair {
 export enum YesOrNo {
   true = 'Iya',
   false = 'Tidak',
+}
+
+export enum Matra {
+  AD = 'AD',
+  AL = 'AL',
+  AU = 'AU',
+  PNS = 'PNS',
 }
 
 export enum LeftOrRight {
