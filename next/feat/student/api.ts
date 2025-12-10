@@ -1,6 +1,6 @@
 'use server'
 
-import type { Pagination, ResponseBase } from '@sisfo-remake/ui/types'
+import type { Pagination } from '@sisfo-remake/ui/types'
 import type { Student, StudentPaginationResponseDTO, StudentResponseDTO } from '@/feat/student/dto'
 import { qstring, createResponseError, createResponseSuccess } from '@sisfo-remake/ui/utils'
 import { createPagination } from '@/lib/helpers'
@@ -42,9 +42,7 @@ export const getStudents = async (pagination?: Pagination) => {
   }
 }
 
-export const getStudent = async (
-  id: string | number
-): Promise<ResponseBase<StudentResponseDTO | null>> => {
+export const getStudent = async (id: string | number) => {
   try {
     const response = await api.get<StudentResponseDTO>(`${ApiRoutes.Student}/${id}`)
     return createResponseSuccess(response.data)

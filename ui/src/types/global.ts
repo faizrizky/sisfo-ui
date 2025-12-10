@@ -1,6 +1,6 @@
 interface ResponseBase<T> {
   data: T
-  error?: unknown
+  error?: { message: string }
 }
 
 interface ResponseNext<P = object, S = object> {
