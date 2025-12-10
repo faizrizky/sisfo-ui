@@ -22,7 +22,7 @@ export interface BaseFieldConfig {
 }
 
 export type TextFieldConfig = BaseFieldConfig & {
-  type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'hidden'
+  type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'hidden' | 'file'
   placeholder?: string
   autoComplete?: string
   inputProps?: Omit<React.ComponentProps<'input'>, 'type' | 'name'>
@@ -84,6 +84,8 @@ export type FieldConfig =
   | CheckboxFieldConfig
   | RadioFieldConfig
   | DateFieldConfig
+
+export type FieldType = FieldConfig['type']
 
 export interface FormGroup {
   title?: string
