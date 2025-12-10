@@ -148,11 +148,12 @@ function createResponseSuccess<T>(data: T): ResponseBase<T> {
   return { data }
 }
 
-function createResponseError<T>(e: unknown, data?: T, fallback = ''): ResponseBase<T | undefined> {
+function createResponseError<T>(e: unknown, data?: T, fallback = ''): ResponseBase<T> {
   // This will help us debug in development mode.
   // → It's a good habit to log the error only during development
   //   so that production users don’t see raw errors.
   const error = { message: fallback || 'Something went wrong, try again later.' }
+  const fallbackData = data as T
 
   if (isAxiosError<{ message: string }, T>(e)) {
     if (e.response?.data && 'message' in e.response.data) {
@@ -160,7 +161,7 @@ function createResponseError<T>(e: unknown, data?: T, fallback = ''): ResponseBa
     }
   }
 
-  return { data, error }
+  return { data: fallbackData, error }
 }
 
 export { cn, omit, without, qstring, joinPaths, createResponseSuccess, createResponseError }
