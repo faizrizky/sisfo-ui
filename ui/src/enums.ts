@@ -30,7 +30,7 @@ export enum Gender {
 }
 
 export enum Religion {
-  Islam = 'Islam',
+  Moslem = 'Islam',
   Protestant = 'Protestan',
   Catholic = 'Katolik',
   Budha = 'Budha',
@@ -38,9 +38,9 @@ export enum Religion {
   Other = 'Lainnya',
 }
 
-export enum LanguageLevel {
-  Active = 'Active',
-  Passive = 'Passive',
+export enum ActivePassive {
+  Active = 'Aktif',
+  Passive = 'Pasif',
 }
 
 export enum LanguageProficiency {

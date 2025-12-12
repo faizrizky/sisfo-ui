@@ -1,5 +1,4 @@
 import type {
-  LanguageLevel,
   Hair,
   LeftOrRight,
   YesOrNo,
@@ -8,6 +7,7 @@ import type {
   Gender,
   MaritalStatus,
   Qualification,
+  ActivePassive,
 } from '~/enums'
 
 interface Student<T extends BaseProfile = Profile> {
@@ -103,7 +103,7 @@ interface History {
 
 interface LanguageSurvey {
   languageName: string
-  status: LanguageLevel
+  status: ActivePassive
 }
 
 interface CourseSurvey {

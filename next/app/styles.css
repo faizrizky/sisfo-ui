@@ -10,33 +10,40 @@
 :where(html:not(.dark)) {
   [data-slot='input'],
   [data-slot='button'],
-  [data-slot='textarea'] {
+  [data-slot='textarea'],
+  [data-slot='radio-group-item'],
+  [data-slot$='-trigger'] {
     --input: oklch(50% 0 270);
     --border: var(--input);
   }
 }
 
-[data-slot='button']:not(:disabled) {
-  @apply cursor-pointer;
-}
-
-[data-slot='button'][aria-checked] {
-  @apply bg-foreground/20;
-
-  &:not(:focus-visible) {
-    @apply border-transparent;
+[data-slot='button'],
+[data-slot='checkbox'],
+[data-slot$='-trigger'],
+[data-slot='radio-group-item'] {
+  &:not(:disabled) {
+    @apply cursor-pointer;
   }
-}
 
-[data-slot='button'][aria-checked='true'] {
-  @apply bg-primary;
-}
+  &[aria-checked] {
+    @apply bg-foreground/20;
 
-[data-slot='button'][data-slot='popover-trigger'],
-[data-slot='button'][data-slot='select-trigger'] {
-  > :first-child + svg,
-  > :first-child + div > svg {
-    @apply text-border opacity-100;
+    &:not(:focus-visible) {
+      @apply border-transparent;
+    }
+  }
+
+  &[aria-checked='true'] {
+    @apply bg-primary;
+  }
+
+  &[data-slot='popover-trigger'],
+  &[data-slot='select-trigger'] {
+    > :first-child + svg,
+    > :first-child + div > svg {
+      @apply text-border opacity-100;
+    }
   }
 }
 /* ========================================================= */
