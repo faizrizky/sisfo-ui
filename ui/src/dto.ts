@@ -43,13 +43,13 @@ interface Account {
 }
 
 interface ClassRank {
-  id: number
+  id: string
   name: string
   weight: number
 }
 
 interface ClassType {
-  id: number
+  id: string
   name: string
   classRanks: ClassRank[]
 }
@@ -103,7 +103,7 @@ interface History {
 
 interface LanguageSurvey {
   languageName: string
-  status: ActivePassive
+  status: keyof typeof ActivePassive
 }
 
 interface CourseSurvey {
@@ -192,7 +192,7 @@ interface NasionalProfile {
   organizationUnit: string
   instansi: string
   phoneNumber: string
-  clothesSize?: string
+  clothesSize: string
   higherEducation?: HigherEducation
   militaryEducation?: string
   educationAssignmentSurvey: EducationAssignmentSurvey[]

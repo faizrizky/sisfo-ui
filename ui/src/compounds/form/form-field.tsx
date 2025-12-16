@@ -9,6 +9,8 @@ import { Spinner } from '~/components/spinner'
 import { Field, FieldGroup, FieldSet, FieldLegend, FieldSeparator } from '~/components/field'
 import { Button } from '~/components/button'
 
+const filterVisibleGroups = ({ hide = false }: FormGroup) => !hide
+
 const filterVisibleFields = (group: FormGroup): FormGroup => {
   return {
     ...group,
@@ -30,7 +32,7 @@ export function FormField<F = ReturnType<typeof useForm>>({
   const { isViewMode, isEditMode } = useFormMode({ onSubmit: props.onSubmit, form })
 
   const Tagname = isViewMode ? ('div' as 'form') : 'form'
-  const visibleGroups = groups.map(filterVisibleFields)
+  const visibleGroups = groups.filter(filterVisibleGroups).map(filterVisibleFields)
 
   return (
     <Tagname {...props}>

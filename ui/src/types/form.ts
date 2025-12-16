@@ -89,6 +89,7 @@ export type FieldType = FieldConfig['type']
 
 export interface FormGroup {
   title?: string
+  hide?: boolean
   fields?: FieldConfig[]
   table?: {
     name: string
