@@ -122,13 +122,13 @@ interface CourseHistory {
 
 interface EntranceExamSurvey {
   courseName: string
-  year: string // ISO
+  year: number
   accepted: string
 }
 
 interface EducationAssignmentSurvey {
   taskName: string
-  year: string // ISO
+  year: number
   country: string
 }
 
@@ -196,7 +196,7 @@ interface NasionalProfile {
   higherEducation?: HigherEducation
   militaryEducation?: string
   educationAssignmentSurvey: EducationAssignmentSurvey[]
-  domicile?: Domicile
+  domicile: Domicile
   histories: History[]
   languageSurvey: LanguageSurvey[]
   langCourseIntention: LangCourseIntention
@@ -258,7 +258,7 @@ interface HighestEducation {
   education: string
   location: string
   schoolName: string
-  year: string // ISO
+  year: number
 }
 
 interface PassportVisa {
@@ -277,7 +277,7 @@ interface LangProficiency {
 }
 
 interface MilitaryService {
-  year: string // ISO
+  year: number
   rank: string
   position: string
   unitLocation: string
@@ -341,7 +341,7 @@ interface InternasionalProfile {
   langProficiency: LangProficiency[]
   militaryService: MilitaryService[]
   awards: Award[]
-  spouse: Spouse
+  spouse?: Spouse
   childrens: Children[]
   healthInsurence: HealthInsurence
   desease: string
@@ -357,10 +357,10 @@ interface BaseProfile {
   homeAddress: Address
   room: Room
   verifState: string
-  studentStatus?: string
+  studentStatus: string
   authorId: string
-  studentId?: string
-  avatar?: string | null
+  studentId: string
+  avatar: string | null
   typeAcc: string
   createdAt: string
   updatedAt: string

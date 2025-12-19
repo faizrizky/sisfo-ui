@@ -20,7 +20,7 @@ export const TextareaField: React.FC<TextareaFieldProps> = ({
   rows,
   textareaProps,
 }) => {
-  const value = (field.state.value ?? '') as string
+  const value = String(field.state.value ?? '')
 
   return (
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>

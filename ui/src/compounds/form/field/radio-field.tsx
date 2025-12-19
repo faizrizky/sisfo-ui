@@ -20,8 +20,9 @@ export const RadioField: React.FC<RadioFieldProps> = ({
   options = [],
   onValueChange,
 }) => {
-  const value = (field.state.value ?? '') as string
-  const selectedOption = options.find((opt) => opt.value === value)
+  const value = String(field.state.value ?? '')
+  const currentOptions = options.map((opt) => ({ ...opt, value: String(opt.value || '') }))
+  const selectedOption = currentOptions.find((opt) => opt.value === value)
 
   return (
     <Field
@@ -41,7 +42,7 @@ export const RadioField: React.FC<RadioFieldProps> = ({
             onValueChange?.(val)
           }}
         >
-          {options.map(({ value, label, ...option }, index) => (
+          {currentOptions.map(({ value, label, ...option }, index) => (
             <Fragment key={value}>
               <Field orientation='horizontal'>
                 <RadioGroupItem
