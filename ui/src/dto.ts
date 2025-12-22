@@ -8,6 +8,8 @@ import type {
   MaritalStatus,
   Qualification,
   ActivePassive,
+  Degrees,
+  ProfileType,
 } from '~/enums'
 
 interface Student<T extends BaseProfile = Profile> {
@@ -108,16 +110,16 @@ interface LanguageSurvey {
 
 interface CourseSurvey {
   place: string
-  fromYear: string
-  untilYear: string
+  fromYear: number
+  untilYear: number
   numberOfYears: number
   level: string
 }
 
 interface CourseHistory {
   place: string
-  fromYear: string
-  untilYear: string
+  fromYear: number
+  untilYear: number
 }
 
 interface EntranceExamSurvey {
@@ -133,8 +135,8 @@ interface EducationAssignmentSurvey {
 }
 
 interface HigherEducation {
-  degrees: string
-  graduationYear: string
+  degrees: keyof typeof Degrees
+  graduationYear: string // ISO
   schoolName: string
   faculty: string
   major: string
@@ -160,33 +162,14 @@ interface Destination {
   to: string
 }
 
-interface DiklnProfile {
-  registrationNumber: string
-  classType: ClassType
-  position: string
-  workUnit: string
-  organizationUnit: string
-  instansi: string
-  phoneNumber: string
-  clothesSize: string
-  higherEducation: HigherEducation
-  militaryEducation: string
-  educationAssignmentSurvey: EducationAssignmentSurvey[]
-  domicile: Domicile
-  histories: History[]
-  languageSurvey: LanguageSurvey[]
-  langCourseIntention: LangCourseIntention
-  courseIntention: CourseIntention
-  courseSurvey: CourseSurvey[]
-  courseReasons: string
-  courseHistories: CourseHistory[]
-  entranceExamSurvey: EntranceExamSurvey[]
+interface DiklnProfile extends NasionalProfile {
   destination: Destination
 }
 
 interface NasionalProfile {
   registrationNumber: string
-  classType: ClassType
+  classType?: string
+  classRank?: string
   position: string
   workUnit: string
   organizationUnit: string
@@ -375,17 +358,17 @@ interface BaseProfile {
 }
 
 type ProfileDIKLN = BaseProfile & {
-  profileType: 'DIKLN'
+  profileType: ProfileType.Dikln
   dikln: DiklnProfile
 }
 
 type ProfileNational = BaseProfile & {
-  profileType: 'Nasional'
+  profileType: ProfileType.National
   nasional: NasionalProfile
 }
 
 type ProfileInternational = BaseProfile & {
-  profileType: 'Internasional'
+  profileType: ProfileType.International
   internasional: InternasionalProfile
 }
 
@@ -393,7 +376,7 @@ type ProfileGeneric = BaseProfile & {
   profileType?: undefined
 }
 
-type Profile = ProfileDIKLN | ProfileNational | ProfileInternational | ProfileGeneric
+type Profile = ProfileDIKLN | ProfileNational | ProfileInternational
 
 export type {
   Student,

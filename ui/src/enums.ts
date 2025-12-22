@@ -49,13 +49,17 @@ export enum LanguageProficiency {
   Read = 'Membaca',
 }
 
+export enum RelationType {
+  Couple = 'Pasangan',
+  Friend = 'Kerabat',
+}
+
 export enum ClothesSize {
   S = 'S',
   M = 'M',
   L = 'L',
   XL = 'XL',
   XXL = 'XXL',
-  Lainnya = 'Lainnya',
 }
 
 export enum Degrees {
