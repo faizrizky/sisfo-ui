@@ -110,27 +110,27 @@ interface LanguageSurvey {
 
 interface CourseSurvey {
   place: string
-  fromYear: number
-  untilYear: number
+  fromYear: string // ISO
+  untilYear: string // ISO
   numberOfYears: number
   level: string
 }
 
 interface CourseHistory {
   place: string
-  fromYear: number
-  untilYear: number
+  fromYear: string // ISO
+  untilYear: string // ISO
 }
 
 interface EntranceExamSurvey {
   courseName: string
-  year: number
+  year: string // ISO
   accepted: string
 }
 
 interface EducationAssignmentSurvey {
   taskName: string
-  year: number
+  year: string // ISO
   country: string
 }
 
@@ -182,8 +182,8 @@ interface NasionalProfile {
   domicile: Domicile
   histories: History[]
   languageSurvey: LanguageSurvey[]
-  langCourseIntention: LangCourseIntention
-  courseIntention: CourseIntention
+  langCourseIntention: LangCourseIntention | null
+  courseIntention: CourseIntention | null
   courseSurvey: CourseSurvey[]
   courseReasons?: string
   courseHistories: CourseHistory[]
@@ -241,7 +241,7 @@ interface HighestEducation {
   education: string
   location: string
   schoolName: string
-  year: number
+  year: string
 }
 
 interface PassportVisa {

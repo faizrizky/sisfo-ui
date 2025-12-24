@@ -21,9 +21,8 @@ export const ComboboxField: React.FC<ComboboxFieldProps> = ({
   inputProps,
   onSelect,
 }) => {
-  const value = String(field.state.value ?? '')
-  const currentOptions = options.map((opt) => ({ ...opt, value: String(opt.value || '') }))
-  const selectedOption = currentOptions.find((opt) => opt.value === value)
+  const value = (field.state.value ?? '') as string
+  const selectedOption = options.find((opt) => opt.value === value)
 
   return (
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>
@@ -37,7 +36,7 @@ export const ComboboxField: React.FC<ComboboxFieldProps> = ({
             children: placeholder,
             ...triggerProps,
           }}
-          items={currentOptions}
+          items={options}
           selected={value}
           onSelect={(val) => {
             field.handleChange(val)

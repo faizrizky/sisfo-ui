@@ -20,9 +20,8 @@ export const SelectField: React.FC<SelectFieldProps> = ({
   triggerProps,
   onValueChange,
 }) => {
-  const value = String(field.state.value ?? '')
-  const currentOptions = options.map((opt) => ({ ...opt, value: String(opt.value || '') }))
-  const selectedOption = currentOptions.find((opt) => opt.value === value)
+  const value = (field.state.value ?? '') as string
+  const selectedOption = options.find((opt) => opt.value === value)
 
   return (
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>
@@ -31,12 +30,6 @@ export const SelectField: React.FC<SelectFieldProps> = ({
           name={field.name}
           value={value}
           onValueChange={(val) => {
-            if (val === '#') {
-              field.handleChange('')
-              onValueChange?.('')
-              return
-            }
-
             field.handleChange(val)
             onValueChange?.(val)
           }}
@@ -45,7 +38,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
           <SelectContent>
-            {[{ value: '#', label: placeholder }, ...currentOptions].map((option) => (
+            {options.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 {option.label}
               </SelectItem>

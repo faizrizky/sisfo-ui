@@ -19,10 +19,9 @@ export const CheckboxField: React.FC<CheckboxFieldProps> = ({
   options = [],
   onCheckedChange,
 }) => {
-  const value = ((field.state.value ?? []) as unknown[]).map(String)
-  const currentOptions = options.map((opt) => ({ ...opt, value: String(opt.value || '') }))
+  const value = (field.state.value ?? []) as string[]
   const displayValue = value
-    .map((val) => currentOptions.find((opt) => opt.value === val)?.label)
+    .map((val) => options.find((opt) => opt.value === val)?.label)
     .filter(Boolean)
     .join(', ')
 
@@ -37,7 +36,7 @@ export const CheckboxField: React.FC<CheckboxFieldProps> = ({
       </FieldEyebrow>
       <FieldContent isViewMode={isViewMode} value={displayValue} name={field.name}>
         <FieldGroup className='gap-1.5'>
-          {currentOptions.map(({ value: val, label, ...option }, index) => (
+          {options.map(({ value: val, label, ...option }, index) => (
             <Field key={val} orientation='horizontal'>
               <Checkbox
                 {...option}
@@ -47,7 +46,7 @@ export const CheckboxField: React.FC<CheckboxFieldProps> = ({
                 checked={value.includes(val)}
                 onCheckedChange={(checked) => {
                   if (checked) {
-                    field.pushValue(val)
+                    field.pushValue(val as never)
                   } else {
                     const idx = value.indexOf(val)
                     if (idx > -1) {

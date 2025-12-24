@@ -8,7 +8,7 @@ import type { RadioGroupItemProps } from '@radix-ui/react-radio-group'
 import type { CheckboxProps } from '@radix-ui/react-checkbox'
 
 export interface FieldOption {
-  value: string | number
+  value: string
   label: string
 }
 
@@ -45,7 +45,7 @@ export type SelectFieldConfig = BaseFieldConfig & {
 
 export type ComboboxFieldConfig = BaseFieldConfig & {
   type: 'combobox'
-  options: (FieldOption & Omit<React.ComponentProps<typeof CommandItem>, 'value'>)[]
+  options: (FieldOption & React.ComponentProps<typeof CommandItem>)[]
   placeholder?: React.ReactNode
   /**
    * @deprecated Use `inputProps` instead

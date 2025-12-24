@@ -19,7 +19,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   inputProps,
   type = 'text',
 }) => {
-  const value = String(field.state.value ?? '')
+  const value = (field.state.value ?? '') as string
 
   return (
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>

@@ -50,17 +50,6 @@ export default function Page() {
                 required: true,
               },
               {
-                type: 'combobox',
-                name: 'number-select',
-                label: 'Number select',
-                placeholder: 'Number ID',
-                required: true,
-                options: [
-                  { label: 'Number 1', value: 1 },
-                  { label: 'Number 2', value: 2 },
-                ],
-              },
-              {
                 type: 'text',
                 name: 'email',
                 label: 'Email',
@@ -163,15 +152,15 @@ export default function Page() {
                 placeholder: 'Select role...',
                 options: [
                   {
-                    value: 1,
+                    value: '1',
                     label: 'Admin',
                   },
                   {
-                    value: 2,
+                    value: '2',
                     label: 'Instructor',
                   },
                   {
-                    value: 3,
+                    value: '3',
                     label: 'Trainee',
                   },
                 ],
