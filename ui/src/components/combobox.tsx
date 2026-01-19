@@ -108,7 +108,12 @@ function Combobox<T extends FieldOption>({
                 .filter((item) =>
                   searchByValue
                     ? true
-                    : item.label.trim().toLowerCase().startsWith(query.trim().toLowerCase())
+                    : item.label
+                        .trim()
+                        .split(' ')
+                        .some((item) =>
+                          item.trim().toLowerCase().startsWith(query.trim().toLowerCase())
+                        )
                 )
                 .map(({ value: val, label, ...item }) => (
                   <CommandItem

@@ -78,7 +78,7 @@ export default function Page() {
                   },
                   {
                     value: '3',
-                    label: 'Drum',
+                    label: 'Drum Kit',
                   },
                 ],
                 required: true,

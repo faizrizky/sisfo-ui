@@ -499,9 +499,12 @@ function TableViewFilterResolver(
               [pageKey]
             )
 
-            router.push(qstring(pathname, isCurrentDate ? without(payload, [key]) : payload), {
-              scroll,
-            })
+            router.push(
+              qstring(pathname, isCurrentDate || !value ? without(payload, [key]) : payload),
+              {
+                scroll,
+              }
+            )
           })
         }
       />
