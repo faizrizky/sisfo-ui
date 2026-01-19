@@ -415,7 +415,7 @@ function TableViewSearch({
   return (
     <form
       data-slot='table-search-form'
-      className='relative flex max-w-[254px] grow items-center justify-end @max-[496px]/table-container:max-w-full'
+      className='relative flex max-w-63.5 grow items-center justify-end @max-[496px]/table-container:max-w-full'
       onSubmit={(e) => {
         e.preventDefault()
 
@@ -456,14 +456,16 @@ function TableViewSearch({
   )
 }
 
-// --- Component: TableViewFilter ---
+// --- Component: TableViewFilter, TableViewFilterResolver ---
 
-function FilterComponent(
+function TableViewFilterResolver(
   props: Pick<TableViewOptionsFilter, 'pageKey' | 'scroll'> & FilterGroup & { paramsKey: string }
 ) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+
+  // Custom format required
   dayjs.extend(customParseFormat)
 
   const { paramsKey: key, placeholder, pageKey = '', scroll, type } = props
@@ -472,7 +474,7 @@ function FilterComponent(
   if (type === 'calendar') {
     const { calendar = {} } = props
     const { format = 'YYYY-MM-DD', selected, onSelect, defaultMonth } = calendar
-    const rawValue = paramValue ? dayjs(paramValue, format).toDate() : undefined
+    const rawValue = paramValue ? dayjs(paramValue, format).toDate() : void 0
 
     return (
       <DatePicker
@@ -484,9 +486,11 @@ function FilterComponent(
           ...calendar?.popoverTrigger,
         }}
         selected={selected ?? rawValue}
+        defaultMonth={defaultMonth ?? selected ?? rawValue ?? new Date()}
         onSelect={
           onSelect ??
           ((value: Date) => {
+            const isCurrentDate = dayjs(paramValue, format).isSame(value)
             const payload = without(
               {
                 ...Object.fromEntries(searchParams),
@@ -495,21 +499,17 @@ function FilterComponent(
               [pageKey]
             )
 
-            setTimeout(
-              () =>
-                router.push(qstring(pathname, !value ? without(payload, [key]) : payload), {
-                  scroll,
-                }),
-              200
-            )
+            router.push(qstring(pathname, isCurrentDate ? without(payload, [key]) : payload), {
+              scroll,
+            })
           })
         }
-        defaultMonth={defaultMonth ?? selected ?? rawValue ?? new Date()}
       />
     )
   }
 
   const { combobox, items } = props
+
   return (
     <Combobox
       {...without({ ...combobox }, ['items'])}
@@ -526,14 +526,9 @@ function FilterComponent(
         ((value) => {
           const payload = without({ ...Object.fromEntries(searchParams), [key]: value }, [pageKey])
 
-          // Prevent flick during navigation while its closing, duration took equal to the popover animation
-          setTimeout(
-            () =>
-              router.push(qstring(pathname, !value ? without(payload, [key]) : payload), {
-                scroll,
-              }),
-            200
-          )
+          router.push(qstring(pathname, !value ? without(payload, [key]) : payload), {
+            scroll,
+          })
         })
       }
     />
@@ -580,7 +575,11 @@ function TableViewFilter({ groups = [], pageKey = '', scroll, ...props }: TableV
           return (
             <div key={key} className='flex flex-col gap-2'>
               <p className='font-semibold'>{title}</p>
-              <FilterComponent key={key} {...{ ...group, pageKey, scroll, paramsKey: key }} />
+              <TableViewFilterResolver
+                key={key}
+                paramsKey={key}
+                {...{ ...group, pageKey, scroll }}
+              />
             </div>
           )
         })}
@@ -773,7 +772,7 @@ function TableView<TData, TValue>({
           {/* This element is positioned outside the TableBody but inside the scrolling container. */}
           {/* Using 'sticky left-0' ensures the text stays visually centered in the viewport column when horizontally scrolled. */}
           {isEmpty && (
-            <div className='text-muted-foreground sticky bottom-0 left-0 -mt-6 -translate-y-[116px] px-4 text-center'>
+            <div className='text-muted-foreground sticky bottom-0 left-0 -mt-6 -translate-y-29 px-4 text-center'>
               Belum ada data.
             </div>
           )}
