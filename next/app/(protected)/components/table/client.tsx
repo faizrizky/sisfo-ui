@@ -39,6 +39,36 @@ export function TableClient({ data, ...pagination }: Pagination<Student[]>) {
       data={data}
       search={{ placeholder: 'Cari Nama' }}
       pagination={{ searchParams: pagination }}
+      filter={{
+        groups: [
+          {
+            type: 'calendar',
+            key: 'date',
+            placeholder: {
+              select: 'Select Date',
+            },
+            title: 'Date',
+            calendar: {
+              format: 'DD-MM-YYYY',
+              disabled: {
+                before: new Date(),
+              },
+            },
+          },
+          {
+            key: 'role',
+            placeholder: {
+              select: 'Select Role',
+            },
+            title: 'Role',
+            combobox: { commandInput: { placeholder: 'Search Role' } },
+            items: [
+              { value: '1', label: 'Admin' },
+              { value: '2', label: 'Moderator' },
+            ],
+          },
+        ],
+      }}
     />
   )
 }

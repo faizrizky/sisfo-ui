@@ -51,6 +51,7 @@ export type ComboboxFieldConfig = BaseFieldConfig & {
    * @deprecated Use `inputProps` instead
    */
   placeholderSearch?: string
+  searchByValue?: boolean
   triggerProps?: ButtonProps
   inputProps?: React.ComponentProps<typeof CommandInput>
   onSelect?: (value: string) => void
