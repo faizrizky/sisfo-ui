@@ -19,6 +19,7 @@ interface ComboboxProps<T extends FieldOption> {
   onSelect?: (value: string) => void
   selected?: string
   items: (T & React.ComponentProps<typeof CommandItem>)[]
+  searchByValue?: boolean
   popover?: React.ComponentProps<typeof Popover>
   popoverContent?: React.ComponentProps<typeof PopoverContent>
   popoverTrigger?: React.ComponentProps<typeof Button>
@@ -33,6 +34,7 @@ function Combobox<T extends FieldOption>({
   onSelect,
   selected,
   items,
+  searchByValue = false,
   popover,
   popoverTrigger,
   popoverContent,
@@ -44,6 +46,7 @@ function Combobox<T extends FieldOption>({
 }: ComboboxProps<T>) {
   const [open, setOpen] = useState(false)
   const [value, setValue] = useState(selected ?? '')
+  const [query, setQuery] = useState('')
   const stateOpen = popover?.open ?? open
   const setStateOpen = popover?.onOpenChange ?? setOpen
 
@@ -81,38 +84,57 @@ function Combobox<T extends FieldOption>({
       <PopoverContent
         {...popoverContent}
         className={cn('w-(--radix-popover-trigger-width) p-0', popoverContent?.className)}
+        onCloseAutoFocus={(e) => {
+          setQuery('')
+          popoverContent?.onCloseAutoFocus?.(e)
+        }}
       >
-        <Command {...command}>
+        <Command {...command} shouldFilter={searchByValue}>
           <CommandInput
             {...commandInput}
             placeholder={commandInput?.placeholder ?? 'Search item...'}
             className={cn('h-9', commandInput?.className)}
+            onValueChange={(e) => {
+              setQuery(e)
+              commandInput?.onValueChange?.(e)
+            }}
           />
           <CommandList {...commandList}>
             <CommandEmpty {...commandEmpty}>
               {commandEmpty?.children ?? 'No framework found.'}
             </CommandEmpty>
             <CommandGroup {...commandGroup}>
-              {items.map(({ value: val, label, ...item }) => (
-                <CommandItem
-                  key={val}
-                  {...item}
-                  value={val}
-                  onSelect={(currentValue) => {
-                    const updatedValue = currentValue === value ? '' : currentValue
+              {items
+                .filter((item) =>
+                  searchByValue
+                    ? true
+                    : item.label
+                        .trim()
+                        .split(' ')
+                        .some((item) =>
+                          item.trim().toLowerCase().startsWith(query.trim().toLowerCase())
+                        )
+                )
+                .map(({ value: val, label, ...item }) => (
+                  <CommandItem
+                    key={val}
+                    {...item}
+                    value={val}
+                    onSelect={(currentValue) => {
+                      const updatedValue = currentValue === value ? '' : currentValue
 
-                    // Local state
-                    setValue(updatedValue)
-                    setOpen(false)
+                      // Local state
+                      setValue(updatedValue)
+                      setOpen(false)
 
-                    // Callback
-                    onSelect?.(updatedValue)
-                  }}
-                >
-                  {label}
-                  <Check className={cn('ml-auto', value === val ? 'opacity-100' : 'opacity-0')} />
-                </CommandItem>
-              ))}
+                      // Callback
+                      onSelect?.(updatedValue)
+                    }}
+                  >
+                    {label}
+                    <Check className={cn('ml-auto', value === val ? 'opacity-100' : 'opacity-0')} />
+                  </CommandItem>
+                ))}
             </CommandGroup>
           </CommandList>
         </Command>

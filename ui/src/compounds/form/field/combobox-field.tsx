@@ -5,7 +5,9 @@ import { FieldContent } from '~/compounds/form/shared/field-content'
 import { Combobox } from '~/components/combobox'
 
 export type ComboboxFieldProps = BaseFieldComponentProps &
-  Omit<ComboboxFieldConfig, 'name' | 'label' | 'description' | 'type' | 'hide' | 'listeners'>
+  Omit<ComboboxFieldConfig, 'name' | 'label' | 'description' | 'type' | 'hide' | 'listeners'> & {
+    searchByValue?: boolean
+  }
 
 export const ComboboxField: React.FC<ComboboxFieldProps> = ({
   field,
@@ -19,6 +21,7 @@ export const ComboboxField: React.FC<ComboboxFieldProps> = ({
   placeholderSearch,
   triggerProps,
   inputProps,
+  searchByValue,
   onSelect,
 }) => {
   const value = (field.state.value ?? '') as string
@@ -28,6 +31,7 @@ export const ComboboxField: React.FC<ComboboxFieldProps> = ({
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>
       <FieldContent isViewMode={isViewMode} value={selectedOption?.label} name={field.name}>
         <Combobox
+          searchByValue={searchByValue}
           command={{ defaultValue: value || '-' }}
           commandInput={{ placeholder: placeholderSearch, ...inputProps }}
           popoverTrigger={{
