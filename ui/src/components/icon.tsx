@@ -1,0 +1,97 @@
+import { cn } from '~/lib/utils'
+
+export const ICON_NAMES = [
+  'Ikon Meatballs Default',
+  'Ikon Meatballs Variant2',
+  'Ikon Notifikasi Default',
+  'Ikon Notifikasi New',
+  'Ikon Panah Down',
+  'Ikon Panah Left',
+  'Ikon Panah Right',
+  'Ikon Panah Up',
+  'Ikon Berita',
+  'Ikon Cari',
+  'Ikon Close',
+  'Ikon Dasbor Pemimpin',
+  'Ikon Diklat',
+  'Ikon Download',
+  'Ikon Draft',
+  'Ikon Filter',
+  'Ikon Form',
+  'Ikon Hamburger',
+  'Ikon Informasi',
+  'Ikon Jam',
+  'Ikon Konferensi Kelas',
+  'Ikon Lainnya',
+  'Ikon Lock',
+  'Ikon Logout',
+  'Ikon Manajemen Pengajaran',
+  'Ikon Pendaftaran',
+  'Ikon Pengajaran',
+  'Ikon Pengelolaan Akademik',
+  'Ikon Pengelolaan Alumni',
+  'Ikon Pengelolaan Aset Inventaris',
+  'Ikon Pengelolaan Pemantauan',
+  'Ikon Penilaian',
+  'Ikon Play',
+  'Ikon Print',
+  'Ikon Reset',
+  'Ikon Sisfo Badiklat Button',
+  'Ikon Stop',
+  'Ikon Uji Berbasis Komputer',
+  'Ikon Upload',
+  'Ikon Verif',
+  'Ikon Widyaiswara',
+  'Ikon Bahasa',
+  'Ikon Bank Soal',
+  'Ikon Beranda',
+  'Ikon Count',
+  'Ikon Detail',
+  'Ikon Edit',
+  'Ikon Ekspor',
+  'Ikon Form Evaluasi',
+  'Ikon Generate Akun',
+  'Ikon Hapus',
+  'Ikon Hasil Evaluasi',
+  'Ikon Import',
+  'Ikon Jadwal Mingguan',
+  'Ikon Jadwal Ujian Masuk',
+  'Ikon Kalender',
+  'Ikon Kembali',
+  'Ikon Kurang',
+  'Ikon Kursus',
+  'Ikon Manajemen Internal',
+  'Ikon Manajemen Kuis',
+  'Ikon Manajemen Tes',
+  'Ikon Pengaduan Duplikasi Akun',
+  'Ikon Penilaian Akhir',
+  'Ikon Piagam Penghargaan',
+  'Ikon Profil Calon Siswa',
+  'Ikon Profil Siswa',
+  'Ikon Progress Monitor',
+  'Ikon Registrasi Akun Siswa',
+  'Ikon Sertifikat',
+  'Ikon Subject',
+  'Ikon Tambah',
+  'Ikon Background Color',
+  'Ikon Bold',
+  'Ikon Double Arrows',
+  'Ikon Italic',
+  'Ikon Strike Through',
+  'Ikon Text Color',
+  'Ikon Underline',
+] as const
+
+interface IconProps {
+  type: (typeof ICON_NAMES)[number]
+  className?: string
+  size?: number
+}
+
+export function Icon({ type, className, size = 16 }: IconProps) {
+  return (
+    <svg width={size} height={size} className={cn(className)}>
+      <use xlinkHref={`/sprite.svg?t=${Date.now()}#${type}`}></use>
+    </svg>
+  )
+}
