@@ -1,6 +1,6 @@
 import { Container, Icon, ICON_NAMES } from '@sisfo-remake/ui/src'
 
-export default function OverviewPage() {
+export default function IconPage() {
   return (
     <Container>
       <div className='grid grid-cols-6 gap-6'>
