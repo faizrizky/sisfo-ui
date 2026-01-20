@@ -116,6 +116,10 @@ export default function ClientWrapper({ children }: React.PropsWithChildren) {
                   path: '/badge',
                   aliases: 'Badge',
                 },
+                {
+                  path: '/icon',
+                  aliases: 'Icon',
+                },
               ],
             },
           ],
