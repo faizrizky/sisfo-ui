@@ -3,6 +3,7 @@ import { TextareaField } from '~/compounds/form/field/textarea-field'
 import { TextField } from '~/compounds/form/field/text-field'
 import { SelectField } from '~/compounds/form/field/select-field'
 import { RadioField } from '~/compounds/form/field/radio-field'
+import { FileField } from '~/compounds/form/field/file-field'
 import { DateSingleField } from '~/compounds/form/field/date-field'
 import { ComboboxField } from '~/compounds/form/field/combobox-field'
 import { CheckboxField } from '~/compounds/form/field/checkbox-field'
@@ -18,7 +19,7 @@ const FIELD_REGISTRY: Record<FieldType, React.ComponentType<any>> = {
   /**
    * @TODO File should be separated with text field due to preview mode
    */
-  file: TextField,
+  file: FileField,
   textarea: TextareaField,
   select: SelectField,
   combobox: ComboboxField,
