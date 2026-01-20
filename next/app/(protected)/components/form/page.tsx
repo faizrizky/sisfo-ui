@@ -12,7 +12,7 @@ export default function Page() {
 
   // Form
   const form = useForm({
-    defaultValues: { ...data, music: 'guitar' },
+    defaultValues: { ...data },
     validators: {
       onSubmitAsync: updateStudentSchema,
     },
@@ -69,16 +69,16 @@ export default function Page() {
                 label: 'Music',
                 options: [
                   {
-                    value: 'guitar',
+                    value: '1',
                     label: 'Guitar',
                   },
                   {
-                    value: 'piano',
+                    value: '2',
                     label: 'Piano',
                   },
                   {
-                    value: 'drum',
-                    label: 'Drum',
+                    value: '3',
+                    label: 'Drum Kit',
                   },
                 ],
                 required: true,

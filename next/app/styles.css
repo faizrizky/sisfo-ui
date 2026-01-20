@@ -12,7 +12,8 @@
   [data-slot='button'],
   [data-slot='textarea'],
   [data-slot='radio-group-item'],
-  [data-slot$='-trigger'] {
+  [data-slot$='-trigger'],
+  [data-slot='table-search-input'] {
     --input: oklch(50% 0 270);
     --border: var(--input);
   }

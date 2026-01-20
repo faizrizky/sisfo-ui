@@ -1,3 +1,3 @@
-import { Loading } from '@sisfo-remake/ui'
+import { Loading } from '@sisfo-remake/ui/src'
 
 export default Loading
