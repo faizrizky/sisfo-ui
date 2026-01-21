@@ -661,6 +661,7 @@ function TableView<TData, TValue>({
   const isEmpty = !table.getRowModel().rows?.length
   const canPrev = page > 1
   const canNext = page < totalPages
+  const hasRowNumber = !!table.getAllColumns().find((col) => col.id === 'no')
 
   const isPreviousRowExpanded = useCallback(
     (index: number) => !!table.getRowModel().rows[index - 1]?.getIsExpanded(),
@@ -724,7 +725,6 @@ function TableView<TData, TValue>({
               {!isEmpty ? (
                 table.getRowModel().rows.map((row, index) => {
                   const rowNumber = (page - 1) * perPage + (index + 1)
-                  const hasRowNumber = !!table.getAllColumns().find((col) => col.id === 'no')
 
                   return (
                     <Fragment key={row.id}>
@@ -765,7 +765,7 @@ function TableView<TData, TValue>({
                 // Renders a large empty cell when there's no data.
                 // The actual "Belum ada data." text is rendered separately below for positioning control.
                 <TableRow className='border-b-0!'>
-                  <TableCell colSpan={columns.length} className='h-60' />
+                  <TableCell colSpan={columns.length + +hasRowNumber} className='h-60' />
                 </TableRow>
               )}
             </TableBody>
