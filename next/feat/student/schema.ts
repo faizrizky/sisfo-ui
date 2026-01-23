@@ -43,4 +43,13 @@ export const updateStudentSchema = yup.object().shape({
     .min(1, 'Minimum 1')
     .required('Required')
     .default([]),
+  files: yup
+    .array()
+    .of(
+      yup.object({
+        url: yup.string().default<string>(''),
+        path: yup.string().default<string>(''),
+      })
+    )
+    .default([{ path: '(1)-export.pdf', url: '/some-path' }]),
 })
