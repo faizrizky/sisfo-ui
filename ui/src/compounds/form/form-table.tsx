@@ -1,4 +1,5 @@
 import type { FieldConfig } from '~/types/form'
+import type { ButtonProps } from '~/components/button'
 import type { useForm } from '@tanstack/react-form'
 import { useMemo } from 'react'
 import { Plus, X } from 'lucide-react'
@@ -15,6 +16,8 @@ interface FormTableProps {
   fields: FieldConfig[]
   isViewMode: boolean
   isEditMode: boolean
+  addButtonProps?: ButtonProps
+  removeActionProps?: ButtonProps
 }
 
 export const FormTable: React.FC<FormTableProps> = ({
@@ -23,6 +26,8 @@ export const FormTable: React.FC<FormTableProps> = ({
   fields,
   isViewMode,
   isEditMode,
+  addButtonProps,
+  removeActionProps,
 }) => {
   const emptyState = useMemo(
     () =>
@@ -112,10 +117,17 @@ export const FormTable: React.FC<FormTableProps> = ({
                       {isEditMode && (
                         <TableCell className='pt-2.5 align-top'>
                           <Button
+                            {...removeActionProps}
                             type='button'
-                            size='icon'
-                            variant='outline-destructive'
-                            onClick={() => field.removeValue(rowIndex)}
+                            size={removeActionProps?.size ?? 'icon'}
+                            variant={removeActionProps?.variant ?? 'outline-destructive'}
+                            onClick={(e) => {
+                              removeActionProps?.onClick?.(e)
+
+                              if (!e.defaultPrevented) {
+                                field.removeValue(rowIndex)
+                              }
+                            }}
                           >
                             <X />
                           </Button>
@@ -129,10 +141,17 @@ export const FormTable: React.FC<FormTableProps> = ({
             <FieldError errors={field.state.meta.errors} className='mt-3' />
             {isEditMode && (
               <Button
+                {...addButtonProps}
                 type='button'
-                variant='secondary'
-                className='sticky left-1 mt-4 mb-1 ml-1 w-fit'
-                onClick={() => field.pushValue(emptyState as never)}
+                variant={addButtonProps?.variant ?? 'secondary'}
+                className={cn('sticky left-1 mt-4 mb-1 ml-1 w-fit', addButtonProps?.className)}
+                onClick={(e) => {
+                  addButtonProps?.onClick?.(e)
+
+                  if (!e.defaultPrevented) {
+                    field.pushValue(emptyState as never)
+                  }
+                }}
               >
                 <Plus /> {FORM_CONSTANTS.ADD_BUTTON_TEXT}
               </Button>

@@ -91,7 +91,7 @@ interface IconProps {
 export function Icon({ type, className, size = 16 }: IconProps) {
   return (
     <svg width={size} height={size} className={cn(className)}>
-      <use xlinkHref={`/sprite.svg?t=${Date.now()}#${type}`}></use>
+      <use xlinkHref={`/sprite.svg#${type}`}></use>
     </svg>
   )
 }
