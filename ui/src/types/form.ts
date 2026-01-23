@@ -12,6 +12,12 @@ export interface FieldOption {
   label: string
 }
 
+export interface FieldFileOption {
+  url: string
+  // name: string
+  path: string
+}
+
 export interface BaseFieldConfig {
   name: string
   label: string
@@ -26,6 +32,17 @@ export type TextFieldConfig = BaseFieldConfig & {
   placeholder?: string
   autoComplete?: string
   inputProps?: Omit<React.ComponentProps<'input'>, 'type' | 'name'>
+}
+
+export type FileFieldConfig = BaseFieldConfig & {
+  type: 'files'
+  maxFilesSizeInMB?: number
+  onUploadFile?: (config: FieldFileOption[]) => Promise<FieldFileOption[]> | FieldFileOption[]
+  onRemoveFile?: (config: FieldFileOption) => void
+  headline?: string
+  placeholder?: string
+  inputProps?: Omit<React.ComponentPropsWithoutRef<'input'>, 'type' | 'name'>
+  buttonProps?: Omit<ButtonProps, 'type'>
 }
 
 export type TextareaFieldConfig = BaseFieldConfig & {
@@ -80,6 +97,7 @@ export type DateFieldConfig = BaseFieldConfig & {
 export type FieldConfig =
   | TextFieldConfig
   | TextareaFieldConfig
+  | FileFieldConfig
   | SelectFieldConfig
   | ComboboxFieldConfig
   | CheckboxFieldConfig
@@ -89,12 +107,15 @@ export type FieldConfig =
 export type FieldType = FieldConfig['type']
 
 export interface FormGroup {
+  column?: 1 | 2
   title?: string
   hide?: boolean
   fields?: FieldConfig[]
   table?: {
     name: string
     fields: FieldConfig[]
+    addButtonProps?: ButtonProps
+    removeActionProps?: ButtonProps
   }
 }
 
