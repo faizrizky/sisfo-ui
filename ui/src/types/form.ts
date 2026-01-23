@@ -13,8 +13,8 @@ export interface FieldOption {
 }
 
 export interface FieldFileOption {
-  id: string
-  name: string
+  url: string
+  // name: string
   path: string
 }
 
@@ -36,12 +36,9 @@ export type TextFieldConfig = BaseFieldConfig & {
 
 export type FileFieldConfig = BaseFieldConfig & {
   type: 'file'
-  // files?: string[]
-  // onFilesChange?: (files: string[]) => void
-  files?: FieldFileOption[]
-  // onRemoveFile?: (config: FieldFileOption) => void
-  // onUploadFile?: (config: FieldFileOption[]) => Promise<FieldFileOption[]> | FieldFileOption[]
-  loading?: boolean
+  maxFilesSizeInMB?: number
+  onUploadFile?: (config: FieldFileOption[]) => Promise<FieldFileOption[]> | FieldFileOption[]
+  onRemoveFile?: (config: FieldFileOption) => void
   headline?: string
   placeholder?: string
   inputProps?: Omit<React.ComponentPropsWithoutRef<'input'>, 'type' | 'name'>
