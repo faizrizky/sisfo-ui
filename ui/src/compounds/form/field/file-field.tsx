@@ -5,7 +5,7 @@ import { useRef } from 'react'
 import { default as Link } from 'next/link'
 import { toast } from 'sonner'
 import { Loader, X } from 'lucide-react'
-import { cn } from '~/lib/utils'
+import { cn, createResponseError } from '~/lib/utils'
 import { FieldWrapper } from '~/compounds/form/shared/field-wrapper'
 import { FieldFeedback } from '~/compounds/form/shared/field-feedback'
 import { FieldContent } from '~/compounds/form/shared/field-content'
@@ -31,7 +31,6 @@ export const FileField: React.FC<FileFieldProps> = ({
   headline = '',
   placeholder = '',
   buttonProps,
-  type = 'text',
 }) => {
   const files = (field.state.value ?? []) as FieldFileOption[]
   const inputRef = useRef<HTMLInputElement | null>(null)
@@ -86,13 +85,15 @@ export const FileField: React.FC<FileFieldProps> = ({
           </div>
           <Input
             {...inputProps}
+            type='file'
+            accept={inputProps?.accept ?? '.pdf, application/pdf'}
             className={cn(
-              'border-muted-foreground/50 absolute top-0 left-0 h-full border-dashed text-transparent file:hidden focus-visible:border-solid',
+              'border-muted-foreground/50 absolute top-0 left-0 h-full cursor-pointer border-dashed text-transparent file:hidden focus-visible:border-solid',
               inputProps?.className
             )}
-            type={type}
             id={field.name}
             name={field.name}
+            aria-invalid={isInvalid}
             onChange={async (e) => {
               if (e.target.files) {
                 try {
@@ -111,9 +112,11 @@ export const FileField: React.FC<FileFieldProps> = ({
                     e.target.value = ''
 
                     if (!uploadedFiles.length) {
-                      toast.error(`File exceeded size limit: ${maxFilesSizeInMB}MB`)
+                      toast.error(`Ukuran file melebihi batas limit: ${maxFilesSizeInMB}MB`)
                     } else {
-                      toast.warning(`${invalidFiles.length} files exceed size limit.`)
+                      toast.warning(
+                        `${invalidFiles.length} file tidak dimasukkan kedalam antrian karena melebihi batas limit: ${maxFilesSizeInMB}MB`
+                      )
                     }
                   }
 
@@ -126,13 +129,15 @@ export const FileField: React.FC<FileFieldProps> = ({
 
                   field.handleChange(getFilePath ?? updatedFiles)
                 } catch (error) {
-                  console.log(error)
+                  console.warn('"onUploadFile" throw:', error)
+
+                  field.handleChange(files)
+                  toast.error(createResponseError(error).error?.message)
                 }
 
                 e.target.value = ''
               }
             }}
-            aria-invalid={isInvalid}
           />
         </div>
         {files.map(({ url, path }, index) => (
@@ -146,12 +151,13 @@ export const FileField: React.FC<FileFieldProps> = ({
                 className='absolute top-0 right-0'
                 onClick={() => {
                   onRemoveFile?.({ url, path })
+
                   field.handleChange((prev: typeof files) =>
                     prev.filter((previous) => previous.path !== path)
                   )
                 }}
               >
-                {path ? (
+                {url ? (
                   <X className='text-muted-foreground' size={20} />
                 ) : (
                   <Loader className='animate-spin opacity-40' size={20} />

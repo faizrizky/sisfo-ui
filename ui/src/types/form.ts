@@ -28,14 +28,14 @@ export interface BaseFieldConfig {
 }
 
 export type TextFieldConfig = BaseFieldConfig & {
-  type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'hidden'
+  type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'hidden' | 'file'
   placeholder?: string
   autoComplete?: string
   inputProps?: Omit<React.ComponentProps<'input'>, 'type' | 'name'>
 }
 
 export type FileFieldConfig = BaseFieldConfig & {
-  type: 'file'
+  type: 'files'
   maxFilesSizeInMB?: number
   onUploadFile?: (config: FieldFileOption[]) => Promise<FieldFileOption[]> | FieldFileOption[]
   onRemoveFile?: (config: FieldFileOption) => void
@@ -114,6 +114,8 @@ export interface FormGroup {
   table?: {
     name: string
     fields: FieldConfig[]
+    addButtonProps?: ButtonProps
+    removeActionProps?: ButtonProps
   }
 }
 

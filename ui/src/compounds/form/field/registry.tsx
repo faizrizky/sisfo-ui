@@ -16,10 +16,11 @@ const FIELD_REGISTRY: Record<FieldType, React.ComponentType<any>> = {
   number: TextField,
   tel: TextField,
   url: TextField,
+  file: TextField,
   /**
    * @TODO File should be separated with text field due to preview mode
    */
-  file: FileField,
+  files: FileField,
   textarea: TextareaField,
   select: SelectField,
   combobox: ComboboxField,

@@ -54,6 +54,8 @@ export function FormField<F = ReturnType<typeof useForm>>({
                   form={form}
                   tableName={group.table.name}
                   fields={group.table.fields}
+                  addButtonProps={group.table.addButtonProps}
+                  removeActionProps={group.table.removeActionProps}
                   isViewMode={isViewMode}
                   isEditMode={isEditMode}
                 />

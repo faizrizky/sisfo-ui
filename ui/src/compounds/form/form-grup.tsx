@@ -21,7 +21,7 @@ export const FormFieldGroup: React.FC<FormFieldGroupProps> = ({
   const col = Math.min(column, Math.max(column, FIELD_LAYOUT.GRID_COLS))
   const gridStyle = useMemo(
     () => ({
-      gridTempleteColumns: `repeat(${col}, minmax(0, 1fr))`,
+      gridTemplateColumns: `repeat(${col}, minmax(0, 1fr))`,
       gridTemplateRows: `repeat(${Math.ceil(fields.length / col)}, auto)`,
     }),
     [col, fields.length]

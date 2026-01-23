@@ -186,15 +186,10 @@ export default function Page() {
             column: 1,
             fields: [
               {
-                type: 'file',
+                type: 'files',
                 name: 'files',
                 label: 'Files',
                 required: true,
-                listeners: {
-                  onChange: (e) => {
-                    console.log(e.value)
-                  },
-                },
                 onUploadFile: async (config) => {
                   await new Promise((res) => setTimeout(res, 3000))
 
