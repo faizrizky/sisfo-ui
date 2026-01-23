@@ -13,8 +13,8 @@ export interface FieldOption {
 }
 
 export interface FieldFileOption {
+  file?: File
   url: string
-  // name: string
   path: string
 }
 

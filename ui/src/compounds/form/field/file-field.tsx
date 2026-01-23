@@ -104,7 +104,7 @@ export const FileField: React.FC<FileFieldProps> = ({
                     if (file.size > maxFilesSizeInMB * 1_000_000) {
                       invalidFiles.push(file.name)
                     } else {
-                      uploadedFiles.push({ url: '', path: file.name })
+                      uploadedFiles.push({ file, url: '', path: file.name })
                     }
                   }
 
