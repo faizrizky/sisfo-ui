@@ -1,6 +1,7 @@
 'use client'
 
 import type { DatePickerProps } from '~/types'
+import type { ButtonProps } from '~/components/button'
 import type { ColumnDef, Row, RowData, TableOptions } from '@tanstack/react-table'
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
@@ -74,7 +75,14 @@ interface TableViewProps<TData, TValue> extends TableViewOptions {
    * Show Row Number
    */
   insertRowNumber?: boolean
+  /**
+   * Table Custom Sub Component
+   */
   renderSubComponent?: React.FC<{ row: Row<TData> }>
+  /**
+   * Export Callback
+   */
+  exports?: ButtonProps
 }
 
 interface TableViewOptions {
@@ -608,6 +616,7 @@ function TableView<TData, TValue>({
   scroll = false,
   keepInputFocus = true,
   beforeSearchBar,
+  exports,
   insertBefore,
   insertRowNumber = true,
   renderSubComponent: SubComponent,
@@ -626,6 +635,7 @@ function TableView<TData, TValue>({
   // Define fallback and speads to listen the value
   const { cellIds, ...tooltipProps } = { cellIds: DEFAULT_CONFIG.TOOLTIP_CELL_IDS, ...tooltip }
   const { icon, ...searchProps } = { ...search }
+  const exportButton = { ...exports }
 
   const additionalRowNumber = insertRowNumber
     ? [
@@ -673,14 +683,17 @@ function TableView<TData, TValue>({
       {(!!insertBefore ||
         !!beforeSearchBar ||
         !!filter?.groups?.length ||
+        !!Object.keys(exportButton).length ||
         !!Object.keys(searchProps).length) && (
         <div className='flex flex-row justify-between gap-2 *:gap-2 @max-[496px]/table-container:flex-col'>
           {insertBefore}
           <div className='@container/table-header flex grow justify-end'>
-            <Button variant='secondary'>
-              <Forward />
-              <span className='@max-[496px]/table-container:sr-only'>Ekspor</span>
-            </Button>
+            {exports && (
+              <Button variant='secondary'>
+                <Forward />
+                <span className='@max-[496px]/table-container:sr-only'>Ekspor</span>
+              </Button>
+            )}
             {filter?.groups?.length && <TableViewFilter {...filter} {...{ pageKey, scroll }} />}
             {beforeSearchBar}
             {!!Object.keys(searchProps).length && (
