@@ -187,7 +187,7 @@ interface TableViewTextTooltipProps extends React.ComponentPropsWithRef<'div'> {
   tooltipOnOverflow?: boolean
 }
 
-interface BaseFilterGroup {
+interface TableViewOptionsFilterGroupBase {
   key: string
   title?: string
   placeholder?: {
@@ -200,16 +200,16 @@ interface BaseFilterGroup {
   }
 }
 
-type FilterGroup =
+type TableViewOptionsFilterGroup =
   // DEFAULT -> combobox
-  | (BaseFilterGroup & {
+  | (TableViewOptionsFilterGroupBase & {
       type?: 'combobox'
       items: { value: string; label: string }[]
       combobox?: Partial<React.ComponentProps<typeof Combobox>>
     })
 
   // CALENDAR
-  | (BaseFilterGroup & {
+  | (TableViewOptionsFilterGroupBase & {
       type: 'calendar'
       calendar?: Partial<DatePickerProps<'single'> & { format?: string }>
     })
@@ -218,7 +218,7 @@ interface TableViewOptionsFilter
   extends
     Pick<TableViewOptions, 'scroll'>,
     Partial<Pick<Required<Required<TableViewOptionsPagination>['keyString']>, 'pageKey'>> {
-  groups?: FilterGroup[]
+  groups?: TableViewOptionsFilterGroup[]
   popover?: React.ComponentProps<typeof Popover>
   popoverContent?: React.ComponentProps<typeof PopoverContent>
   popoverTrigger?: React.ComponentProps<typeof PopoverTrigger>
@@ -467,7 +467,8 @@ function TableViewSearch({
 // --- Component: TableViewFilter, TableViewFilterResolver ---
 
 function TableViewFilterResolver(
-  props: Pick<TableViewOptionsFilter, 'pageKey' | 'scroll'> & FilterGroup & { paramsKey: string }
+  props: Pick<TableViewOptionsFilter, 'pageKey' | 'scroll'> &
+    TableViewOptionsFilterGroup & { paramsKey: string }
 ) {
   const router = useRouter()
   const pathname = usePathname()
@@ -689,7 +690,7 @@ function TableView<TData, TValue>({
           {insertBefore}
           <div className='@container/table-header flex grow justify-end'>
             {exports && (
-              <Button variant='secondary'>
+              <Button variant='secondary' {...exportButton}>
                 <Forward />
                 <span className='@max-[496px]/table-container:sr-only'>Ekspor</span>
               </Button>
