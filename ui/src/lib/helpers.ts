@@ -55,4 +55,20 @@ function collectOpenAccordions(navs: SidebarLayoutOption[], currentPath: string)
   return Array.from(new Set(result))
 }
 
-export { createPagination, collectOpenAccordions }
+function downloadExport(blob: Blob, fileName = 'Filename.pdf') {
+  const href = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+
+  link.href = href
+  link.download = fileName
+
+  // Insert to DOM and auto click
+  document.body.appendChild(link)
+  link.click()
+
+  // Clean up
+  document.body.removeChild(link)
+  URL.revokeObjectURL(href)
+}
+
+export { createPagination, collectOpenAccordions, downloadExport }

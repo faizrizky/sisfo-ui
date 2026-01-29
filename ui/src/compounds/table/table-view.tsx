@@ -9,7 +9,7 @@ import { ChevronLeft, ChevronRight, Forward, SlidersHorizontal } from 'lucide-re
 import { default as customParseFormat } from 'dayjs/plugin/customParseFormat'
 import { default as dayjs } from 'dayjs'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
-import { cn, without, qstring } from '~/lib/utils'
+import { cn, without, qstring, omit } from '~/lib/utils'
 import { DatePicker } from '~/compounds/picker/date-picker'
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/tooltip'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '~/components/table'
@@ -637,7 +637,6 @@ function TableView<TData, TValue>({
   const { cellIds, ...tooltipProps } = { cellIds: DEFAULT_CONFIG.TOOLTIP_CELL_IDS, ...tooltip }
   const { icon, ...searchProps } = { ...search }
   const exportButton = { ...exports }
-
   const additionalRowNumber = insertRowNumber
     ? [
         {
@@ -677,6 +676,18 @@ function TableView<TData, TValue>({
     (index: number) => !!table.getRowModel().rows[index - 1]?.getIsExpanded(),
     [table]
   )
+
+  const replaceToLastPage = useRef(() => {
+    router.replace(
+      qstring(pathname, { ...omit(Object.fromEntries(searchParams), ['page']), page: totalPages })
+    )
+  })
+
+  useEffect(() => {
+    if (page > totalPages) {
+      replaceToLastPage.current()
+    }
+  }, [page, totalPages])
 
   // --- Render ---
   return (
