@@ -1,9 +1,11 @@
+import { cn } from '~/lib/utils'
 import { FORM_CONSTANTS } from '~/constants'
 
 export interface FieldContentProps {
   isViewMode: boolean
-  value?: string | string[]
+  value?: React.ReactNode
   name?: string
+  className?: string
   children: React.ReactNode
 }
 
@@ -11,13 +13,13 @@ export const FieldContent: React.FC<FieldContentProps> = ({
   isViewMode,
   value,
   name,
+  className,
   children,
 }) => {
   if (isViewMode) {
-    const displayValue = Array.isArray(value) ? value.join(', ') : value
     return (
-      <p id={name} className='wrap-anywhere'>
-        {(displayValue ?? '') || FORM_CONSTANTS.EMPTY_VALUE_DISPLAY}
+      <p id={name} className={cn('wrap-anywhere', className)}>
+        {(value ?? '') || FORM_CONSTANTS.EMPTY_VALUE_DISPLAY}
       </p>
     )
   }

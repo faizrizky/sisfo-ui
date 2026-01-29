@@ -183,6 +183,30 @@ export default function Page() {
             ],
           },
           {
+            column: 1,
+            fields: [
+              {
+                type: 'files',
+                name: 'files',
+                label: 'Files',
+                required: true,
+                onUploadFile: async (config) => {
+                  await new Promise((res) => setTimeout(res, 3000))
+
+                  return config.map(({ path, url }, index) => ({
+                    // url: "http://minio-api"
+                    // path: "temp/5fs392983e"
+                    url: url || `http://minio-api-badiklat/some-path-${index + 1}`,
+                    path,
+                  }))
+                },
+                inputProps: {
+                  multiple: true,
+                },
+              },
+            ],
+          },
+          {
             title: 'Profil Pengguna',
             table: {
               name: 'profile',

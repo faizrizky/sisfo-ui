@@ -37,8 +37,8 @@ export function FormField<F = ReturnType<typeof useForm>>({
   return (
     <Tagname {...props}>
       <FieldGroup>
-        {visibleGroups.map((group, groupIndex) => (
-          <FieldGroup key={groupIndex} className={group.table ? 'overflow-x-auto' : undefined}>
+        {visibleGroups.map(({ fields = [], column, ...group }, groupIndex) => (
+          <FieldGroup key={groupIndex} className={group.table ? 'overflow-x-auto' : void 0}>
             <FieldSet>
               {group.title ? (
                 <>
@@ -54,11 +54,18 @@ export function FormField<F = ReturnType<typeof useForm>>({
                   form={form}
                   tableName={group.table.name}
                   fields={group.table.fields}
+                  addButtonProps={group.table.addButtonProps}
+                  removeActionProps={group.table.removeActionProps}
                   isViewMode={isViewMode}
                   isEditMode={isEditMode}
                 />
               ) : (
-                <FormFieldGroup form={form} fields={group.fields ?? []} isViewMode={isViewMode} />
+                <FormFieldGroup
+                  form={form}
+                  fields={fields}
+                  isViewMode={isViewMode}
+                  column={column}
+                />
               )}
             </FieldSet>
           </FieldGroup>

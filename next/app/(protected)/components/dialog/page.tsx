@@ -1,8 +1,7 @@
 'use client'
 
 import { default as Link } from 'next/link'
-import { toast } from 'sonner'
-import { Modal, ModalDelete, FieldSeparator, Container, Button } from '@sisfo-remake/ui/src'
+import { Modal, ModalDelete, FieldSeparator, Container, Button, toast } from '@sisfo-remake/ui/src'
 
 export default function Page() {
   return (
@@ -47,9 +46,6 @@ export default function Page() {
             </Link>
           </p>
           <div className='mt-4 flex flex-wrap gap-2'>
-            <Button variant='outline' onClick={() => toast('Event has been created')}>
-              Default
-            </Button>
             <Button variant='outline' onClick={() => toast.success('Event has been created')}>
               Success
             </Button>
@@ -59,30 +55,8 @@ export default function Page() {
             >
               Info
             </Button>
-            <Button
-              variant='outline'
-              onClick={() => toast.warning('Event start time cannot be earlier than 8am')}
-            >
-              Warning
-            </Button>
             <Button variant='outline' onClick={() => toast.error('Event has not been created')}>
               Error
-            </Button>
-            <Button
-              variant='outline'
-              onClick={() => {
-                toast.promise<{ name: string }>(
-                  () =>
-                    new Promise((resolve) => setTimeout(() => resolve({ name: 'Event' }), 2000)),
-                  {
-                    loading: 'Loading...',
-                    success: (data) => `${data.name} has been created`,
-                    error: 'Error',
-                  }
-                )
-              }}
-            >
-              Promise
             </Button>
           </div>
         </div>

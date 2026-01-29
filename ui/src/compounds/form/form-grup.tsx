@@ -1,4 +1,4 @@
-import type { FieldConfig } from '~/types/form'
+import type { FieldConfig, FormGroup } from '~/types/form'
 import type { useForm } from '@tanstack/react-form'
 import { useMemo } from 'react'
 import { cn } from '~/lib/utils'
@@ -6,29 +6,37 @@ import { FIELD_LAYOUT } from '~/constants'
 import { FormResolver } from '~/compounds/form/form-resolver'
 import { Field } from '~/components/field'
 
-interface FormFieldGroupProps {
+interface FormFieldGroupProps extends Pick<FormGroup, 'column'> {
   form: ReturnType<typeof useForm>
   fields: FieldConfig[]
   isViewMode: boolean
 }
 
-export const FormFieldGroup: React.FC<FormFieldGroupProps> = ({ form, fields, isViewMode }) => {
+export const FormFieldGroup: React.FC<FormFieldGroupProps> = ({
+  form,
+  fields,
+  isViewMode,
+  column = FIELD_LAYOUT.GRID_COLS,
+}) => {
+  const col = Math.min(column, Math.max(column, FIELD_LAYOUT.GRID_COLS))
   const gridStyle = useMemo(
     () => ({
-      gridTemplateRows: `repeat(${Math.ceil(fields.length / FIELD_LAYOUT.GRID_COLS)}, auto)`,
+      gridTemplateColumns: `repeat(${col}, minmax(0, 1fr))`,
+      gridTemplateRows: `repeat(${Math.ceil(fields.length / col)}, auto)`,
     }),
-    [fields.length]
+    [col, fields.length]
   )
 
   return (
     <Field
-      data-form-preview={isViewMode}
+      data-form-preview={isViewMode} // Track preview mode
+      style={gridStyle}
       className={cn(
-        'grid grid-cols-2 gap-6',
+        // 'grid grid-cols-2 gap-6',
+        'grid gap-6',
         FIELD_LAYOUT.CONTAINER_QUERY_SMALL,
         FIELD_LAYOUT.CONTAINER_QUERY_MEDIUM
       )}
-      style={gridStyle}
     >
       {fields.map((fieldConfig) => (
         <form.Field
