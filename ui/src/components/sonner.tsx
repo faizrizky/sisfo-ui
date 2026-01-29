@@ -206,7 +206,7 @@ const CustomToast = ({
     <div
       data-type={severity}
       className={cn(
-        'bg-background flex w-(--width) gap-3 rounded-md pt-5 pr-15 pb-3 pl-5',
+        'bg-background flex w-(--width) gap-3 rounded-md pt-5 pr-15 pb-3 pl-5 shadow-[0px_0px_6px_0px_#DBDBDB]',
         'data-[type=error]:before:bg-red-500 data-[type=info]:before:bg-blue-500 data-[type=success]:before:bg-green-500',
         'before:absolute before:top-0 before:bottom-0 before:left-0 before:w-2 before:rounded-md'
       )}
@@ -218,7 +218,7 @@ const CustomToast = ({
         <Button
           size='icon'
           variant='ghost'
-          className='absolute top-1/2 right-5 -translate-y-1/2'
+          className='absolute top-1/2 right-4 size-6 -translate-y-1/2'
           onClick={() => toastDefault.dismiss(id)}
         >
           <X />
