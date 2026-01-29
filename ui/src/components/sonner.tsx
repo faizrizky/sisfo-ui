@@ -13,9 +13,6 @@ const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={theme as ToasterProps['theme']}
-      toastOptions={{
-        duration: Infinity,
-      }}
       icons={{
         success: (
           <svg

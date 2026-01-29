@@ -186,9 +186,24 @@ function reversedEnum<T>(enums: T) {
   return map as Map<string, keyof T>
 }
 
-function downloadExport(blob: Blob, fileName = 'Filename.pdf') {
-  const href = URL.createObjectURL(blob)
+function downloadExport(blobOrUrl: Blob | string, fileName = 'Filename.pdf') {
   const link = document.createElement('a')
+
+  // No blob, just url
+  if (!(blobOrUrl instanceof Blob)) {
+    link.href = blobOrUrl
+
+    // Insert to DOM and auto click
+    document.body.appendChild(link)
+    link.click()
+
+    // Clean up
+    document.body.removeChild(link)
+    return
+  }
+
+  // Convert blob to url
+  const href = URL.createObjectURL(blobOrUrl)
 
   link.href = href
   link.download = fileName
