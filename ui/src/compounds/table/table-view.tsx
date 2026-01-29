@@ -677,17 +677,13 @@ function TableView<TData, TValue>({
     [table]
   )
 
-  const replaceToLastPage = useRef(() => {
-    router.replace(
-      qstring(pathname, { ...omit(Object.fromEntries(searchParams), ['page']), page: totalPages })
-    )
-  })
-
   useEffect(() => {
     if (page > totalPages) {
-      replaceToLastPage.current()
+      router.replace(
+        qstring(pathname, { ...omit(Object.fromEntries(searchParams), ['page']), page: totalPages })
+      )
     }
-  }, [page, totalPages])
+  }, [page, pathname, router, searchParams, totalPages])
 
   // --- Render ---
   return (
