@@ -13,18 +13,20 @@ import { ApiRoutes } from '@/config'
 //   It helps prevent your app from crashing when a request fails.
 export const getStudents = async (pagination?: Pagination) => {
   try {
+    const search = pagination?.q ? { q: pagination.q } : null
     // Get the response. Give a type, REQUIRED
     // → By giving a type (StudentPaginationResponseDTO),
     //   TypeScript can check if the response data matches what we expect.
     //
     // PS: Ignore the query string, this is just an example using https://dummyjson.com
     const response = await api.get<StudentPaginationResponseDTO>(
-      qstring(ApiRoutes.Student, {
+      qstring(ApiRoutes.Student + (search ? '/search' : ''), {
         // → skip = (page - 1) * perPage
         //   Example: if page=2 and perPage=10, skip = 10 (starts from item #11)
         // → limit = how many items per page
         skip: (+(pagination?.page ?? 1) - 1) * +(pagination?.perPage ?? 10),
         limit: +(pagination?.perPage ?? 10),
+        ...(search ?? {}),
       })
     )
 
