@@ -679,7 +679,7 @@ function TableView<TData, TValue>({
   )
 
   useEffect(() => {
-    if (page > totalPages) {
+    if (totalPages > 0 && page > totalPages) {
       router.replace(
         qstring(pathname, { ...omit(Object.fromEntries(searchParams), ['page']), page: totalPages })
       )
