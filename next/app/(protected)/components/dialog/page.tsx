@@ -21,8 +21,19 @@ export default function Page() {
           <div className='mt-4 flex flex-wrap gap-2'>
             <Modal
               title={{ children: 'Edit profile' }}
+              cancel={{ hidden: true }}
+              submit={{ hidden: true }}
+              root={{ modal: false }}
               description={{
-                children: 'Make changes to your profile here. Click save when youre done.',
+                children: (
+                  <>
+                    Make changes to your profile here. Click save when youre done.
+                    <div className='flex justify-end gap-2'>
+                      <Button>Simpan</Button>
+                      <Button variant='secondary'>Cancel</Button>
+                    </div>
+                  </>
+                ),
               }}
             >
               <Button>Primary</Button>

@@ -1,5 +1,6 @@
 'use client'
 
+import { DialogPortal } from '@radix-ui/react-dialog'
 import { Trash2 } from 'lucide-react'
 import { cn } from '~/lib/utils'
 import {
@@ -55,71 +56,89 @@ function Modal({
       <DialogTrigger {...trigger} asChild>
         {children}
       </DialogTrigger>
-      <DialogContent
-        {...content}
-        data-without-x={withoutX}
-        className={cn('group max-h-[calc(100vh-32px)] gap-0 border-0 p-0', content?.className)}
-      >
-        <div
-          {...scroller}
+      <DialogPortal>
+        <DialogContent
+          {...content}
+          data-without-x={withoutX}
           className={cn(
-            'max-h-[inherit] overflow-y-auto rounded-tl-lg rounded-tr-lg',
-            scroller?.className
+            'group peer max-h-[calc(100vh-32px)] gap-0 border-0 p-0',
+            content?.className
           )}
         >
           <div
-            {...wrapper}
+            {...scroller}
             className={cn(
-              'text-primary absolute top-0 right-0 left-0 h-4.25 rounded-tl-[inherit] rounded-tr-[inherit] bg-current',
-              wrapper?.className
+              'max-h-[inherit] overflow-y-auto rounded-tl-lg rounded-tr-lg',
+              scroller?.className
             )}
           >
-            {centerIcon && (
-              <span
-                {...centerIcon}
+            <div
+              {...wrapper}
+              className={cn(
+                'text-primary absolute top-0 right-0 left-0 h-4.25 rounded-tl-[inherit] rounded-tr-[inherit] bg-current',
+                wrapper?.className
+              )}
+            >
+              {centerIcon && (
+                <span
+                  {...centerIcon}
+                  className={cn(
+                    '*:text-primary-foreground absolute -top-4 left-1/2 z-10 inline-flex size-11 -translate-x-1/2 items-center justify-center rounded-sm bg-current',
+                    centerIcon.className
+                  )}
+                >
+                  <span>{centerIcon.children}</span>
+                </span>
+              )}
+            </div>
+            <DialogHeader {...header} className={cn('gap-0 pt-4.25', header?.className)}>
+              <DialogTitle
+                {...title}
                 className={cn(
-                  '*:text-primary-foreground absolute -top-4 left-1/2 z-10 inline-flex size-11 -translate-x-1/2 items-center justify-center rounded-sm bg-current',
-                  centerIcon.className
+                  'bg-secondary flex h-17.5 items-center justify-center font-bold uppercase',
+                  title?.className
+                )}
+              />
+              <DialogDescription
+                {...description}
+                asChild
+                className={cn(
+                  'text-foreground flex flex-col gap-4 p-4 text-center text-base md:gap-6 md:p-6',
+                  description?.className
                 )}
               >
-                <span>{centerIcon.children}</span>
-              </span>
-            )}
+                <div>{description?.children}</div>
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter
+              {...footer}
+              className={cn(
+                'grid grid-cols-1 text-base md:grid-cols-2',
+                submit?.hidden || cancel?.hidden ? 'p-0' : 'p-4 pt-0 md:p-6 md:pt-0',
+                footer?.className
+              )}
+            >
+              {footer?.children ?? (
+                <>
+                  <Button {...submit}>{submit?.children ?? 'Save changes'}</Button>
+                  <DialogClose {...cancel} asChild>
+                    <Button variant='outline'>{cancel?.children ?? 'Cancel'}</Button>
+                  </DialogClose>
+                </>
+              )}
+            </DialogFooter>
           </div>
-          <DialogHeader {...header} className={cn('gap-0 pt-4.25', header?.className)}>
-            <DialogTitle
-              {...title}
-              className={cn(
-                'bg-secondary flex h-17.5 items-center justify-center font-bold uppercase',
-                title?.className
-              )}
-            />
-            <DialogDescription
-              {...description}
-              className={cn(
-                'text-foreground p-4 pb-0 text-center text-base md:p-6 md:pb-0',
-                description?.className
-              )}
-            />
-          </DialogHeader>
-          <DialogFooter
-            {...footer}
+        </DialogContent>
+        {root?.modal === false && (
+          <div
             className={cn(
-              'grid grid-cols-1 p-4 text-base md:grid-cols-2 md:p-6',
-              footer?.className
+              'fixed inset-0 bg-black/50',
+              'has-[+_[data-state="open"]]:animate-in has-[+_[data-state="open"]]:fade-in-0',
+              'has-[+_[data-state="closed"]]:animate-out has-[+_[data-state="closed"]]:fade-out-0'
             )}
-          >
-            {footer?.children ?? (
-              <>
-                <Button {...submit}>{submit?.children ?? 'Save changes'}</Button>
-                <DialogClose {...cancel} asChild>
-                  <Button variant='outline'>{cancel?.children ?? 'Cancel'}</Button>
-                </DialogClose>
-              </>
-            )}
-          </DialogFooter>
-        </div>
-      </DialogContent>
+          />
+        )}
+      </DialogPortal>
     </Dialog>
   )
 }
