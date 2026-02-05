@@ -549,12 +549,17 @@ function TableViewFilterResolver(
 
 function TableViewFilter({ groups = [], pageKey = '', scroll, ...props }: TableViewOptionsFilter) {
   const { popover, popoverContent, popoverTrigger } = { ...props }
+  const [localOpen, setLocalOpen] = useState(popover?.open ?? false)
   const searchParams = useSearchParams()
+  const router = useRouter()
+  const pathname = usePathname()
   const groupKeys = groups.map((group) => group.key)
   const activeFilterLength = groupKeys.map((key) => !!searchParams.get(key)).filter(Boolean).length
+  const open = popover?.open ?? localOpen
+  const onOpenChange = popover?.onOpenChange ?? setLocalOpen
 
   return (
-    <Popover {...popover}>
+    <Popover {...popover} open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>
         <Button
           variant='outline'
@@ -583,6 +588,28 @@ function TableViewFilter({ groups = [], pageKey = '', scroll, ...props }: TableV
           popoverContent?.className
         )}
       >
+        <div className='flex items-center justify-between gap-3'>
+          <p>{`${activeFilterLength} Filter yang diterapkan`}</p>
+          <Button
+            disabled={!activeFilterLength}
+            variant='outline'
+            className='font-normal'
+            onClick={() => {
+              onOpenChange?.(false)
+              router.push(
+                qstring(
+                  pathname,
+                  omit(
+                    Object.fromEntries(searchParams),
+                    groups.map((group) => group.key)
+                  )
+                )
+              )
+            }}
+          >
+            Hapus Filter
+          </Button>
+        </div>
         {groups.map(({ key, title, ...group }) => {
           return (
             <div key={key} className='flex flex-col gap-2'>
