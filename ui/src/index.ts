@@ -55,3 +55,7 @@ export * from '~/components/toggle-group'
 export * from '~/components/toggle'
 export * from '~/components/tooltip'
 export * from '~/components/icon'
+
+// Feature
+export * from '~/feat/role-access/page/role'
+export * from '~/feat/role-access/page/access'

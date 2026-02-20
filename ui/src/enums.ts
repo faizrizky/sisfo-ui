@@ -1,3 +1,23 @@
+export enum Roles {
+  Superadmin = 'Superadmin',
+  Admin = 'Admin',
+  AdminKepeg = 'Admin Kepeg',
+  AdminProdik = 'Admin Prodik',
+  AdminOpsdik = 'Admin Opsdik',
+  KabidOpsdik = 'Kabid Opsdik',
+  Widyaiswara = 'Widyaiswara',
+  KasubpokBahasa = 'Kasubpok Bahasa',
+  KapokBahasa = 'Kapok Bahasa',
+  KasubbidMinopsdik = 'Kasubbid Minopsdik',
+  Pimpinan = 'Pimpinan',
+  AdminRendiklat = 'Admin Rendiklat',
+  AdminEvkat = 'Admin Evkat',
+  SubbagTU = 'Subbag TU',
+  ClassMaster = 'Class Master',
+  Siswa = 'Siswa',
+  WI = 'WI',
+}
+
 export enum VerifState {
   Draft = 'Draft',
   Submitted = 'Submitted',
