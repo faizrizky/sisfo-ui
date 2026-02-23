@@ -79,6 +79,7 @@ interface TableViewProps<TData, TValue> extends TableViewOptions {
    * Table Custom Sub Component
    */
   renderSubComponent?: React.FC<{ row: Row<TData> }>
+  subRowClassName?: HTMLElement['className']
   /**
    * Export Callback
    */
@@ -648,6 +649,7 @@ function TableView<TData, TValue>({
   insertBefore,
   insertRowNumber = true,
   renderSubComponent: SubComponent,
+  subRowClassName,
 }: TableViewProps<TData, TValue>) {
   const pathname = usePathname()
   const router = useRouter()
@@ -801,7 +803,12 @@ function TableView<TData, TValue>({
                         ))}
                       </TableRow>
                       {row.getIsExpanded() && SubComponent && (
-                        <TableRow className='border-none bg-zinc-200 dark:bg-zinc-900'>
+                        <TableRow
+                          className={cn(
+                            'border-none bg-zinc-200 dark:bg-zinc-900',
+                            subRowClassName
+                          )}
+                        >
                           {hasRowNumber && <TableCell />}
                           <TableCell colSpan={row.getVisibleCells().length - +hasRowNumber}>
                             <SubComponent row={row} />

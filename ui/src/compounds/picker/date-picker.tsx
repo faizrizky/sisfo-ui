@@ -90,7 +90,6 @@ export function DatePicker<T extends Mode>({
         className={cn('w-fit p-0', popoverContent?.className)}
       >
         <Calendar
-          captionLayout='label'
           {...calendarProps}
           mode={mode}
           selected={selected}
