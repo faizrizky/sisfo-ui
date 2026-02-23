@@ -75,7 +75,7 @@ function Modal({
             <div
               {...wrapper}
               className={cn(
-                'text-primary absolute top-0 right-0 left-0 h-4.25 rounded-tl-[inherit] rounded-tr-[inherit] bg-current',
+                'text-primary absolute top-0 right-0 left-0 z-10 h-4.25 rounded-tl-[inherit] rounded-tr-[inherit] bg-current',
                 wrapper?.className
               )}
             >
