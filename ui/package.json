@@ -1,6 +1,6 @@
 {
   "name": "@sisfo-remake/ui",
-  "version": "0.3.28",
+  "version": "0.3.29",
   "description": "A UI component library for Sisfo (Remake) applications.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -117,6 +117,7 @@
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
     "embla-carousel-react": "^8.6.0",
+    "eslint": "9.39.2",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.575.0",
     "next-themes": "^0.4.6",
@@ -135,7 +136,6 @@
     "@typescript-eslint/parser": "^8.56.1",
     "concurrently": "^9.2.1",
     "esbuild-plugin-preserve-directives": "^0.0.11",
-    "eslint": "^10.0.2",
     "eslint-import-resolver-typescript": "^4.4.4",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",

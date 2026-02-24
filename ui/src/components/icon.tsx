@@ -90,7 +90,7 @@ interface IconProps {
 
 export function Icon({ type, className, size = 16 }: IconProps) {
   return (
-    <svg width={size} height={size} className={cn(className)}>
+    <svg width={size} height={size} className={cn('size-4', className)}>
       <use xlinkHref={`/sprite.svg#${type}`}></use>
     </svg>
   )

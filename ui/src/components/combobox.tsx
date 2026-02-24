@@ -102,7 +102,7 @@ function Combobox<T extends FieldOption>({
           />
           <CommandList {...commandList}>
             <CommandEmpty {...commandEmpty}>
-              {commandEmpty?.children ?? 'No framework found.'}
+              {commandEmpty?.children ?? 'No item found.'}
             </CommandEmpty>
             <CommandGroup {...commandGroup}>
               {(searchByValue ? items : filterByQuery(query, items)).map(

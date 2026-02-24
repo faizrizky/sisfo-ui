@@ -2,10 +2,12 @@
 
 import type { BreadcrumbsProps } from '~/compounds/breadcrumb'
 import { isValidElement } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Slot } from '@radix-ui/react-slot'
 import { cn } from '~/lib/utils'
 import { Breadcrumbs, BreadcrumbsLinked } from '~/compounds/breadcrumb'
+import { Icon } from '~/components/icon'
+import { Button } from '~/components/button'
 
 interface ContainerProps {
   headline?: React.ReactNode
@@ -15,6 +17,7 @@ interface ContainerProps {
   headerProps?: Omit<React.ComponentPropsWithRef<'div'>, 'children'>
   wrapperProps?: Omit<React.ComponentPropsWithRef<'div'>, 'children'>
   contentProps?: Omit<React.ComponentPropsWithRef<'div'>, 'children'>
+  backButtonProps?: Omit<React.ComponentPropsWithRef<'button'>, 'children'>
 }
 
 function Container({
@@ -25,9 +28,11 @@ function Container({
   headerProps,
   wrapperProps,
   contentProps,
+  backButtonProps,
   ...containerProps
 }: ContainerProps & React.ComponentPropsWithRef<'div'>) {
   const pathname = usePathname()
+  const router = useRouter()
   const path = pathname.replace(/\/\//g, '/').split('/').filter(Boolean)
   const Headline = isValidElement(headline) ? Slot : 'h2'
 
@@ -57,6 +62,21 @@ function Container({
             data-slot='container-headline'
             className='flex flex-row items-center gap-2 text-2xl font-bold uppercase'
           >
+            <Button
+              size='icon'
+              variant='ghost'
+              {...backButtonProps}
+              className={cn('size-8', backButtonProps?.className)}
+              onClick={(e) => {
+                backButtonProps?.onClick?.(e)
+
+                if (!e.defaultPrevented) {
+                  router.back()
+                }
+              }}
+            >
+              <Icon type='Ikon Kembali' size={21} className='size-auto' />
+            </Button>
             {headline ?? (path[path.length - 1]?.split('-').join(' ') || 'Home')}
           </Headline>
           {breadcrumbs?.items ? (
