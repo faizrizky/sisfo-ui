@@ -80,6 +80,10 @@ export default function Page() {
                     value: '3',
                     label: 'Drum Kit',
                   },
+                  {
+                    value: '4',
+                    label: 'Classical Violin Music',
+                  },
                 ],
                 required: true,
               },
