@@ -82,7 +82,7 @@ export default function Page() {
                   },
                   {
                     value: '4',
-                    label: 'lorem ipsum dolor',
+                    label: 'Classical Violin Music',
                   },
                 ],
                 required: true,
