@@ -55,4 +55,25 @@ function collectOpenAccordions(navs: SidebarLayoutOption[], currentPath: string)
   return Array.from(new Set(result))
 }
 
-export { createPagination, collectOpenAccordions }
+function filterByQuery(query: string, array: { value: string; label: string }[]) {
+  // 1. Trim whitespace and convert to lowercase for case-insensitivity
+  const cleanQuery = query.trim().toLowerCase()
+
+  // Return the original array if the query is empty
+  if (!cleanQuery) return array
+
+  return array.filter((item) => {
+    const cleanLabel = item.label.toLowerCase()
+
+    // 2. Check if the whole label starts with the query
+    const startsAtBeginning = cleanLabel.startsWith(cleanQuery)
+
+    // 3. Check if any word inside the label starts with the query
+    // (by looking for a space followed exactly by the query)
+    const startsAtWordBoundary = cleanLabel.includes(` ${cleanQuery}`)
+
+    return startsAtBeginning || startsAtWordBoundary
+  })
+}
+
+export { filterByQuery, createPagination, collectOpenAccordions }

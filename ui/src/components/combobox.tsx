@@ -4,6 +4,7 @@ import type { FieldOption } from '~/types'
 import { useEffect, useState } from 'react'
 import { Check, ChevronsUpDown } from 'lucide-react'
 import { cn } from '~/lib/utils'
+import { filterByQuery } from '~/lib/helpers'
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/popover'
 import {
   Command,
@@ -104,19 +105,8 @@ function Combobox<T extends FieldOption>({
               {commandEmpty?.children ?? 'No framework found.'}
             </CommandEmpty>
             <CommandGroup {...commandGroup}>
-              {items
-                .filter((item) =>
-                  searchByValue
-                    ? true
-                    : item.label.trim().toLowerCase().startsWith(query.trim().toLowerCase()) ||
-                      item.label
-                        .trim()
-                        .split(' ')
-                        .some((item) =>
-                          item.trim().toLowerCase().startsWith(query.trim().toLowerCase())
-                        )
-                )
-                .map(({ value: val, label, ...item }) => (
+              {(searchByValue ? items : filterByQuery(query, items)).map(
+                ({ value: val, label, ...item }) => (
                   <CommandItem
                     key={val}
                     {...item}
@@ -135,7 +125,8 @@ function Combobox<T extends FieldOption>({
                     {label}
                     <Check className={cn('ml-auto', value === val ? 'opacity-100' : 'opacity-0')} />
                   </CommandItem>
-                ))}
+                )
+              )}
             </CommandGroup>
           </CommandList>
         </Command>
