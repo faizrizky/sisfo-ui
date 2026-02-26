@@ -2,7 +2,7 @@
 
 import type { BreadcrumbsProps } from '~/compounds/breadcrumb'
 import { isValidElement } from 'react'
-import { useParams, usePathname, useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Slot } from '@radix-ui/react-slot'
 import { cn } from '~/lib/utils'
 import { Breadcrumbs, BreadcrumbsLinked } from '~/compounds/breadcrumb'
@@ -17,6 +17,7 @@ interface ContainerProps {
   headerProps?: Omit<React.ComponentPropsWithRef<'div'>, 'children'>
   wrapperProps?: Omit<React.ComponentPropsWithRef<'div'>, 'children'>
   contentProps?: Omit<React.ComponentPropsWithRef<'div'>, 'children'>
+  hideBackButton?: boolean
   backButtonProps?: Omit<React.ComponentPropsWithRef<'button'>, 'children'>
 }
 
@@ -29,14 +30,13 @@ function Container({
   wrapperProps,
   contentProps,
   backButtonProps,
+  hideBackButton = false,
   ...containerProps
 }: ContainerProps & React.ComponentPropsWithRef<'div'>) {
   const pathname = usePathname()
   const router = useRouter()
-  const params = useParams()
   const path = pathname.replace(/\/\//g, '/').split('/').filter(Boolean)
   const Headline = isValidElement(headline) ? Slot : 'h2'
-  const requiredBackButton = !!Object.keys(params).length
 
   if (isValidElement(headline) && headline.type !== 'h2') {
     // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
@@ -64,7 +64,7 @@ function Container({
             data-slot='container-headline'
             className='flex flex-row items-center gap-2 text-2xl font-bold uppercase'
           >
-            {requiredBackButton && (
+            {!hideBackButton && (
               <Button
                 size='icon'
                 variant='ghost'
