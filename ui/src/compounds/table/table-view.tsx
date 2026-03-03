@@ -84,7 +84,7 @@ interface TableViewProps<TData, TValue> extends TableViewOptions {
   /**
    * Export Callback
    */
-  exports?: ButtonProps
+  exports?: ButtonProps & { onErrorCallback?: (cause: unknown) => void }
 }
 
 interface TableViewOptions {
@@ -734,12 +734,22 @@ function TableView<TData, TValue>({
               <Button
                 variant='secondary'
                 {...exportButton}
-                onClick={(e) => {
-                  if (isLoadingExport) return
-                  setIsLoadingExport((prev) => !prev)
-                  Promise.resolve(exportButton.onClick?.(e)).finally(() =>
-                    setIsLoadingExport((prev) => !prev)
-                  )
+                onClick={async (event) => {
+                  const callbackFn = exportButton.onClick?.(event)
+
+                  if (event.defaultPrevented) {
+                    return
+                  }
+
+                  setIsLoadingExport(true)
+
+                  try {
+                    await Promise.resolve(callbackFn)
+                  } catch (error) {
+                    exportButton.onErrorCallback?.(error)
+                  }
+
+                  setIsLoadingExport(false)
                 }}
                 disabled={exportButton.disabled ?? isLoadingExport}
               >
