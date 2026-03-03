@@ -5,7 +5,7 @@ import type { ButtonProps } from '~/components/button'
 import type { ColumnDef, Row, RowData, TableOptions } from '@tanstack/react-table'
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
-import { ChevronLeft, ChevronRight, Forward, SlidersHorizontal } from 'lucide-react'
+import { ChevronLeft, ChevronRight, LoaderCircle, SlidersHorizontal } from 'lucide-react'
 import { default as customParseFormat } from 'dayjs/plugin/customParseFormat'
 import { default as dayjs } from 'dayjs'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
@@ -15,6 +15,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/tooltip'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '~/components/table'
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/popover'
 import { Input } from '~/components/input'
+import { Icon } from '~/components/icon'
 import { Combobox } from '~/components/combobox'
 import { Button } from '~/components/button'
 
@@ -675,6 +676,7 @@ function TableView<TData, TValue>({
         },
       ]
     : []
+  const [isLoadingExport, setIsLoadingExport] = useState(false)
 
   // Hook to create the core table instance from @tanstack/react-table
   const table = useReactTable({
@@ -729,8 +731,23 @@ function TableView<TData, TValue>({
           {insertBefore}
           <div className='@container/table-header flex grow justify-end'>
             {exports && (
-              <Button variant='secondary' {...exportButton}>
-                <Forward />
+              <Button
+                variant='secondary'
+                {...exportButton}
+                onClick={(e) => {
+                  if (isLoadingExport) return
+                  setIsLoadingExport((prev) => !prev)
+                  Promise.resolve(exportButton.onClick?.(e)).finally(() =>
+                    setIsLoadingExport((prev) => !prev)
+                  )
+                }}
+                disabled={exportButton.disabled ?? isLoadingExport}
+              >
+                {isLoadingExport ? (
+                  <LoaderCircle className='animate-spin' size={16} />
+                ) : (
+                  <Icon type='Ikon Ekspor' size={16} />
+                )}
                 <span className='@max-[496px]/table-container:sr-only'>Ekspor</span>
               </Button>
             )}
