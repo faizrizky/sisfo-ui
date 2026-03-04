@@ -40,5 +40,117 @@
       "updatedBy": "admin_joko",
       "profileStatus": "Telah diajukan"
     }
+  ],
+  "stacks": [
+    {
+      "id": 1,
+      "name": "MERN",
+      "kind": [
+        {
+          "id": 10,
+          "name": "MERN-Frontend",
+          "type": [
+            {
+              "id": "1",
+              "stackId": 1,
+              "kindId": 10,
+              "name": "React-vite"
+            },
+            {
+              "id": "2",
+              "stackId": 1,
+              "kindId": 10,
+              "name": "React-next"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "MERN-Backend",
+          "type": [
+            {
+              "id": "3",
+              "kindId": 20,
+              "name": "Express js"
+            },
+            {
+              "id": "4",
+              "kindId": 20,
+              "name": "Next js"
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "name": "MERN-Database",
+          "type": [
+            {
+              "id": "5",
+              "kindId": 30,
+              "name": "Mongo DB"
+            },
+            {
+              "id": "6",
+              "kindId": 30,
+              "name": "Postgresql"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "MEAN",
+      "kind": [
+        {
+          "id": 40,
+          "name": "MEAN-Frontend",
+          "type": [
+            {
+              "id": "7",
+              "kindId": 40,
+              "name": "Angular JS"
+            },
+            {
+              "id": "8",
+              "kindId": 40,
+              "name": "Angular IO"
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "name": "MEAN-Backend",
+          "type": [
+            {
+              "id": "9",
+              "kindId": 50,
+              "name": "Backbone js"
+            },
+            {
+              "id": "10",
+              "kindId": 50,
+              "name": "Strapi js"
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "name": "MEAN-Database",
+          "type": [
+            {
+              "id": "11",
+              "kindId": 60,
+              "name": "Maria DB"
+            },
+            {
+              "id": "12",
+              "kindId": 60,
+              "name": "No SQL"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

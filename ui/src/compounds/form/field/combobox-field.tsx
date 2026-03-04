@@ -23,6 +23,7 @@ export const ComboboxField: React.FC<ComboboxFieldProps> = ({
   inputProps,
   searchByValue,
   onSelect,
+  ...comboboxProps
 }) => {
   const value = (field.state.value ?? '') as string
   const selectedOption = options.find((opt) => opt.value === value)
@@ -46,6 +47,7 @@ export const ComboboxField: React.FC<ComboboxFieldProps> = ({
             field.handleChange(val)
             onSelect?.(val)
           }}
+          {...comboboxProps}
         />
         <FieldFeedback isInvalid={isInvalid} errors={field.state.meta.errors}>
           {description}

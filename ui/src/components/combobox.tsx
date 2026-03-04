@@ -18,6 +18,8 @@ import { Button } from '~/components/button'
 
 interface ComboboxProps<T extends FieldOption> {
   onSelect?: (value: string) => void
+  defaultPrevented?: boolean
+  onPreventDefault?: (value: string) => void
   selected?: string
   items: (T & React.ComponentProps<typeof CommandItem>)[]
   searchByValue?: boolean
@@ -44,6 +46,8 @@ function Combobox<T extends FieldOption>({
   commandList,
   commandEmpty,
   commandGroup,
+  defaultPrevented,
+  onPreventDefault,
 }: ComboboxProps<T>) {
   const [open, setOpen] = useState(false)
   const [value, setValue] = useState(selected ?? '')
@@ -113,6 +117,10 @@ function Combobox<T extends FieldOption>({
                     value={val}
                     onSelect={(currentValue) => {
                       const updatedValue = currentValue === value ? '' : currentValue
+
+                      if (defaultPrevented) {
+                        return onPreventDefault?.(updatedValue)
+                      }
 
                       // Local state
                       setValue(updatedValue)

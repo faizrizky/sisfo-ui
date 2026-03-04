@@ -72,6 +72,8 @@ export type ComboboxFieldConfig = BaseFieldConfig & {
   triggerProps?: ButtonProps
   inputProps?: React.ComponentProps<typeof CommandInput>
   onSelect?: (value: string) => void
+  defaultPrevented?: boolean
+  onPreventDefault?: (value: string) => void
 }
 
 export type CheckboxFieldConfig = BaseFieldConfig & {
