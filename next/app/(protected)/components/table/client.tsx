@@ -3,6 +3,7 @@
 import type { Pagination } from '@sisfo-remake/ui/types'
 import type { Student } from '@/feat/student/dto'
 import { TableView } from '@sisfo-remake/ui/src'
+import { toast } from '@sisfo-remake/ui'
 import { studentProfileColumn } from '@/columns/student'
 
 // ✅ [Rule: Always name as client.tsx for clarity]
@@ -33,6 +34,15 @@ import { studentProfileColumn } from '@/columns/student'
 // Following this practice keeps your client components clear, predictable,
 // and easy to locate in large applications.
 export function TableClient({ data, ...pagination }: Pagination<Student[]>) {
+  const handleExportStudent = async () => {
+    return new Promise<void>((resolve) => {
+      setTimeout(() => {
+        resolve()
+        toast.success('Berhasil ekspor')
+      }, 3000)
+    })
+  }
+
   return (
     <TableView
       columns={studentProfileColumn}
@@ -68,6 +78,9 @@ export function TableClient({ data, ...pagination }: Pagination<Student[]>) {
             ],
           },
         ],
+      }}
+      exports={{
+        onClick: handleExportStudent,
       }}
     />
   )
