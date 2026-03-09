@@ -1,5 +1,6 @@
 import type { BaseFieldComponentProps, TextFieldConfig } from '~/types/form'
 import { useState } from 'react'
+import { cn } from '~/lib/utils'
 import { FieldWrapper } from '~/compounds/form/shared/field-wrapper'
 import { FieldFeedback } from '~/compounds/form/shared/field-feedback'
 import { FieldContent } from '~/compounds/form/shared/field-content'
@@ -24,7 +25,8 @@ export const TextField: React.FC<TextFieldProps> = ({
 }) => {
   const [showPassword, setShowPassword] = useState(false)
   const value = (field.state.value ?? '') as string
-  const inputType = type === 'password' && showPassword ? 'text' : type
+  const isTypePassword = type === 'password'
+  const inputType = isTypePassword && showPassword ? 'text' : type
 
   return (
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>
@@ -43,11 +45,12 @@ export const TextField: React.FC<TextFieldProps> = ({
               inputProps?.onChange?.(e)
             }}
             aria-invalid={isInvalid}
+            className={cn(isTypePassword && 'pr-9', inputProps?.className)}
           />
-          {type === 'password' && (
+          {isTypePassword && (
             <Button
               type='button'
-              className='absolute right-0 text-inherit'
+              className='absolute right-1 size-8 text-inherit'
               variant='link'
               onClick={() => setShowPassword((prev) => !prev)}
             >
