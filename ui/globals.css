@@ -120,9 +120,4 @@
   body {
     @apply bg-background text-foreground;
   }
-
-  ::-ms-reveal,
-  ::-ms-clear {
-    display: none;
-  }
 }
