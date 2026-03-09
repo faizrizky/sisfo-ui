@@ -168,4 +168,8 @@
   body {
     @apply bg-secondary text-foreground;
   }
+  ::-ms-reveal,
+  ::-ms-clear {
+    display: none;
+  }
 }
