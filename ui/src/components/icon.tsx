@@ -53,6 +53,7 @@ export const ICON_NAMES = [
   'Ikon Generate Akun',
   'Ikon Hapus',
   'Ikon Hasil Evaluasi',
+  'Ikon Hide',
   'Ikon Import',
   'Ikon Jadwal Mingguan',
   'Ikon Jadwal Ujian Masuk',
