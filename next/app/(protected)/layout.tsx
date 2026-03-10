@@ -29,6 +29,7 @@ export default function ClientWrapper({ children }: React.PropsWithChildren) {
         </Link>
       }
       props={{
+        sidebarList: { buttonClasses: cn('gap-3') },
         sidebarHeaderGroup: {
           className: cn('relative flex-row p-5'),
         },

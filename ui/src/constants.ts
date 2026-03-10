@@ -1,3 +1,5 @@
+export const DEBOUNCED_MS = 400
+
 export const FORM_CONSTANTS = {
   SELECT_PLACEHOLDER: 'Select item...',
   TEXTAREA_MIN_HEIGHT: 'min-h-[221px]',
