@@ -122,7 +122,7 @@ function Modal({
                 <>
                   <Button {...submit}>{submit?.children ?? 'Save changes'}</Button>
                   <DialogClose {...cancel} asChild>
-                    <Button variant='outline'>{cancel?.children ?? 'Cancel'}</Button>
+                    {cancel?.children ?? <Button variant='outline'>{'Cancel'}</Button>}
                   </DialogClose>
                 </>
               )}
