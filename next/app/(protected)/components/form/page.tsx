@@ -1,14 +1,41 @@
 'use client'
 
 import type { InferType } from 'yup'
+import type { FieldOption } from '@sisfo-remake/ui/types'
 import { useState } from 'react'
-import { useForm } from '@tanstack/react-form'
-import { FormField, Container } from '@sisfo-remake/ui/src'
+import { useForm, useStore } from '@tanstack/react-form'
+import { FormField, Container, Modal } from '@sisfo-remake/ui/src'
 import { updateStudentSchema } from '@/feat/student/schema'
+import { default as dummy } from '@/dummy.json'
+
+async function getStackKind(stackId: number) {
+  await new Promise((resolve) => setTimeout(resolve, 200))
+  return (
+    dummy.stacks
+      .find((stack) => stack.id === stackId)
+      ?.kind.map(({ id, name }) => ({ value: `${id}`, label: name })) ?? []
+  )
+}
+
+async function getStackType(kindId: number) {
+  await new Promise((resolve) => setTimeout(resolve, 200))
+  return dummy.stacks
+    .map((stack) => stack.kind)
+    .flat()
+    .map((item) => item.type)
+    .flat()
+    .filter((type) => type.kindId === kindId)
+    .map(({ id, name }) => ({ value: `${id}`, label: name }))
+}
 
 export default function Page() {
   const [hide, setHide] = useState({ coffee: true })
+  const [modalId, setModalId] = useState('')
+  const [stackKind, setStackKind] = useState<FieldOption[]>([])
+  const [stackType, setStackType] = useState<FieldOption[]>([])
+  const [loading, setLoading] = useState(false)
   const data: InferType<typeof updateStudentSchema> = updateStudentSchema.getDefault()
+  const stacks = dummy.stacks.map(({ id, name }) => ({ value: `${id}`, label: name })) ?? []
 
   // Form
   const form = useForm({
@@ -21,6 +48,10 @@ export default function Page() {
       console.log(value)
     },
   })
+
+  const { kindId } = useStore(form.store, (store) => ({
+    kindId: store.values.kindId,
+  }))
 
   return (
     <Container>
@@ -266,7 +297,106 @@ export default function Page() {
               ],
             },
           },
+          {
+            title: 'Choose your stack',
+            column: 1,
+            fields: [
+              {
+                type: 'combobox',
+                name: 'stackId',
+                label: 'Stack',
+                options: stacks,
+                triggerProps: { disabled: loading },
+                required: false,
+                defaultPrevented: !!kindId,
+                onPreventDefault: setModalId,
+                listeners: {
+                  onMount: async ({ value }) => {
+                    if (typeof value === 'string' && value) {
+                      setLoading(true)
+
+                      setStackKind(await getStackKind(+value))
+                      setLoading(false)
+                    }
+                  },
+                  onChange: async ({ value }) => {
+                    setStackKind([])
+                    setStackType([])
+
+                    form.setFieldValue('kindId', '')
+                    form.setFieldValue('typeId', '')
+
+                    if (typeof value === 'string' && value) {
+                      setLoading(true)
+
+                      setStackKind(await getStackKind(+value))
+                      setLoading(false)
+                    }
+                  },
+                },
+              },
+              {
+                type: 'combobox',
+                name: 'kindId',
+                label: 'Role',
+                options: stackKind,
+                required: false,
+                triggerProps: { disabled: loading || !stackKind.length },
+                listeners: {
+                  onMount: async ({ value }) => {
+                    if (typeof value === 'string' && value) {
+                      setLoading(true)
+
+                      setStackType(await getStackType(+value))
+                      setLoading(false)
+                    }
+                  },
+                  onChange: async ({ value }) => {
+                    setStackType([])
+                    form.setFieldValue('typeId', '')
+
+                    if (typeof value === 'string' && value) {
+                      setLoading(true)
+
+                      setStackType(await getStackType(+value))
+                      setLoading(false)
+                    }
+                  },
+                },
+              },
+              {
+                type: 'combobox',
+                name: 'typeId',
+                label: 'Preffered',
+                options: stackType,
+                required: false,
+                triggerProps: { disabled: loading || !stackType.length },
+              },
+            ],
+          },
         ]}
+      />
+      <Modal
+        root={{
+          open: !!modalId,
+          onOpenChange: (value) => {
+            if (!value) {
+              setModalId('')
+            }
+          },
+        }}
+        title={{ children: 'Confirmation modal' }}
+        description={{
+          children: `Changing your stack will reset kind and type of your stack.`,
+        }}
+        cancel={{ onClick: () => setModalId('') }}
+        submit={{
+          children: 'Continue',
+          onClick: () => {
+            form.setFieldValue('stackId', modalId)
+            setModalId('')
+          },
+        }}
       />
     </Container>
   )

@@ -1,4 +1,4 @@
-import type { Pagination } from '~/types/global'
+import type { Pagination, FieldOption } from '~/types'
 import type { SidebarLayoutOption } from '~/compounds/sidebar/sidebar-layout'
 import { joinPaths } from '~/lib/utils'
 
@@ -55,7 +55,7 @@ function collectOpenAccordions(navs: SidebarLayoutOption[], currentPath: string)
   return Array.from(new Set(result))
 }
 
-function filterByQuery(query: string, array: { value: string; label: string }[]) {
+function filterByQuery<T extends FieldOption>(query: string, array: T[]) {
   // 1. Trim whitespace and convert to lowercase for case-insensitivity
   const cleanQuery = query.trim().toLowerCase()
 

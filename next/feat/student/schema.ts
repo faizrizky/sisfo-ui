@@ -52,4 +52,7 @@ export const updateStudentSchema = yup.object().shape({
       })
     )
     .default([{ path: '(1)-export.pdf', url: '/some-path' }]),
+  stackId: yup.string().optional().default('1'),
+  kindId: yup.string().optional().default(''),
+  typeId: yup.string().optional().default(''),
 })
