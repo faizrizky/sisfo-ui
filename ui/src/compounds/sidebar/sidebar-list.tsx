@@ -106,7 +106,7 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
               </SidebarMenuButton>
             </AccordionTrigger>
             <AccordionContent
-              className='pl-7 *:mt-1 group-data-[state=collapsed]:hidden in-data-[has-valid-root-path="true"]:hidden'
+              className='pl-8 *:mt-1 group-data-[state=collapsed]:hidden in-data-[has-valid-root-path="true"]:hidden'
               data-has-valid-root-path={!hasChild && !!itemPath}
             >
               {child

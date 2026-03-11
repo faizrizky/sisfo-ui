@@ -3,13 +3,14 @@
 import type { DatePickerProps } from '~/types'
 import type { ButtonProps } from '~/components/button'
 import type { ColumnDef, Row, RowData, TableOptions } from '@tanstack/react-table'
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import { usePathname, useSearchParams, useRouter } from 'next/navigation'
 import { ChevronLeft, ChevronRight, LoaderCircle, SlidersHorizontal } from 'lucide-react'
 import { default as customParseFormat } from 'dayjs/plugin/customParseFormat'
 import { default as dayjs } from 'dayjs'
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
 import { cn, without, qstring, omit } from '~/lib/utils'
+import { DEBOUNCED_MS } from '~/constants'
 import { DatePicker } from '~/compounds/picker/date-picker'
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/tooltip'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '~/components/table'
@@ -417,10 +418,34 @@ function TableViewSearch({
   const query = searchParams.get(searchKey) ?? ''
   const router = useRouter()
   const pathname = usePathname()
-  const [search, setSearch] = useState(query)
+  const [inputValue, setInputValue] = useState(query)
+  const [isPending, startTransition] = useTransition()
+  const debouncedRef = useRef<ReturnType<typeof setTimeout>>(void 0)
+  const lastQueryRef = useRef(query)
+  const searchQueryValue = useRef((value: string) => {
+    const text = value.trim()
+    const payload = {
+      ...without(Object.fromEntries(searchParams), [pageKey]),
+      [searchKey]: text,
+    }
 
-  // Track query string
-  useEffect(() => setSearch(query), [query])
+    if (!keepInputFocus && document.activeElement instanceof HTMLInputElement) {
+      document.activeElement.blur()
+    }
+
+    lastQueryRef.current = text
+    router.push(qstring(pathname, !text && searchKey ? without(payload, [searchKey]) : payload), {
+      scroll,
+    })
+  })
+
+  // Only sync if URL query externally changed
+  useEffect(() => {
+    if (query !== lastQueryRef.current) {
+      setInputValue(query)
+      lastQueryRef.current = query
+    }
+  }, [query])
 
   return (
     <form
@@ -429,36 +454,42 @@ function TableViewSearch({
       onSubmit={(e) => {
         e.preventDefault()
 
-        const text = search.trim()
-        const payload = {
-          // Exclude page from search
-          ...without(Object.fromEntries(searchParams), [pageKey]),
-          [searchKey]: text,
-        }
-
-        if (payload.searchKey === query) {
+        if (inputValue === query) {
           return
         }
 
-        if (!keepInputFocus && document.activeElement instanceof HTMLInputElement) {
-          document.activeElement.blur()
-        }
-
-        router.push(
-          qstring(pathname, !text && searchKey ? without(payload, [searchKey]) : payload),
-          {
-            scroll,
-          }
-        )
+        clearTimeout(debouncedRef.current)
+        startTransition(() => searchQueryValue.current(inputValue))
       }}
     >
+      {isPending && (
+        <Button disabled variant='ghost' className='absolute right-1 size-8 animate-spin'>
+          <LoaderCircle />
+        </Button>
+      )}
       <Input
         {...props}
         type='search'
         name='table-search'
         data-slot='table-search-input'
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
+        className={cn(isPending ? 'pr-9' : '')}
+        value={inputValue}
+        onChange={(e) => {
+          const value = e.target.value
+
+          clearTimeout(debouncedRef.current)
+          setInputValue(value)
+
+          // Prevent before start transition is called
+          if (query === value) {
+            return
+          }
+
+          debouncedRef.current = setTimeout(
+            () => startTransition(() => searchQueryValue.current(value)),
+            DEBOUNCED_MS
+          )
+        }}
         autoComplete={props?.autoComplete ?? 'off'}
       />
       {icon}
