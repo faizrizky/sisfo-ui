@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { DialogPortal } from '@radix-ui/react-dialog'
 import { Trash2 } from 'lucide-react'
 import { cn } from '~/lib/utils'
@@ -164,6 +165,7 @@ function ModalCancel({ children, ...props }: ModalProps) {
   return (
     <Modal
       {...props}
+      submit={{ children: 'Simpan', ...props.submit }}
       title={{ children: 'Konfirmasi Pembatalan', ...props.title }}
       trigger={{ ...props.trigger, asChild: true }}
       description={{
@@ -182,4 +184,34 @@ function ModalCancel({ children, ...props }: ModalProps) {
   )
 }
 
-export { Modal, ModalCancel, ModalDelete }
+function ModalCancelForm(
+  props: React.ComponentProps<typeof Button> & {
+    onModalCancel?: React.ComponentProps<typeof Button>['onClick']
+  }
+) {
+  const [open, onOpenChange] = useState(false)
+
+  return (
+    <ModalCancel
+      root={{ open, onOpenChange }}
+      submit={{
+        onClick: (e) => {
+          props.onClick?.(e)
+
+          if (!e.defaultPrevented) {
+            onOpenChange(false)
+          }
+        },
+      }}
+      cancel={{ onClick: props?.onModalCancel }}
+      content={{
+        onEscapeKeyDown: (event) => event.preventDefault(),
+        onPointerDownOutside: (event) => event.preventDefault(),
+      }}
+    >
+      {props.children}
+    </ModalCancel>
+  )
+}
+
+export { Modal, ModalCancel, ModalCancelForm, ModalDelete }
