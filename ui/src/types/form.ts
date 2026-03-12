@@ -124,8 +124,8 @@ export interface FormGroup {
 export interface FormFieldProps<F = ReturnType<typeof useForm>> {
   form: F
   groups: FormGroup[]
-  submit?: React.ComponentProps<'button'> & { children?: React.ReactNode }
-  cancel?: React.ComponentProps<'button'> & { children?: React.ReactNode }
+  submit?: ButtonProps
+  cancel?: ButtonProps
   invalidFieldset?: boolean
   onSubmit?: React.FormEventHandler<HTMLFormElement>
   className?: string

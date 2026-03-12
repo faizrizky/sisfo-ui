@@ -23,7 +23,7 @@ interface ModalDialogProps {
   title?: React.ComponentProps<typeof DialogTitle>
   description?: React.ComponentProps<typeof DialogDescription>
   footer?: React.ComponentProps<typeof DialogFooter>
-  cancel?: React.ComponentProps<typeof DialogClose>
+  cancel?: React.ComponentProps<typeof Button>
   submit?: React.ComponentProps<typeof Button>
   children?: React.ReactNode
   scroller?: React.ComponentProps<'div'>
@@ -121,8 +121,10 @@ function Modal({
               {footer?.children ?? (
                 <>
                   <Button {...submit}>{submit?.children ?? 'Save changes'}</Button>
-                  <DialogClose {...cancel} asChild>
-                    {cancel?.children ?? <Button variant='outline'>{'Cancel'}</Button>}
+                  <DialogClose asChild>
+                    <Button {...cancel} variant='outline'>
+                      {cancel?.children ?? 'Cancel'}
+                    </Button>
                   </DialogClose>
                 </>
               )}

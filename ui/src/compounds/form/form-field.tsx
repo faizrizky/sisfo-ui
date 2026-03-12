@@ -1,6 +1,6 @@
 import type { FormFieldProps, FormGroup } from '~/types/form'
 import type { useForm } from '@tanstack/react-form'
-import { cn } from '~/lib/utils'
+import { cn, omit } from '~/lib/utils'
 import { FORM_CONSTANTS } from '~/constants'
 import { useFormMode } from '~/compounds/form/partials/hooks'
 import { FormTable } from '~/compounds/form/form-table'
@@ -94,7 +94,7 @@ export function FormField<F = ReturnType<typeof useForm>>({
               )}
             </form.Subscribe>
 
-            <Button {...cancel} variant='outline' type='button'>
+            <Button variant='outline' {...omit({ ...cancel }, ['children', 'type'])} type='button'>
               {cancel?.children ?? FORM_CONSTANTS.CANCEL_BUTTON_TEXT}
             </Button>
           </Field>
