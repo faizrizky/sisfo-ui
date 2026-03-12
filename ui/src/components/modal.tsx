@@ -184,6 +184,9 @@ function ModalCancel({ children, ...props }: ModalProps) {
   )
 }
 
+/**
+ * @internal Internal use only
+ */
 function ModalCancelForm(
   props: React.ComponentProps<typeof Button> & {
     onModalCancel?: React.ComponentProps<typeof Button>['onClick']
