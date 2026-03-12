@@ -34,7 +34,7 @@ export function FormField<F = ReturnType<typeof useForm>>({
 
   const Tagname = isViewMode ? ('div' as 'form') : 'form'
   const visibleGroups = groups.filter(filterVisibleGroups).map(filterVisibleFields)
-  const showCancelModal = !cancel?.requireConfirm && cancel?.children === 'Batal'
+  const showCancelModal = (cancel?.requireConfirm ?? true) && cancel?.children === 'Batal'
 
   return (
     <Tagname {...props}>

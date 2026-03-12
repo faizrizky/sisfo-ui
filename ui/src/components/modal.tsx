@@ -165,7 +165,8 @@ function ModalCancel({ children, ...props }: ModalProps) {
   return (
     <Modal
       {...props}
-      submit={{ children: 'Simpan', ...props.submit }}
+      submit={{ children: 'Batalkan Perubahan', ...props.submit }}
+      cancel={{ children: 'Tutup', ...props.submit }}
       title={{ children: 'Konfirmasi Pembatalan', ...props.title }}
       trigger={{ ...props.trigger, asChild: true }}
       description={{
@@ -189,7 +190,7 @@ function ModalCancel({ children, ...props }: ModalProps) {
  */
 function ModalCancelForm(
   props: React.ComponentProps<typeof Button> & {
-    onModalCancel?: React.ComponentProps<typeof Button>['onClick']
+    onModalCancel?: (e: Event) => void
   }
 ) {
   const [open, onOpenChange] = useState(false)
@@ -206,10 +207,10 @@ function ModalCancelForm(
           }
         },
       }}
-      cancel={{ onClick: props?.onModalCancel }}
+      cancel={{ onClick: props?.onModalCancel as never }}
       content={{
-        onEscapeKeyDown: (event) => event.preventDefault(),
-        onPointerDownOutside: (event) => event.preventDefault(),
+        onEscapeKeyDown: props?.onModalCancel,
+        onPointerDownOutside: props?.onModalCancel,
       }}
     >
       {props.children}

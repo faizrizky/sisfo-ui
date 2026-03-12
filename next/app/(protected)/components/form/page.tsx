@@ -63,15 +63,21 @@ export default function Page() {
         }}
         form={form}
         cancel={{
+          // 1. Default
+          // asChild: false,
           children: 'Batal',
           onClick: () => {
             form.reset()
 
             setStackType([])
           },
+
+          // 2. Uncontrolled - Using ModalCancel trigger
           // asChild: true,
           // children: <ModalCancel>Cancel</ModalCancel>,
-          // Or fully controlled trigger:
+
+          // 3. Controlled - Custom trigger
+          // asChild: true,
           // children: (
           //   <ModalCancel trigger={{ asChild: true }}>
           //     <Button variant='destructive'>Cancel</Button>

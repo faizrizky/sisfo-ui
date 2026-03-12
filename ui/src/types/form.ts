@@ -125,7 +125,7 @@ export interface FormFieldProps<F = ReturnType<typeof useForm>> {
   form: F
   groups: FormGroup[]
   submit?: ButtonProps
-  cancel?: ButtonProps & { requireConfirm?: boolean; onModalCancel?: ButtonProps['onClick'] }
+  cancel?: ButtonProps & { requireConfirm?: boolean; onModalCancel?: (e: Event) => void }
   invalidFieldset?: boolean
   onSubmit?: React.FormEventHandler<HTMLFormElement>
   className?: string
