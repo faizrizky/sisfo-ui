@@ -4,7 +4,7 @@ import type { InferType } from 'yup'
 import type { FieldOption } from '@sisfo-remake/ui/types'
 import { useState } from 'react'
 import { useForm, useStore } from '@tanstack/react-form'
-import { FormField, Container, Modal } from '@sisfo-remake/ui/src'
+import { ModalCancel, FormField, Container, Modal } from '@sisfo-remake/ui/src'
 import { updateStudentSchema } from '@/feat/student/schema'
 import { default as dummy } from '@/dummy.json'
 
@@ -62,6 +62,16 @@ export default function Page() {
           form.handleSubmit()
         }}
         form={form}
+        cancel={{
+          asChild: true,
+          children: <ModalCancel>Cancel</ModalCancel>,
+          // Or fully controlled trigger:
+          // children: (
+          //   <ModalCancel trigger={{ asChild: true }}>
+          //     <Button variant='destructive'>Cancel</Button>
+          //   </ModalCancel>
+          // ),
+        }}
         groups={[
           {
             title: 'Informasi Detail',

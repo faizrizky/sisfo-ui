@@ -18,7 +18,7 @@ import { Button } from '~/components/button'
 interface ModalDialogProps {
   root?: React.ComponentProps<typeof Dialog>
   content?: React.ComponentProps<typeof DialogContent>
-  trigger?: React.ComponentProps<typeof Button>
+  trigger?: React.ComponentProps<typeof DialogTrigger>
   header?: React.ComponentProps<typeof DialogHeader>
   title?: React.ComponentProps<typeof DialogTitle>
   description?: React.ComponentProps<typeof DialogDescription>
@@ -53,9 +53,7 @@ function Modal({
 }: ModalProps) {
   return (
     <Dialog {...root}>
-      <DialogTrigger {...trigger} asChild>
-        {children}
-      </DialogTrigger>
+      <DialogTrigger {...trigger}>{children}</DialogTrigger>
       <DialogPortal>
         <DialogContent
           {...content}
@@ -162,4 +160,26 @@ function ModalDelete({ children, ...props }: ModalProps) {
   )
 }
 
-export { Modal, ModalDelete }
+function ModalCancel({ children, ...props }: ModalProps) {
+  return (
+    <Modal
+      {...props}
+      title={{ children: 'Konfirmasi Pembatalan', ...props.title }}
+      trigger={{ ...props.trigger, asChild: true }}
+      description={{
+        children: 'Apakah Anda yakin ingin membatalkan perubahan pada form ini?',
+        ...props.description,
+      }}
+    >
+      {!props.trigger?.asChild ? (
+        <Button variant='outline' type='button' {...props.trigger}>
+          {children}
+        </Button>
+      ) : (
+        children
+      )}
+    </Modal>
+  )
+}
+
+export { Modal, ModalCancel, ModalDelete }
