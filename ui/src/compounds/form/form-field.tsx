@@ -6,6 +6,7 @@ import { useFormMode } from '~/compounds/form/partials/hooks'
 import { FormTable } from '~/compounds/form/form-table'
 import { FormFieldGroup } from '~/compounds/form/form-grup'
 import { Spinner } from '~/components/spinner'
+import { ModalCancelForm } from '~/components/modal'
 import { Field, FieldGroup, FieldSet, FieldLegend, FieldSeparator } from '~/components/field'
 import { Button } from '~/components/button'
 
@@ -33,6 +34,7 @@ export function FormField<F = ReturnType<typeof useForm>>({
 
   const Tagname = isViewMode ? ('div' as 'form') : 'form'
   const visibleGroups = groups.filter(filterVisibleGroups).map(filterVisibleFields)
+  const showCancelModal = (cancel?.requireConfirm ?? true) && cancel?.children === 'Batal'
 
   return (
     <Tagname {...props}>
@@ -94,9 +96,17 @@ export function FormField<F = ReturnType<typeof useForm>>({
               )}
             </form.Subscribe>
 
-            <Button variant='outline' {...omit({ ...cancel }, ['children', 'type'])} type='button'>
-              {cancel?.children ?? FORM_CONSTANTS.CANCEL_BUTTON_TEXT}
-            </Button>
+            {showCancelModal ? (
+              <ModalCancelForm {...cancel} />
+            ) : (
+              <Button
+                variant='outline'
+                {...omit({ ...cancel }, ['children', 'type', 'requireConfirm', 'onModalCancel'])}
+                type='button'
+              >
+                {cancel?.children ?? FORM_CONSTANTS.CANCEL_BUTTON_TEXT}
+              </Button>
+            )}
           </Field>
         )}
       </FieldGroup>
