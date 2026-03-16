@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { DialogPortal } from '@radix-ui/react-dialog'
 import { Trash2 } from 'lucide-react'
 import { cn } from '~/lib/utils'
@@ -18,7 +19,7 @@ import { Button } from '~/components/button'
 interface ModalDialogProps {
   root?: React.ComponentProps<typeof Dialog>
   content?: React.ComponentProps<typeof DialogContent>
-  trigger?: React.ComponentProps<typeof Button>
+  trigger?: React.ComponentProps<typeof DialogTrigger>
   header?: React.ComponentProps<typeof DialogHeader>
   title?: React.ComponentProps<typeof DialogTitle>
   description?: React.ComponentProps<typeof DialogDescription>
@@ -53,9 +54,7 @@ function Modal({
 }: ModalProps) {
   return (
     <Dialog {...root}>
-      <DialogTrigger {...trigger} asChild>
-        {children}
-      </DialogTrigger>
+      <DialogTrigger {...trigger}>{children}</DialogTrigger>
       <DialogPortal>
         <DialogContent
           {...content}
@@ -162,4 +161,61 @@ function ModalDelete({ children, ...props }: ModalProps) {
   )
 }
 
-export { Modal, ModalDelete }
+function ModalCancel({ children, ...props }: ModalProps) {
+  return (
+    <Modal
+      {...props}
+      submit={{ children: 'Batalkan Perubahan', ...props.submit }}
+      cancel={{ children: 'Tutup', ...props.submit }}
+      title={{ children: 'Konfirmasi Pembatalan', ...props.title }}
+      trigger={{ ...props.trigger, asChild: true }}
+      description={{
+        children: 'Apakah Anda yakin ingin membatalkan perubahan pada form ini?',
+        ...props.description,
+      }}
+    >
+      {!props.trigger?.asChild ? (
+        <Button variant='outline' type='button' {...props.trigger}>
+          {children}
+        </Button>
+      ) : (
+        children
+      )}
+    </Modal>
+  )
+}
+
+/**
+ * @internal Internal use only
+ */
+function ModalCancelForm(
+  props: React.ComponentProps<typeof Button> & {
+    onModalCancel?: (e: Event) => void
+  }
+) {
+  const [open, onOpenChange] = useState(false)
+
+  return (
+    <ModalCancel
+      root={{ open, onOpenChange }}
+      submit={{
+        onClick: (e) => {
+          props.onClick?.(e)
+
+          if (!e.defaultPrevented) {
+            onOpenChange(false)
+          }
+        },
+      }}
+      cancel={{ onClick: props?.onModalCancel as never }}
+      content={{
+        onEscapeKeyDown: props?.onModalCancel,
+        onPointerDownOutside: props?.onModalCancel,
+      }}
+    >
+      {props.children}
+    </ModalCancel>
+  )
+}
+
+export { Modal, ModalCancel, ModalCancelForm, ModalDelete }

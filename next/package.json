@@ -1,6 +1,6 @@
 {
   "name": "@sisfo-remake/next",
-  "version": "0.3.36",
+  "version": "0.3.36-canary.2",
   "private": true,
   "type": "module",
   "scripts": {

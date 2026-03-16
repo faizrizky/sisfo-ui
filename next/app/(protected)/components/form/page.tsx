@@ -62,6 +62,28 @@ export default function Page() {
           form.handleSubmit()
         }}
         form={form}
+        cancel={{
+          // 1. Default
+          // asChild: false,
+          children: 'Batal',
+          onClick: () => {
+            form.reset()
+
+            setStackType([])
+          },
+
+          // 2. Uncontrolled - Using ModalCancel trigger
+          // asChild: true,
+          // children: <ModalCancel>Cancel</ModalCancel>,
+
+          // 3. Controlled - Custom trigger
+          // asChild: true,
+          // children: (
+          //   <ModalCancel trigger={{ asChild: true }}>
+          //     <Button variant='destructive'>Cancel</Button>
+          //   </ModalCancel>
+          // ),
+        }}
         groups={[
           {
             title: 'Informasi Detail',
