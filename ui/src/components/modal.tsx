@@ -166,7 +166,7 @@ function ModalCancel({ children, ...props }: ModalProps) {
     <Modal
       {...props}
       submit={{ children: 'Batalkan Perubahan', ...props.submit }}
-      cancel={{ children: 'Tutup', ...props.submit }}
+      cancel={{ children: 'Tutup', ...props.cancel }}
       title={{ children: 'Konfirmasi Pembatalan', ...props.title }}
       trigger={{ ...props.trigger, asChild: true }}
       description={{
