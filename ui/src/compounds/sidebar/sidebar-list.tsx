@@ -37,10 +37,6 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
     const openAccordions = collectOpenAccordions(items, path)
     setAccordionState(openAccordions)
     sidebarAccordionRef.current = openAccordions // Keep ref in sync
-
-    document
-      .querySelector<HTMLButtonElement>('[data-slot="sidebar-menu-button"][data-active="true"]')
-      ?.scrollIntoView()
   }, [path, items])
 
   function onClickHandler(pathname: string, shouldNewTab = false) {
@@ -69,6 +65,17 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
     const openAccordions = collectOpenAccordions(items, path)
     const activePathWhenCollapsed = !open && openAccordions.length > 0 ? openAccordions[0] : null
     const isActive = !open && activePathWhenCollapsed === itemPath
+    const buttonRef = useRef<HTMLButtonElement | null>(null)
+
+    useEffect(() => {
+      const activeElement = buttonRef.current
+
+      if (!activeElement || !JSON.parse(activeElement.dataset.active ?? 'false')) {
+        return
+      }
+
+      buttonRef.current?.scrollIntoView()
+    }, [])
 
     if (hasChild) {
       return (
@@ -76,6 +83,7 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
           <AccordionItem value={itemPath}>
             <AccordionTrigger asChild>
               <SidebarMenuButton
+                ref={buttonRef}
                 tooltip={aliases}
                 isActive={isActive || path === itemPath}
                 tabIndex={isActive || path === itemPath ? -1 : void 0}
@@ -131,6 +139,7 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
 
     return (
       <SidebarMenuButton
+        ref={buttonRef}
         key={itemPath}
         isActive={fullPath === path || path.startsWith(fullPath)}
         tabIndex={fullPath === path ? -1 : void 0}
