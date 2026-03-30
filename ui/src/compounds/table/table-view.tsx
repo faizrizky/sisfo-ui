@@ -422,10 +422,10 @@ function TableViewSearch({
   const [isPending, startTransition] = useTransition()
   const debouncedRef = useRef<ReturnType<typeof setTimeout>>(void 0)
   const lastQueryRef = useRef(query)
-  const searchQueryValue = useRef((value: string) => {
+  const searchQueryValue = useRef((value: string, qs: typeof searchParams) => {
     const text = value.trim()
     const payload = {
-      ...without(Object.fromEntries(searchParams), [pageKey]),
+      ...without(Object.fromEntries(qs), [pageKey]),
       [searchKey]: text,
     }
 
@@ -459,7 +459,7 @@ function TableViewSearch({
         }
 
         clearTimeout(debouncedRef.current)
-        startTransition(() => searchQueryValue.current(inputValue))
+        startTransition(() => searchQueryValue.current(inputValue, searchParams))
       }}
     >
       {isPending && (
@@ -486,7 +486,7 @@ function TableViewSearch({
           }
 
           debouncedRef.current = setTimeout(
-            () => startTransition(() => searchQueryValue.current(value)),
+            () => startTransition(() => searchQueryValue.current(value, searchParams)),
             DEBOUNCED_MS
           )
         }}
