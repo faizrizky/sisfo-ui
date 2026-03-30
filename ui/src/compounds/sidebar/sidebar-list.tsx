@@ -37,7 +37,11 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
     const openAccordions = collectOpenAccordions(items, path)
     setAccordionState(openAccordions)
     sidebarAccordionRef.current = openAccordions // Keep ref in sync
-  }, [path, items, sidebarAccordionRef])
+
+    document
+      .querySelector<HTMLButtonElement>('[data-slot="sidebar-menu-button"][data-active="true"]')
+      ?.scrollIntoView()
+  }, [path, items])
 
   function onClickHandler(pathname: string, shouldNewTab = false) {
     if (path === pathname) return
