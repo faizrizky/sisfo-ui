@@ -1,6 +1,5 @@
 import type { FieldConfig, FormGroup } from '~/types/form'
 import type { useForm } from '@tanstack/react-form'
-import { useMemo } from 'react'
 import { cn } from '~/lib/utils'
 import { FIELD_LAYOUT } from '~/constants'
 import { FormResolver } from '~/compounds/form/form-resolver'
@@ -19,21 +18,20 @@ export const FormFieldGroup: React.FC<FormFieldGroupProps> = ({
   column = FIELD_LAYOUT.GRID_COLS,
 }) => {
   const col = Math.min(column, Math.max(column, FIELD_LAYOUT.GRID_COLS))
-  const gridStyle = useMemo(
-    () => ({
-      gridTemplateColumns: `repeat(${col}, minmax(0, 1fr))`,
-      gridTemplateRows: `repeat(${Math.ceil(fields.length / col)}, auto)`,
-    }),
-    [col, fields.length]
-  )
 
   return (
     <Field
       data-form-preview={isViewMode} // Track preview mode
-      style={gridStyle}
+      style={
+        {
+          '--sisfo-grid-cols': col,
+          '--sisfo-grid-rows': Math.ceil(fields.length / col),
+        } as React.CSSProperties
+      }
       className={cn(
-        // 'grid grid-cols-2 gap-6',
         'grid gap-6',
+        'grid-cols-[repeat(var(--sisfo-grid-cols),minmax(0,1fr))]',
+        'grid-rows-[repeat(var(--sisfo-grid-rows),auto)]',
         FIELD_LAYOUT.CONTAINER_QUERY_SMALL,
         FIELD_LAYOUT.CONTAINER_QUERY_MEDIUM
       )}

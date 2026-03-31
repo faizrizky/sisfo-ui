@@ -21,6 +21,7 @@ export default function Page() {
           <div className='mt-4 flex flex-wrap gap-2'>
             <Modal
               title={{ children: 'Edit profile' }}
+              trigger={{ asChild: true }}
               cancel={{ hidden: true }}
               submit={{ hidden: true }}
               root={{ modal: false }}
@@ -38,7 +39,7 @@ export default function Page() {
             >
               <Button>Primary</Button>
             </Modal>
-            <ModalDelete>
+            <ModalDelete trigger={{ asChild: true }}>
               <Button variant='destructive'>Delete</Button>
             </ModalDelete>
           </div>

@@ -137,6 +137,18 @@ export default function Page() {
                     value: '4',
                     label: 'Classical Violin Music',
                   },
+                  {
+                    value: '5',
+                    label: 'Apple',
+                  },
+                  {
+                    value: '6',
+                    label: 'My app project',
+                  },
+                  {
+                    value: '7',
+                    label: 'Pineapple',
+                  },
                 ],
                 required: true,
               },
