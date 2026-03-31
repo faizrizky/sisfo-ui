@@ -72,7 +72,10 @@ function filterByQuery<T extends FieldOption>(query: string, array: T[]) {
     // (by looking for a space followed exactly by the query)
     const startsAtWordBoundary = cleanLabel.includes(` ${cleanQuery}`)
 
-    return startsAtBeginning || startsAtWordBoundary
+    // 4. Has more than or equal with 3 word, then start looking for its char
+    const includesQuery = cleanQuery.length >= 3 ? cleanLabel.includes(cleanQuery) : false
+
+    return startsAtBeginning || startsAtWordBoundary || includesQuery
   })
 }
 
