@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { DialogPortal } from '@radix-ui/react-dialog'
 import { Trash2 } from 'lucide-react'
 import { cn } from '~/lib/utils'
+import { Spinner } from '~/components/spinner'
 import {
   Dialog,
   DialogContent,
@@ -144,7 +145,42 @@ function Modal({
   )
 }
 
-function ModalDelete({ children, ...props }: ModalProps) {
+function ModalDelete({ children, submit, cancel, content, ...props }: ModalProps) {
+  const [loading, setLoading] = useState(false)
+  const attributeName = 'data-modal-prevented'
+
+  const isPrevented = () => document.body.hasAttribute(attributeName)
+  const contentClosedInterceptor = (
+    cbName: 'onEscapeKeyDown' | 'onInteractOutside' | 'onPointerDownOutside'
+  ) => {
+    return <T extends Event>(e: T) => {
+      if ((content && !(cbName in content)) || !isPrevented() || e.defaultPrevented) {
+        return
+      }
+
+      e.preventDefault()
+      content?.[cbName]?.(e as never)
+    }
+  }
+
+  const submitInterceptor = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    const onClickCallback = submit?.onClick?.(e) as any
+
+    // Do not submit if e.preventDefault, or no click handler, or its not a promise
+    if (e.defaultPrevented || !onClickCallback || !(onClickCallback instanceof Promise)) {
+      return
+    }
+
+    // Stop closing modal - state before the promise is done
+    document.body.setAttribute(attributeName, '')
+    setLoading(true)
+
+    await Promise.resolve(onClickCallback)
+
+    setLoading(false)
+    document.body.removeAttribute(attributeName)
+  }
+
   return (
     <Modal
       {...props}
@@ -154,6 +190,33 @@ function ModalDelete({ children, ...props }: ModalProps) {
       description={{
         children: 'Anda akan menghapus data ini secara permanen',
         ...props.description,
+      }}
+      content={{
+        ...content,
+        onEscapeKeyDown: contentClosedInterceptor('onEscapeKeyDown'),
+        onInteractOutside: contentClosedInterceptor('onInteractOutside'),
+        onPointerDownOutside: contentClosedInterceptor('onPointerDownOutside'),
+      }}
+      submit={{
+        ...submit,
+        disabled: (submit?.disabled ?? false) || loading,
+        onClick: submitInterceptor,
+        children: (
+          <>
+            {loading && <Spinner />}
+            {submit?.children ?? 'Hapus'}
+          </>
+        ),
+      }}
+      cancel={{
+        ...cancel,
+        onClick: (e) => {
+          cancel?.onClick?.(e)
+
+          if (!e.defaultPrevented && isPrevented()) {
+            e.preventDefault()
+          }
+        },
       }}
     >
       {children}

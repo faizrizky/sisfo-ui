@@ -1,9 +1,12 @@
 'use client'
 
+import { useState } from 'react'
 import { default as Link } from 'next/link'
 import { Modal, ModalDelete, FieldSeparator, Container, Button, toast } from '@sisfo-remake/ui/src'
 
 export default function Page() {
+  const [open, onOpenChange] = useState(false)
+
   return (
     <Container>
       <div className='flex flex-col gap-6'>
@@ -41,6 +44,18 @@ export default function Page() {
             </Modal>
             <ModalDelete trigger={{ asChild: true }}>
               <Button variant='destructive'>Delete</Button>
+            </ModalDelete>
+            <ModalDelete
+              trigger={{ asChild: true }}
+              root={{ open, onOpenChange }}
+              submit={{
+                onClick: async () => {
+                  await new Promise((res) => setTimeout(res, 2_000))
+                  onOpenChange(false)
+                },
+              }}
+            >
+              <Button variant='outline-destructive'>Delete with Promise</Button>
             </ModalDelete>
           </div>
         </div>
