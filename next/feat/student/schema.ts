@@ -52,6 +52,15 @@ export const updateStudentSchema = yup.object().shape({
       })
     )
     .default([{ path: '(1)-export.pdf', url: '/some-path' }]),
+  video: yup
+    .array()
+    .of(
+      yup.object({
+        url: yup.string().default<string>(''),
+        path: yup.string().default<string>(''),
+      })
+    )
+    .default([{ path: '(1)-video.mp4', url: '/some-path' }]),
   stackId: yup.string().optional().default('1'),
   kindId: yup.string().optional().default(''),
   typeId: yup.string().optional().default(''),

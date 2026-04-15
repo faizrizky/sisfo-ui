@@ -18,9 +18,9 @@ export const FieldContent: React.FC<FieldContentProps> = ({
 }) => {
   if (isViewMode) {
     return (
-      <p id={name} className={cn('wrap-anywhere', className)}>
+      <div id={name} className={cn('wrap-anywhere', className)}>
         {(value ?? '') || FORM_CONSTANTS.EMPTY_VALUE_DISPLAY}
-      </p>
+      </div>
     )
   }
 

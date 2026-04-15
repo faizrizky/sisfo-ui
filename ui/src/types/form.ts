@@ -28,7 +28,7 @@ export interface BaseFieldConfig {
 }
 
 export type TextFieldConfig = BaseFieldConfig & {
-  type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'hidden' | 'file'
+  type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'hidden' | 'video' | 'file'
   placeholder?: string
   autoComplete?: string
   inputProps?: Omit<React.ComponentProps<'input'>, 'type' | 'name'>
@@ -42,6 +42,17 @@ export type FileFieldConfig = BaseFieldConfig & {
   headline?: string
   placeholder?: string
   inputProps?: Omit<React.ComponentPropsWithoutRef<'input'>, 'type' | 'name'>
+  buttonProps?: Omit<ButtonProps, 'type'>
+}
+
+export type VideoFieldConfig = BaseFieldConfig & {
+  type: 'video'
+  maxFilesSizeInMB?: number
+  onUploadFile?: (config: FieldFileOption[]) => Promise<FieldFileOption[]> | FieldFileOption[]
+  onRemoveFile?: (config: FieldFileOption) => void
+  headline?: string
+  placeholder?: string
+  inputProps?: Omit<React.ComponentPropsWithoutRef<'input'>, 'type' | 'name' | 'accept'>
   buttonProps?: Omit<ButtonProps, 'type'>
 }
 
@@ -100,6 +111,7 @@ export type FieldConfig =
   | TextFieldConfig
   | TextareaFieldConfig
   | FileFieldConfig
+  | VideoFieldConfig
   | SelectFieldConfig
   | ComboboxFieldConfig
   | CheckboxFieldConfig

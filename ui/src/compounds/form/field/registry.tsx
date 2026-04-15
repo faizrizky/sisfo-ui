@@ -1,4 +1,5 @@
 import type { FieldType } from '~/types/form'
+import { VideoField } from '~/compounds/form/field/video-field'
 import { TextareaField } from '~/compounds/form/field/textarea-field'
 import { TextField } from '~/compounds/form/field/text-field'
 import { SelectField } from '~/compounds/form/field/select-field'
@@ -27,6 +28,7 @@ const FIELD_REGISTRY: Record<FieldType, React.ComponentType<any>> = {
   checkbox: CheckboxField,
   radio: RadioField,
   calendar: DateSingleField,
+  video: VideoField,
 }
 
 export const getFieldComponent = (type: FieldType): React.ComponentType<any> => {
