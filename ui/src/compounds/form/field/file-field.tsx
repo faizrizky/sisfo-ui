@@ -34,10 +34,10 @@ export const FileField: React.FC<FileFieldProps> = ({
 }) => {
   const files = (field.state.value ?? []) as FieldFileOption[]
   const inputRef = useRef<HTMLInputElement | null>(null)
-  const accept = (inputProps?.accept ?? '.pdf, application/pdf')
+  const accept = (inputProps?.accept ?? '.pdf')
     .split(',')
     .map((acc) => acc.trim())
-    .filter((acc) => acc.startsWith('.') || !acc.startsWith('application'))
+    .filter((acc) => acc.startsWith('.'))
     .join(', ')
 
   return (
