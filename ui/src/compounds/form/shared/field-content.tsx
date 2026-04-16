@@ -18,7 +18,7 @@ export const FieldContent: React.FC<FieldContentProps> = ({
 }) => {
   if (isViewMode) {
     return (
-      <p id={name} className={cn('wrap-anywhere', className)}>
+      <p id={name} className={cn('wrap-anywhere whitespace-pre-line', className)}>
         {(value ?? '') || FORM_CONSTANTS.EMPTY_VALUE_DISPLAY}
       </p>
     )
