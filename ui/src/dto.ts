@@ -355,6 +355,8 @@ interface BaseProfile {
   hasCourseHistories: boolean
   hasCourseSurvey: boolean
   age: number
+  langCourseIntention: LangCourseIntention | null
+  courseIntention: CourseIntention | null
 }
 
 type ProfileDIKLN = BaseProfile & {

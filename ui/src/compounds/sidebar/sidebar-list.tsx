@@ -74,7 +74,7 @@ function SidebarList({ items, buttonClasses }: SidebarListProps) {
         return
       }
 
-      buttonRef.current?.scrollIntoView()
+      buttonRef.current?.scrollIntoView({ block: 'nearest' })
     }, [])
 
     if (hasChild) {
