@@ -277,7 +277,7 @@ interface Spouse {
   placeOfBirth: string
   citizenship: string
   nationality: string
-  religion: keyof typeof Religion
+  religion: Religion
   educationalBackground: string
 }
 
@@ -335,7 +335,7 @@ interface BaseProfile {
   dateOfBirth: string
   placeOfBirth: string
   gender: keyof typeof Gender
-  religion: keyof typeof Religion
+  religion: Religion
   officeAddress: Address
   homeAddress: Address
   room: Room
