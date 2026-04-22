@@ -101,6 +101,10 @@ export default function Page() {
                 label: 'Number',
                 placeholder: 'Number',
                 required: true,
+                withCopyText: true,
+                inlineButtonProps: {
+                  children: 'Inline Button',
+                },
               },
               {
                 type: 'text',
