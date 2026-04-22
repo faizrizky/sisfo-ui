@@ -32,6 +32,8 @@ export type TextFieldConfig = BaseFieldConfig & {
   placeholder?: string
   autoComplete?: string
   inputProps?: Omit<React.ComponentProps<'input'>, 'type' | 'name'>
+  inlineButtonProps?: ButtonProps
+  withCopyText?: boolean
 }
 
 export type FileFieldConfig = BaseFieldConfig & {
@@ -96,13 +98,8 @@ export type DateFieldConfig = BaseFieldConfig & {
   datePickerProps?: Omit<Partial<DatePickerProps<'single'>>, 'required' | 'mode'>
 }
 
-export interface ActionBtnTrigger {
-  withCopyText?: boolean
-  btn?: ButtonProps
-}
-
 export type FieldConfig =
-  | (TextFieldConfig & ActionBtnTrigger)
+  | TextFieldConfig
   | TextareaFieldConfig
   | FileFieldConfig
   | SelectFieldConfig
