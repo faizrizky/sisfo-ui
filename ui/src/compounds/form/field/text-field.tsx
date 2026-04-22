@@ -31,14 +31,15 @@ export const TextField: React.FC<TextFieldProps> = ({
   const value = (field.state.value ?? '') as string
   const isTypePassword = type === 'password'
   const inputType = isTypePassword && showPassword ? 'text' : type
+  const showCopyText = withCopyText && !!value
 
   const handleCopy = () => {
     setIsCopied(true)
+
     navigator.clipboard.writeText(value)
     toast.success('Teks berhasil disalin!')
-    setTimeout(() => {
-      setIsCopied(false)
-    }, 1500)
+
+    setTimeout(() => setIsCopied(false), 1500)
   }
 
   return (
@@ -59,15 +60,15 @@ export const TextField: React.FC<TextFieldProps> = ({
             }}
             aria-invalid={isInvalid}
             className={cn(
-              '[anchor-name:--icon-anchor]',
-              isTypePassword && 'pr-9',
+              'supports-[position-anchor:_--icon-anchor]:[anchor-name:--icon-anchor]',
+              (isTypePassword || showCopyText) && 'pr-9',
               inputProps?.className
             )}
           />
-          {!isTypePassword && withCopyText && (
+          {!isTypePassword && showCopyText && (
             <Button
               type='button'
-              className='absolute top-[anchor(top)] right-[anchor(right)] text-inherit [position-anchor:--icon-anchor]'
+              className='text-inherit supports-[not(position-anchor:_--icon-anchor)]:-ml-12.5 supports-[position-anchor:_--icon-anchor]:absolute supports-[position-anchor:_--icon-anchor]:top-[anchor(top)] supports-[position-anchor:_--icon-anchor]:right-[anchor(right)] supports-[position-anchor:_--icon-anchor]:[position-anchor:--icon-anchor]'
               size='icon'
               variant='link'
               onClick={handleCopy}
@@ -79,7 +80,7 @@ export const TextField: React.FC<TextFieldProps> = ({
           {isTypePassword && (
             <Button
               type='button'
-              className='top-[anchor(top) absolute right-[anchor(right)] text-inherit [position-anchor:--icon-anchor]'
+              className='supports-[position-anchor:_--icon-anchor]:top-[anchor(top) absolute right-0 text-inherit supports-[position-anchor:_--icon-anchor]:right-[anchor(right)] supports-[position-anchor:_--icon-anchor]:[position-anchor:--icon-anchor]'
               variant='link'
               onClick={() => setShowPassword((prev) => !prev)}
             >
