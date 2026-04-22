@@ -44,12 +44,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   return (
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>
       <FieldContent isViewMode={isViewMode} value={value} name={field.name}>
-        <div
-          className={cn(
-            'relative flex items-center',
-            inlineButtonProps && 'grid-cols-[3fr_1fr] gap-2.5'
-          )}
-        >
+        <div className='relative flex items-center gap-2.5'>
           <Input
             {...inputProps}
             type={inputType}
@@ -72,7 +67,7 @@ export const TextField: React.FC<TextFieldProps> = ({
           {!isTypePassword && withCopyText && (
             <Button
               type='button'
-              className='top-[anchor(top) absolute right-[anchor(right)] text-inherit [position-anchor:--icon-anchor]'
+              className='absolute top-[anchor(top)] right-[anchor(right)] text-inherit [position-anchor:--icon-anchor]'
               size='icon'
               variant='link'
               onClick={handleCopy}
