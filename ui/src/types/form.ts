@@ -96,8 +96,12 @@ export type DateFieldConfig = BaseFieldConfig & {
   datePickerProps?: Omit<Partial<DatePickerProps<'single'>>, 'required' | 'mode'>
 }
 
+export interface ActionBtnTrigger {
+  btn?: ButtonProps
+}
+
 export type FieldConfig =
-  | TextFieldConfig
+  | (TextFieldConfig & ActionBtnTrigger)
   | TextareaFieldConfig
   | FileFieldConfig
   | SelectFieldConfig
