@@ -31,7 +31,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   const value = (field.state.value ?? '') as string
   const isTypePassword = type === 'password'
   const inputType = isTypePassword && showPassword ? 'text' : type
-  const showCopyText = withCopyText && !!value
+  const showCopyText = ['number', 'text'].includes(type) && withCopyText && !!value
 
   const handleCopy = () => {
     setIsCopied(true)
@@ -65,7 +65,7 @@ export const TextField: React.FC<TextFieldProps> = ({
               inputProps?.className
             )}
           />
-          {!isTypePassword && showCopyText && (
+          {showCopyText && (
             <Button
               type='button'
               className='text-inherit supports-[not(position-anchor:_--icon-anchor)]:-ml-12.5 supports-[position-anchor:_--icon-anchor]:absolute supports-[position-anchor:_--icon-anchor]:top-[anchor(top)] supports-[position-anchor:_--icon-anchor]:right-[anchor(right)] supports-[position-anchor:_--icon-anchor]:[position-anchor:--icon-anchor]'
