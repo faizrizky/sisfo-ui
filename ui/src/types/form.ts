@@ -97,6 +97,7 @@ export type DateFieldConfig = BaseFieldConfig & {
 }
 
 export interface ActionBtnTrigger {
+  withCopyText?: boolean
   btn?: ButtonProps
 }
 
