@@ -1,4 +1,5 @@
 import type { DatePickerBaseProps, DatePickerProps } from '~/types/calendar'
+import type { TooltipContent } from '~/components/tooltip'
 import type { CommandInput, CommandItem } from '~/components/command'
 import type { ButtonProps } from '~/components/button'
 import type { OnSelectHandler } from 'react-day-picker'
@@ -34,6 +35,7 @@ export type TextFieldConfig = BaseFieldConfig & {
   inputProps?: Omit<React.ComponentProps<'input'>, 'type' | 'name'>
   inlineButtonProps?: ButtonProps
   withCopyText?: boolean
+  tooltip?: string | React.ComponentProps<typeof TooltipContent>
 }
 
 export type FileFieldConfig = BaseFieldConfig & {
