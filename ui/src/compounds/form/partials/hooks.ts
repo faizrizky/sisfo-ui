@@ -57,8 +57,8 @@ export const useFormFileHandle = (props: FileFieldProps) => {
     onRemoveFile,
     field,
     isViewMode,
-    maxFilesSizeInMB = 15,
-    maxFiles = 1,
+    maxFilesSizeInMB = 10,
+    maxFiles = 20,
     inputProps,
     headline = '',
     placeholder = '',
@@ -66,7 +66,7 @@ export const useFormFileHandle = (props: FileFieldProps) => {
     ...rest
   } = props
   const files = (field.state.value ?? []) as FieldFileOption[]
-  const maxLength = !inputProps?.multiple ? 1 : Math.max(2, maxFiles)
+  const maxLength = !inputProps?.multiple ? 1 : Math.max(-1, maxFiles)
   const accept = inputProps?.accept ?? '.pdf, application/pdf'
   const filesRef = useRef(files)
 

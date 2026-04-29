@@ -15,7 +15,7 @@ export const FieldPreview: React.FC<{ hide?: boolean; files: FieldFileOption[] }
     <div
       className='grid auto-cols-(--auto-column) grid-flow-col grid-rows-1 gap-4 overflow-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
       style={
-        { '--auto-column': files.length === 1 ? '100%' : `min(90%,374px)` } as React.CSSProperties
+        { '--auto-column': files.length > 1 ? `min(90%,374px)` : '100%' } as React.CSSProperties
       }
     >
       {hide

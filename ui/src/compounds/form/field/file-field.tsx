@@ -54,7 +54,7 @@ export const FileField: React.FC<FileFieldProps> = (props) => {
             <p>{headline || 'Pilih Dokumen atau Tarik dan Simpan Disini'}</p>
             <p className='text-sm opacity-40'>
               {placeholder ||
-                `Maksimal ${maxLength} file secara bersamaan dengan ukuran hingga ${maxFilesSizeInMB} MB${accept ? ' dan format ' + accept : ''}`}
+                `Maksimal ${maxLength} file${maxLength > 1 ? ' secara bersamaan' : ''} dan ukuran hingga ${maxFilesSizeInMB} MB${accept ? ' dengan format ' + accept : ''}`}
             </p>
             <Button
               {...buttonProps}
