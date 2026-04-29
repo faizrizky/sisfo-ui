@@ -1,14 +1,14 @@
 'use client'
 
-import type { BaseFieldComponentProps, FieldFileOption, FileFieldConfig } from '~/types/form'
-import { useRef } from 'react'
+import type { BaseFieldComponentProps, FileFieldConfig } from '~/types/form'
 import { default as Link } from 'next/link'
-import { toast } from 'sonner'
 import { Loader, X } from 'lucide-react'
-import { cn, createResponseError } from '~/lib/utils'
+import { cn } from '~/lib/utils'
 import { FieldWrapper } from '~/compounds/form/shared/field-wrapper'
+import { FieldPreview } from '~/compounds/form/shared/field-preview'
 import { FieldFeedback } from '~/compounds/form/shared/field-feedback'
 import { FieldContent } from '~/compounds/form/shared/field-content'
+import { useFormFileHandle } from '~/compounds/form/partials/hooks'
 import { Input } from '~/components/input'
 import { Icon } from '~/components/icon'
 import { Button } from '~/components/button'
@@ -17,43 +17,34 @@ import { Alert, AlertTitle } from '~/components/alert'
 export type FileFieldProps = BaseFieldComponentProps &
   Omit<FileFieldConfig, 'name' | 'label' | 'description' | 'hide' | 'listeners'>
 
-export const FileField: React.FC<FileFieldProps> = ({
-  field,
-  label,
-  description,
-  isInvalid,
-  isViewMode,
-  required,
-  onUploadFile,
-  onRemoveFile,
-  maxFilesSizeInMB = 10,
-  inputProps,
-  headline = '',
-  placeholder = '',
-  buttonProps,
-}) => {
-  const files = (field.state.value ?? []) as FieldFileOption[]
-  const inputRef = useRef<HTMLInputElement | null>(null)
-  const accept = (inputProps?.accept ?? '.pdf, application/pdf')
-    .split(',')
-    .map((acc) => acc.trim())
-    .filter((acc) => acc.startsWith('.') || !acc.startsWith('application'))
-    .join(', ')
+export const FileField: React.FC<FileFieldProps> = (props) => {
+  // You won't pollute component with scary function logic
+  const {
+    accept,
+    maxLength,
+    files,
+    field,
+    label,
+    description,
+    isInvalid,
+    isViewMode,
+    required,
+    maxFilesSizeInMB,
+    inputProps,
+    headline,
+    placeholder,
+    buttonProps,
+    withFilesPreview,
+    isUploading,
+    handleChange,
+    handleRemove,
+  } = useFormFileHandle(props)
 
   return (
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>
       <FieldContent
         isViewMode={isViewMode}
-        value={files.map((file, index) => (
-          <Link
-            key={index}
-            href={file.url}
-            target='_blank'
-            className='text-primary w-fit underline hover:opacity-60'
-          >
-            {file.path}
-          </Link>
-        ))}
+        value={<FieldPreview hide={!withFilesPreview} files={files} />}
         name={field.name}
         className='flex flex-col'
       >
@@ -62,23 +53,18 @@ export const FileField: React.FC<FileFieldProps> = ({
             <Icon type='Ikon Upload' size={24} className='mx-auto mb-4' />
             <p>{headline || 'Pilih Dokumen atau Tarik dan Simpan Disini'}</p>
             <p className='text-sm opacity-40'>
-              {placeholder || `Maks ${maxFilesSizeInMB}MB dengan format ${accept}`}
+              {placeholder ||
+                `Maksimal ${maxLength} file secara bersamaan dengan ukuran hingga ${maxFilesSizeInMB} MB${accept ? ' dan format ' + accept : ''}`}
             </p>
             <Button
+              {...buttonProps}
               variant={buttonProps?.variant ?? 'outline'}
-              type='button'
               className={cn(
                 'border-muted-foreground/50 mt-4 font-normal shadow',
                 buttonProps?.className
               )}
-              {...buttonProps}
-              onClick={(e) => {
-                buttonProps?.onClick?.(e)
-
-                if (!e.defaultPrevented) {
-                  inputRef.current?.click()
-                }
-              }}
+              type='button'
+              tabIndex={-1}
             >
               {buttonProps?.children ?? 'Unggah'}
             </Button>
@@ -86,7 +72,8 @@ export const FileField: React.FC<FileFieldProps> = ({
           <Input
             {...inputProps}
             type='file'
-            accept={inputProps?.accept ?? '.pdf, application/pdf'}
+            multiple={inputProps?.multiple ?? (maxLength === 1 ? false : void 0)}
+            accept={accept}
             className={cn(
               'border-muted-foreground/50 absolute top-0 left-0 h-full cursor-pointer border-dashed text-transparent file:hidden focus-visible:border-solid',
               inputProps?.className
@@ -94,73 +81,24 @@ export const FileField: React.FC<FileFieldProps> = ({
             id={field.name}
             name={field.name}
             aria-invalid={isInvalid}
-            onChange={async (e) => {
-              if (e.target.files) {
-                try {
-                  const uploadedFiles: typeof files = []
-                  const invalidFiles: string[] = []
-
-                  for (const file of e.target.files) {
-                    if (file.size > maxFilesSizeInMB * 1_000_000) {
-                      invalidFiles.push(file.name)
-                    } else {
-                      uploadedFiles.push({ file, url: '', path: file.name })
-                    }
-                  }
-
-                  if (invalidFiles.length) {
-                    e.target.value = ''
-
-                    if (!uploadedFiles.length) {
-                      toast.error(`Ukuran file melebihi batas limit: ${maxFilesSizeInMB}MB`)
-                    } else {
-                      toast.warning(
-                        `${invalidFiles.length} file tidak dimasukkan kedalam antrian karena melebihi batas limit: ${maxFilesSizeInMB}MB`
-                      )
-                    }
-                  }
-
-                  // Include previous value
-                  field.handleChange((prev: typeof files) => [...prev, ...uploadedFiles])
-
-                  // This time path should be fixed string
-                  const updatedFiles = [...files, ...uploadedFiles]
-                  const getFilePath = await Promise.resolve(onUploadFile?.(updatedFiles))
-
-                  field.handleChange(getFilePath ?? updatedFiles)
-                } catch (error) {
-                  console.warn('"onUploadFile" throw:', error)
-
-                  field.handleChange(files)
-                  toast.error(createResponseError(error).error?.message)
-                }
-
-                e.target.value = ''
-              }
-            }}
+            onChange={handleChange}
           />
         </div>
-        {files.map(({ url, path }, index) => (
-          <Alert key={index} className={cn('bg-muted', !url && 'animate-pulse')}>
+        {files.map(({ id, type, url, name }) => (
+          <Alert key={id} className={cn('bg-muted', !url && 'animate-pulse')}>
             <AlertTitle className='relative overflow-visible'>
               <Link href={url} target='_blank'>
-                {path}
+                {name}
               </Link>
               <button
                 type='button'
                 className='absolute top-0 right-0'
-                onClick={() => {
-                  onRemoveFile?.({ url, path })
-
-                  field.handleChange((prev: typeof files) =>
-                    prev.filter((previous) => previous.path !== path)
-                  )
-                }}
+                onClick={() => handleRemove({ id, type, url, name })}
               >
-                {url ? (
-                  <X className='text-muted-foreground' size={20} />
-                ) : (
+                {isUploading(id) ? (
                   <Loader className='animate-spin opacity-40' size={20} />
+                ) : (
+                  <X className='text-muted-foreground' size={20} />
                 )}
               </button>
             </AlertTitle>

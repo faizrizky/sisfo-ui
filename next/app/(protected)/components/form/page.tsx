@@ -262,14 +262,36 @@ export default function Page() {
                 onUploadFile: async (config) => {
                   await new Promise((res) => setTimeout(res, 3000))
 
-                  return config.map(({ path, url }, index) => ({
+                  return config.map(({ url, ...rest }, index) => ({
                     // url: "http://minio-api"
                     // path: "temp/5fs392983e"
+                    ...rest,
                     url: url || `http://minio-api-badiklat/some-path-${index + 1}`,
-                    path,
                   }))
                 },
                 inputProps: {
+                  accept: '',
+                  multiple: false,
+                },
+              },
+              {
+                type: 'files',
+                name: 'media',
+                label: 'Media',
+                required: true,
+                withFilesPreview: true,
+                onUploadFile: async (config) => {
+                  await new Promise((res) => setTimeout(res, 3000))
+
+                  return config.map(({ url, ...rest }, index) => ({
+                    // url: "http://minio-api"
+                    // path: "temp/5fs392983e"
+                    ...rest,
+                    url: url || `http://minio-api-badiklat/some-path-${index + 1}`,
+                  }))
+                },
+                inputProps: {
+                  accept: 'video/*,image/*',
                   multiple: true,
                 },
               },
