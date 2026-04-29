@@ -47,11 +47,27 @@ export const updateStudentSchema = yup.object().shape({
     .array()
     .of(
       yup.object({
+        id: yup.string().default<string>(''),
         url: yup.string().default<string>(''),
-        path: yup.string().default<string>(''),
+        name: yup.string().default<string>(''),
       })
     )
-    .default([{ path: '(1)-export.pdf', url: '/some-path' }]),
+    .default([{ id: '#', name: 'example-pdf', url: '/example-pdf.pdf' }]),
+  media: yup
+    .array()
+    .of(
+      yup.object({
+        id: yup.string().default<string>(''),
+        url: yup.string().default<string>(''),
+        name: yup.string().default<string>(''),
+      })
+    )
+    .default([
+      { id: '4', name: 'example-pdf', url: '/example-pdf.pdf' },
+      { id: '3', name: 'example-image', url: '/example-image.png' },
+      { id: '1', name: 'example-video', url: '/example-video.mov' },
+      { id: '2', name: 'another-video', url: '/example-video.mov' },
+    ]),
   stackId: yup.string().optional().default('1'),
   kindId: yup.string().optional().default(''),
   typeId: yup.string().optional().default(''),
