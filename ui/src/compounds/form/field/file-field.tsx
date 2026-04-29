@@ -86,7 +86,10 @@ export const FileField: React.FC<FileFieldProps> = (props) => {
         </div>
         {files.map(({ id, type, url, name }) => (
           <Alert key={id} className={cn('bg-muted', !url && 'animate-pulse')}>
-            <AlertTitle className='relative overflow-visible'>
+            <AlertTitle
+              className='relative line-clamp-none overflow-hidden pr-9 text-ellipsis whitespace-nowrap'
+              dir='rtl'
+            >
               <Link href={url} target='_blank'>
                 {name}
               </Link>
