@@ -1,4 +1,5 @@
 import type { ResponseBase } from '~/types/global'
+import type { FileTypeResult } from 'file-type'
 import type { ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 import { clsx } from 'clsx'
@@ -217,6 +218,47 @@ function downloadExport(blobOrUrl: Blob | string, fileName = 'Filename.pdf') {
   URL.revokeObjectURL(href)
 }
 
+function isMimeAccepted(file: FileTypeResult, accept = '') {
+  const acceptArray = accept.split(',').map((acc) => acc.trim())
+
+  // Any files can included
+  if (!accept || !acceptArray.length) {
+    return true
+  }
+
+  return acceptArray.some((accepted) => {
+    const acc = accepted.toLowerCase()
+
+    if (acc.endsWith('/*')) {
+      // "image/*" → check only the type part "image"
+      const [baseType] = acc.split('/')
+      return file.mime.startsWith(`${baseType}/`)
+    }
+
+    // exact MIME match e.g. "application/pdf"
+    if (acc.includes('/')) {
+      return file.mime.toLowerCase() === acc
+    }
+
+    // extension fallback e.g. ".pdf"
+    return file.ext.toLowerCase().endsWith(acc)
+  })
+}
+
+async function getMediaType(url: string) {
+  try {
+    const response = await fetch(url, { method: 'HEAD' })
+    const contentType = response.headers.get('Content-Type')
+
+    if (!contentType) return 'error'
+
+    return contentType
+  } catch (error) {
+    console.error('Error fetching URL:', error)
+    return 'error'
+  }
+}
+
 export {
   cn,
   omit,
@@ -224,7 +266,9 @@ export {
   without,
   qstring,
   joinPaths,
+  getMediaType,
   reversedEnum,
   createResponseSuccess,
   createResponseError,
+  isMimeAccepted,
 }
