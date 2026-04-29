@@ -4,6 +4,7 @@ import { cn } from '~/lib/utils'
 import { FieldWrapper } from '~/compounds/form/shared/field-wrapper'
 import { FieldFeedback } from '~/compounds/form/shared/field-feedback'
 import { FieldContent } from '~/compounds/form/shared/field-content'
+import { toast } from '~/components/sonner'
 import { Input } from '~/components/input'
 import { Icon } from '~/components/icon'
 import { Button } from '~/components/button'
@@ -22,16 +23,29 @@ export const TextField: React.FC<TextFieldProps> = ({
   autoComplete = 'new-password',
   inputProps,
   type = 'text',
+  inlineButtonProps,
+  withCopyText = false,
 }) => {
+  const [isCopied, setIsCopied] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const value = (field.state.value ?? '') as string
   const isTypePassword = type === 'password'
   const inputType = isTypePassword && showPassword ? 'text' : type
+  const showCopyText = ['number', 'text'].includes(type) && withCopyText && !!value
+
+  const handleCopy = () => {
+    setIsCopied(true)
+
+    navigator.clipboard.writeText(value)
+    toast.success('Teks berhasil disalin!')
+
+    setTimeout(() => setIsCopied(false), 1500)
+  }
 
   return (
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>
       <FieldContent isViewMode={isViewMode} value={value} name={field.name}>
-        <div className='relative flex items-center'>
+        <div className='relative flex items-center gap-2.5'>
           <Input
             {...inputProps}
             type={inputType}
@@ -45,17 +59,36 @@ export const TextField: React.FC<TextFieldProps> = ({
               inputProps?.onChange?.(e)
             }}
             aria-invalid={isInvalid}
-            className={cn(isTypePassword && 'pr-9', inputProps?.className)}
+            className={cn(
+              'supports-[position-anchor:_--icon-anchor]:[anchor-name:--icon-anchor]',
+              (isTypePassword || showCopyText) && 'pr-9',
+              inputProps?.className
+            )}
           />
+          {showCopyText && (
+            <Button
+              type='button'
+              className='text-inherit supports-[not(position-anchor:_--icon-anchor)]:-ml-12.5 supports-[position-anchor:_--icon-anchor]:absolute supports-[position-anchor:_--icon-anchor]:top-[anchor(top)] supports-[position-anchor:_--icon-anchor]:right-[anchor(right)] supports-[position-anchor:_--icon-anchor]:[position-anchor:--icon-anchor]'
+              size='icon'
+              variant='link'
+              onClick={handleCopy}
+              disabled={isCopied}
+            >
+              <Icon type={isCopied ? 'Ikon Verif' : 'Ikon Draft'} />
+            </Button>
+          )}
           {isTypePassword && (
             <Button
               type='button'
-              className='absolute right-1 size-8 text-inherit'
+              className='supports-[position-anchor:_--icon-anchor]:top-[anchor(top) absolute right-0 text-inherit supports-[position-anchor:_--icon-anchor]:right-[anchor(right)] supports-[position-anchor:_--icon-anchor]:[position-anchor:--icon-anchor]'
               variant='link'
               onClick={() => setShowPassword((prev) => !prev)}
             >
               <Icon type={showPassword ? 'Ikon Hide' : 'Ikon Detail'} />
             </Button>
+          )}
+          {inlineButtonProps && (
+            <Button {...inlineButtonProps} children={inlineButtonProps?.children ?? 'Button'} />
           )}
         </div>
         <FieldFeedback isInvalid={isInvalid} errors={field.state.meta.errors}>

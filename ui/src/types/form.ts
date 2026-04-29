@@ -33,6 +33,8 @@ export type TextFieldConfig = BaseFieldConfig & {
   placeholder?: string
   autoComplete?: string
   inputProps?: Omit<React.ComponentProps<'input'>, 'type' | 'name'>
+  inlineButtonProps?: ButtonProps
+  withCopyText?: boolean
 }
 
 export type FileFieldConfig = BaseFieldConfig & {

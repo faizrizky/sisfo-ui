@@ -67,7 +67,7 @@ export const FormTable: React.FC<FormTableProps> = ({
                       {fieldConfig.label}
                     </TableHead>
                   ))}
-                  {isEditMode && (
+                  {isEditMode && !removeActionProps?.disabled && (
                     <TableHead className={TABLE_STYLES.ACTION_COLUMN}>Action</TableHead>
                   )}
                 </TableRow>
@@ -114,7 +114,7 @@ export const FormTable: React.FC<FormTableProps> = ({
                           </form.Field>
                         </TableCell>
                       ))}
-                      {isEditMode && (
+                      {isEditMode && !removeActionProps?.disabled && (
                         <TableCell className='pt-2.5 align-top'>
                           <Button
                             {...removeActionProps}
@@ -153,7 +153,7 @@ export const FormTable: React.FC<FormTableProps> = ({
                   }
                 }}
               >
-                <Plus /> {FORM_CONSTANTS.ADD_BUTTON_TEXT}
+                <Plus /> {addButtonProps?.children ?? FORM_CONSTANTS.ADD_BUTTON_TEXT}
               </Button>
             )}
           </>
