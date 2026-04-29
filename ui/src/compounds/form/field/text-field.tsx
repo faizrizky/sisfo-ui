@@ -1,9 +1,12 @@
+'use client'
+
 import type { BaseFieldComponentProps, TextFieldConfig } from '~/types/form'
 import { useState } from 'react'
 import { cn } from '~/lib/utils'
 import { FieldWrapper } from '~/compounds/form/shared/field-wrapper'
 import { FieldFeedback } from '~/compounds/form/shared/field-feedback'
 import { FieldContent } from '~/compounds/form/shared/field-content'
+import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/tooltip'
 import { toast } from '~/components/sonner'
 import { Input } from '~/components/input'
 import { Icon } from '~/components/icon'
@@ -25,6 +28,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   type = 'text',
   inlineButtonProps,
   withCopyText = false,
+  tooltip,
 }) => {
   const [isCopied, setIsCopied] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
@@ -32,6 +36,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   const isTypePassword = type === 'password'
   const inputType = isTypePassword && showPassword ? 'text' : type
   const showCopyText = ['number', 'text'].includes(type) && withCopyText && !!value
+  const tooltipContentProps = tooltip && typeof tooltip === 'object' ? tooltip : undefined
 
   const handleCopy = () => {
     setIsCopied(true)
@@ -61,21 +66,32 @@ export const TextField: React.FC<TextFieldProps> = ({
             aria-invalid={isInvalid}
             className={cn(
               'supports-[position-anchor:_--icon-anchor]:[anchor-name:--icon-anchor]',
-              (isTypePassword || showCopyText) && 'pr-9',
+              (isTypePassword || showCopyText) && 'pr-14',
               inputProps?.className
             )}
           />
           {showCopyText && (
-            <Button
-              type='button'
-              className='text-inherit supports-[not(position-anchor:_--icon-anchor)]:-ml-12.5 supports-[position-anchor:_--icon-anchor]:absolute supports-[position-anchor:_--icon-anchor]:top-[anchor(top)] supports-[position-anchor:_--icon-anchor]:right-[anchor(right)] supports-[position-anchor:_--icon-anchor]:[position-anchor:--icon-anchor]'
-              size='icon'
-              variant='link'
-              onClick={handleCopy}
-              disabled={isCopied}
-            >
-              <Icon type={isCopied ? 'Ikon Verif' : 'Ikon Draft'} />
-            </Button>
+            <div className='flex h-full items-center justify-center gap-2 px-2 supports-[not(position-anchor:_--icon-anchor)]:-ml-12.5 supports-[position-anchor:_--icon-anchor]:absolute supports-[position-anchor:_--icon-anchor]:top-[anchor(top)] supports-[position-anchor:_--icon-anchor]:right-[anchor(right)] supports-[position-anchor:_--icon-anchor]:[position-anchor:--icon-anchor]'>
+              <Button
+                type='button'
+                className='p-0! text-inherit'
+                onClick={handleCopy}
+                variant={'link'}
+                disabled={isCopied}
+              >
+                <Icon type={isCopied ? 'Ikon Verif' : 'Ikon Draft'} />
+              </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Icon type={'Ikon Informasi'} />
+                </TooltipTrigger>
+                {tooltipContentProps?.children && (
+                  <TooltipContent {...tooltipContentProps}>
+                    {typeof tooltip === 'string' ? tooltip : tooltipContentProps?.children}
+                  </TooltipContent>
+                )}
+              </Tooltip>
+            </div>
           )}
           {isTypePassword && (
             <Button
