@@ -29,11 +29,10 @@
     "verbatimModuleSyntax": false,
 
     /* Aliases path */
-    "baseUrl": ".",
     "paths": {
       "~/*": ["./src/*"]
     }
   },
-  "include": ["src", "tsup.config.ts"],
+  "include": ["src", "tsup.config.ts", "reset.d.ts"],
   "exclude": ["node_modules", "dist"]
 }
