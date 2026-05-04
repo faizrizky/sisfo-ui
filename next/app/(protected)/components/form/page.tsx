@@ -5,6 +5,7 @@ import type { FieldOption } from '@sisfo-remake/ui/types'
 import { useState } from 'react'
 import { useForm, useStore } from '@tanstack/react-form'
 import { FormField, Container, Modal } from '@sisfo-remake/ui/src'
+import { Badge } from '@sisfo-remake/ui'
 import { updateStudentSchema } from '@/feat/student/schema'
 import { default as dummy } from '@/dummy.json'
 
@@ -88,6 +89,12 @@ export default function Page() {
           {
             title: 'Informasi Detail',
             fields: [
+              {
+                type: 'text',
+                name: 'badge',
+                label: 'Badge',
+                previewRender: (value) => <Badge variant='attention-outline'>{value}</Badge>,
+              },
               {
                 type: 'text',
                 name: 'fullName',
