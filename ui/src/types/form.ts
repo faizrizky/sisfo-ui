@@ -37,6 +37,7 @@ export type TextFieldConfig = BaseFieldConfig & {
   inlineButtonProps?: ButtonProps
   withCopyText?: boolean
   tooltip?: string | React.ComponentProps<typeof TooltipContent>
+  previewRender?: (value: string) => React.ReactNode
 }
 
 export type FileFieldConfig = BaseFieldConfig & {
