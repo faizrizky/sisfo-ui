@@ -1,9 +1,10 @@
 import { yup } from '@/lib/utils'
 
 export const updateStudentSchema = yup.object().shape({
+  badge: yup.string().default<string>('Aktif').required('Badge is required'),
   fullName: yup.string().default<string>('').required('Fullname is required'),
   number: yup.number().default<number>(0).required('Number is required'),
-  email: yup.string().default<string>('').required('Fullname is required'),
+  email: yup.string().default<string>('').required('Email is required'),
   password: yup.string().default<string>('').required('Password is required'),
   gender: yup.string().default<string>('').required('Gender is required'),
   music: yup.string().default<string>('').required('Music is required'),

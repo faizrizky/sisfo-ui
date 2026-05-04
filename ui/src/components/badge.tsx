@@ -33,6 +33,7 @@ const badgeVariants = cva(
         destructive: 'bg-rose-700 border-rose-800 text-white',
         // -- attention --
         'attention-light': 'bg-amber-500 border-amber-600 text-white',
+        'attention-outline': 'text-orange-500 border-orange-500 bg-orange-50',
         attention: 'bg-orange-500 border-orange-600 text-white',
       },
     },
