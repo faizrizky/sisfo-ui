@@ -24,6 +24,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   required,
   placeholder,
   autoComplete = 'new-password',
+  previewRender,
   inputProps,
   type = 'text',
   inlineButtonProps,
@@ -49,7 +50,11 @@ export const TextField: React.FC<TextFieldProps> = ({
 
   return (
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>
-      <FieldContent isViewMode={isViewMode} value={value} name={field.name}>
+      <FieldContent
+        isViewMode={isViewMode}
+        value={previewRender?.(value) ?? value}
+        name={field.name}
+      >
         <div className='relative flex items-center gap-2.5'>
           <Input
             {...inputProps}
