@@ -21,9 +21,10 @@ export const useFormMode = <F>(props: Pick<FormFieldProps<F>, 'onSubmit' | 'form
 export const useFormFileVerify = (config: {
   files: FieldFileOption[]
   enable: boolean
+  mediaTypeFetchMethod?: 'GET' | 'HEAD'
   callback: (files: FieldFileOption[]) => void
 }) => {
-  const { files, enable, callback } = config
+  const { files, enable, mediaTypeFetchMethod, callback } = config
   const isBlob = (url: string) => url.startsWith('blob:')
 
   useFirstRender(() => {
@@ -35,7 +36,7 @@ export const useFormFileVerify = (config: {
             return file
           }
 
-          const mediaType = await getMediaType(file.url)
+          const mediaType = await getMediaType(file.url, mediaTypeFetchMethod)
           const notSupported = mediaType === 'error'
 
           return notSupported ? null : { ...file, type: mediaType }
@@ -63,6 +64,7 @@ export const useFormFileHandle = (props: FileFieldProps) => {
     headline = '',
     placeholder = '',
     withFilesPreview = false,
+    mediaTypeFetchMethod,
     ...rest
   } = props
   const files = (field.state.value ?? []) as FieldFileOption[]
@@ -74,6 +76,7 @@ export const useFormFileHandle = (props: FileFieldProps) => {
   const { isBlob } = useFormFileVerify({
     files,
     enable: withFilesPreview && isViewMode,
+    mediaTypeFetchMethod,
     callback: (verified) => field.handleChange(verified),
   })
 
