@@ -51,6 +51,7 @@ export type FileFieldConfig = BaseFieldConfig & {
   inputProps?: Omit<React.ComponentPropsWithoutRef<'input'>, 'type' | 'name'>
   buttonProps?: Omit<ButtonProps, 'type'>
   withFilesPreview?: boolean
+  mediaTypeFetchMethod?: 'GET' | 'HEAD'
 }
 
 export type TextareaFieldConfig = BaseFieldConfig & {
