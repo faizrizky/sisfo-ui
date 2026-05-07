@@ -41,6 +41,8 @@ export const FormTable: React.FC<FormTableProps> = ({
     [fields]
   )
 
+  const filteredFields = fields.filter((field) => !field.hide)
+
   return (
     <form.Field name={tableName} mode='array'>
       {(field) => {
@@ -59,16 +61,14 @@ export const FormTable: React.FC<FormTableProps> = ({
               <TableHeader>
                 <TableRow className='bg-secondary'>
                   <TableHead className={TABLE_STYLES.NUMBER_COLUMN}>No.</TableHead>
-                  {fields.map((fieldConfig) =>
-                    fieldConfig.hide ? null : (
-                      <TableHead
-                        key={fieldConfig.name}
-                        className={cn(TABLE_STYLES.CELL_MIN_WIDTH, 'pl-0')}
-                      >
-                        {fieldConfig.label}
-                      </TableHead>
-                    )
-                  )}
+                  {filteredFields.map((fieldConfig) => (
+                    <TableHead
+                      key={fieldConfig.name}
+                      className={cn(TABLE_STYLES.CELL_MIN_WIDTH, 'pl-0')}
+                    >
+                      {fieldConfig.label}
+                    </TableHead>
+                  ))}
                   {isEditMode && !removeActionProps?.hidden && (
                     <TableHead className={TABLE_STYLES.ACTION_COLUMN}>Action</TableHead>
                   )}
@@ -79,7 +79,7 @@ export const FormTable: React.FC<FormTableProps> = ({
                   <TableRow>
                     <TableCell
                       className='text-center'
-                      colSpan={fields.length + (isEditMode ? 2 : 1)}
+                      colSpan={filteredFields.length + (isEditMode ? 2 : 1)}
                     >
                       {FORM_CONSTANTS.EMPTY_STATE_TEXT}
                     </TableCell>
@@ -92,32 +92,30 @@ export const FormTable: React.FC<FormTableProps> = ({
                           {rowIndex + 1}
                         </div>
                       </TableCell>
-                      {fields.map((fieldConfig) =>
-                        fieldConfig.hide ? null : (
-                          <TableCell
-                            key={fieldConfig.name}
-                            className={cn(
-                              TABLE_STYLES.CELL_MIN_WIDTH,
-                              'not-first:pl-0',
-                              isEditMode && 'align-top'
-                            )}
+                      {filteredFields.map((fieldConfig) => (
+                        <TableCell
+                          key={fieldConfig.name}
+                          className={cn(
+                            TABLE_STYLES.CELL_MIN_WIDTH,
+                            'not-first:pl-0',
+                            isEditMode && 'align-top'
+                          )}
+                        >
+                          <form.Field
+                            key={rowIndex}
+                            name={`${field.name}[${rowIndex}].${fieldConfig.name}`}
+                            listeners={fieldConfig.listeners}
                           >
-                            <form.Field
-                              key={rowIndex}
-                              name={`${field.name}[${rowIndex}].${fieldConfig.name}`}
-                              listeners={fieldConfig.listeners}
-                            >
-                              {(subfield) => (
-                                <FormResolver
-                                  field={subfield}
-                                  config={fieldConfig}
-                                  isViewMode={isViewMode}
-                                />
-                              )}
-                            </form.Field>
-                          </TableCell>
-                        )
-                      )}
+                            {(subfield) => (
+                              <FormResolver
+                                field={subfield}
+                                config={fieldConfig}
+                                isViewMode={isViewMode}
+                              />
+                            )}
+                          </form.Field>
+                        </TableCell>
+                      ))}
                       {isEditMode && !removeActionProps?.hidden && (
                         <TableCell className='pt-2.5 align-top'>
                           <Button
