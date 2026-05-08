@@ -1,7 +1,7 @@
 import type { FieldFileOption, FormFieldProps } from '~/types/form'
 import type { FileFieldProps } from '~/compounds/form/field/file-field'
 import type { AnyFormApi } from '@tanstack/react-form'
-import { useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 import { fileTypeFromBlob } from 'file-type'
 import { createResponseError, getMediaType, isMimeAccepted } from '~/lib/utils'
 import { useFirstRender } from '~/hooks'
@@ -68,9 +68,8 @@ export const useFormFileHandle = (props: FileFieldProps) => {
   const files = (field.state.value ?? []) as FieldFileOption[]
   const maxLength = !inputProps?.multiple ? 1 : Math.max(-1, maxFiles)
   const accept = inputProps?.accept ?? '.pdf, application/pdf'
-  const filesRef = useRef(files)
 
-  const isUploading = (id: string) => !filesRef.current.some((file) => file.id === id)
+  const isUploading = (id: string) => !!files.find((file) => file.id === id)?.isNew
   const { isBlob } = useFormFileVerify({
     files,
     enable: withFilesPreview && isViewMode,
@@ -116,6 +115,7 @@ export const useFormFileHandle = (props: FileFieldProps) => {
         type: file.type,
         name: file.name,
         id: crypto.randomUUID(),
+        isNew: true,
       }))
 
       // Include previous value
@@ -141,10 +141,10 @@ export const useFormFileHandle = (props: FileFieldProps) => {
       })
 
       try {
-        const filesFromCallback = await Promise.resolve(onUploadFile?.([...files, ...updatedFiles]))
-        const updatedFilesCallback = (filesFromCallback as typeof updatedFiles) ?? updatedFiles
+        const asd = [...files, ...updatedFiles].map(({ isNew: _, ...rest }) => ({ ...rest }))
+        const callbackFiles = await Promise.resolve(onUploadFile?.(asd) ?? asd)
+        const updatedFilesCallback = (callbackFiles as typeof updatedFiles) ?? updatedFiles
 
-        filesRef.current = updatedFilesCallback
         field.handleChange(updatedFilesCallback)
       } catch (e) {
         toast.error(`Error during "handleChange": ` + createResponseError(e).error?.message)
@@ -189,7 +189,6 @@ export const useFormFileHandle = (props: FileFieldProps) => {
     files,
     accept,
     maxLength,
-    filesRef,
     isBlob,
     handleChange,
     handleRemove,

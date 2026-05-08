@@ -299,16 +299,21 @@ export default function Page() {
                 withFilesPreview: true,
                 renderPreviewToolbar: (props) => <FieldPreviewToolbar {...props} />,
                 renderPreviewVideo: (url, ref) => <VideoDefault ref={ref} src={url} controls />,
-                onUploadFile: async (config) => {
-                  await new Promise((res) => setTimeout(res, 3000))
-
-                  return config.map(({ url, ...rest }, index) => ({
-                    // url: "http://minio-api"
-                    // path: "temp/5fs392983e"
-                    ...rest,
-                    url: url || `http://minio-api-badiklat/some-path-${index + 1}`,
-                  }))
+                onUploadFile: (config) => {
+                  console.log(config)
+                  return config
                 },
+                // onUploadFile: async (config) => {
+                //   await new Promise((res) => setTimeout(res, 3000))
+
+                //   return config
+                //   // return config.map(({ url, ...rest }, index) => ({
+                //   //   // url: "http://minio-api"
+                //   //   // path: "temp/5fs392983e"
+                //   //   ...rest,
+                //   //   url: url || `http://minio-api-badiklat/some-path-${index + 1}`,
+                //   // }))
+                // },
                 inputProps: {
                   accept: 'video/*,image/*',
                   multiple: true,

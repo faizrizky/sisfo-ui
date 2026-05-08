@@ -19,6 +19,7 @@ export interface FieldFileOption {
   id: string
   type?: string
   file?: File
+  isNew?: boolean
 }
 
 export interface BaseFieldConfig {
