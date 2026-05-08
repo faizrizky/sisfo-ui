@@ -47,13 +47,13 @@ export default function Page() {
   // Form
   const form = useForm({
     defaultValues: { ...data },
-    // validators: {
-    //   onSubmitAsync: updateStudentSchema,
-    // },
-    // onSubmit: async ({ value }) => {
-    //   await new Promise((resolve) => setTimeout(resolve, 200))
-    //   console.log(value)
-    // },
+    validators: {
+      onSubmitAsync: updateStudentSchema,
+    },
+    onSubmit: async ({ value }) => {
+      await new Promise((resolve) => setTimeout(resolve, 200))
+      console.log(value)
+    },
   })
 
   const { kindId } = useStore(form.store, (store) => ({

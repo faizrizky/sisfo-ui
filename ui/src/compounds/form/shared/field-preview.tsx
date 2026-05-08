@@ -66,7 +66,7 @@ export const FieldPreview: React.FC<FieldPreviewProps> = ({
   )
 }
 
-export const FieldPreviewToolbar: React.FC<Required<FieldFileOption>> = (file) => {
+export const FieldPreviewToolbar: React.FC<FieldFileOption> = (file) => {
   return (
     <div className='bg-secondary flex w-full flex-col justify-end border-t p-2'>
       <Link
@@ -77,18 +77,19 @@ export const FieldPreviewToolbar: React.FC<Required<FieldFileOption>> = (file) =
       >
         {file.name}
       </Link>
-      <span className='text-xs opacity-70'>{file.type.split('/')[1].toUpperCase()}</span>
+      <span className='text-xs opacity-70'>{file.type?.split('/')[1].toUpperCase()}</span>
     </div>
   )
 }
 
-export const FieldPreviewContent: React.FC<Required<FieldFileOption> & CustomFileField> = ({
+export const FieldPreviewContent: React.FC<FieldFileOption & CustomFileField> = ({
   renderPreviewVideo,
   renderPreviewToolbar,
   ...file
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const imageRef = useRef<HTMLImageElement | null>(null)
+  const fileType = file.type ?? ''
 
   useEffect(() => {
     if (!imageRef.current && !videoRef.current) return
@@ -120,9 +121,9 @@ export const FieldPreviewContent: React.FC<Required<FieldFileOption> & CustomFil
           '*:h-full *:w-full *:object-contain'
         )}
       >
-        {file.type.startsWith('image') ? (
+        {fileType.startsWith('image') ? (
           <img ref={imageRef} data-src={file.url} />
-        ) : file.type.startsWith('video') ? (
+        ) : fileType.startsWith('video') ? (
           (renderPreviewVideo?.(file.url, videoRef) ?? (
             <video ref={videoRef} data-src={file.url} controls />
           ))

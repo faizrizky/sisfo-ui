@@ -111,6 +111,7 @@ export const useFormFileHandle = (props: FileFieldProps) => {
 
       const validFiles = validatedFiles.filter(({ valid }) => !!valid).map(({ file }) => file)
       const updatedFiles = validFiles.slice(0, maxFiles).map((file) => ({
+        file,
         url: URL.createObjectURL(file),
         type: file.type,
         name: file.name,
