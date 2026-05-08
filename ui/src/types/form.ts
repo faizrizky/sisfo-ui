@@ -51,6 +51,8 @@ export type FileFieldConfig = BaseFieldConfig & {
   inputProps?: Omit<React.ComponentPropsWithoutRef<'input'>, 'type' | 'name'>
   buttonProps?: Omit<ButtonProps, 'type'>
   withFilesPreview?: boolean
+  renderPreviewToolbar?: (props: Required<FieldFileOption>) => React.ReactNode
+  renderPreviewVideo?: (value: string, ref: React.Ref<HTMLVideoElement>) => React.ReactNode
 }
 
 export type TextareaFieldConfig = BaseFieldConfig & {

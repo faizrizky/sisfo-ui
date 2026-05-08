@@ -4,7 +4,13 @@ import type { InferType } from 'yup'
 import type { FieldOption } from '@sisfo-remake/ui/types'
 import { useState } from 'react'
 import { useForm, useStore } from '@tanstack/react-form'
-import { FormField, Container, Modal } from '@sisfo-remake/ui/src'
+import {
+  FormField,
+  Container,
+  Modal,
+  VideoDefault,
+  FieldPreviewToolbar,
+} from '@sisfo-remake/ui/src'
 import { Badge } from '@sisfo-remake/ui'
 import { updateStudentSchema } from '@/feat/student/schema'
 import { default as dummy } from '@/dummy.json'
@@ -41,13 +47,13 @@ export default function Page() {
   // Form
   const form = useForm({
     defaultValues: { ...data },
-    validators: {
-      onSubmitAsync: updateStudentSchema,
-    },
-    onSubmit: async ({ value }) => {
-      await new Promise((resolve) => setTimeout(resolve, 200))
-      console.log(value)
-    },
+    // validators: {
+    //   onSubmitAsync: updateStudentSchema,
+    // },
+    // onSubmit: async ({ value }) => {
+    //   await new Promise((resolve) => setTimeout(resolve, 200))
+    //   console.log(value)
+    // },
   })
 
   const { kindId } = useStore(form.store, (store) => ({
@@ -291,6 +297,8 @@ export default function Page() {
                 label: 'Media',
                 required: true,
                 withFilesPreview: true,
+                renderPreviewToolbar: (props) => <FieldPreviewToolbar {...props} />,
+                renderPreviewVideo: (url, ref) => <VideoDefault ref={ref} src={url} controls />,
                 onUploadFile: async (config) => {
                   await new Promise((res) => setTimeout(res, 3000))
 

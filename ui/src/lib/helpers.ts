@@ -79,4 +79,29 @@ function filterByQuery<T extends FieldOption>(query: string, array: T[]) {
   })
 }
 
-export { filterByQuery, createPagination, collectOpenAccordions }
+function formatDuration(duration: number): string {
+  const totalSeconds = Math.floor(duration)
+  const hours = Math.floor(totalSeconds / 3600)
+  const minutes = Math.floor((totalSeconds % 3600) / 60)
+  const seconds = totalSeconds % 60
+  const pad = (num: number) => String(num).padStart(2, '0')
+
+  if (hours > 0) return `${hours}:${pad(minutes)}:${pad(seconds)}`
+  return `${pad(minutes)}:${pad(seconds)}`
+}
+
+function toggleVideoState(video: HTMLVideoElement | null, state?: 'pause' | 'play') {
+  if (!video) return
+
+  const isPlaying = !video.paused && !video.ended && video.readyState > 2
+  const action = state ?? (isPlaying ? 'pause' : 'play')
+
+  if (action !== 'play') {
+    return video.pause()
+  }
+
+  // Catch autoplay blocks
+  video.play().catch((e) => console.log(e))
+}
+
+export { filterByQuery, createPagination, collectOpenAccordions, toggleVideoState, formatDuration }

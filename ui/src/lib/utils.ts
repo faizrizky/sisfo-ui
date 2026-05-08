@@ -247,7 +247,7 @@ function isMimeAccepted(file: FileTypeResult, accept = '') {
 
 async function getMediaType(url: string) {
   try {
-    const response = await fetch(url, { method: 'HEAD' })
+    const response = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-0' } })
     const contentType = response.headers.get('Content-Type')
 
     if (!contentType) return 'error'
