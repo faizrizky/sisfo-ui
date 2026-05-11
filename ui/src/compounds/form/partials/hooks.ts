@@ -141,11 +141,10 @@ export const useFormFileHandle = (props: FileFieldProps) => {
       })
 
       try {
-        const asd = [...files, ...updatedFiles].map(({ isNew: _, ...rest }) => ({ ...rest }))
-        const callbackFiles = await Promise.resolve(onUploadFile?.(asd) ?? asd)
-        const updatedFilesCallback = (callbackFiles as typeof updatedFiles) ?? updatedFiles
+        const newFiles = [...files, ...updatedFiles].map(({ isNew: _, ...rest }) => ({ ...rest }))
+        const callbackFiles = await Promise.resolve(onUploadFile?.(newFiles) ?? newFiles)
 
-        field.handleChange(updatedFilesCallback)
+        field.handleChange(callbackFiles ?? updatedFiles)
       } catch (e) {
         toast.error(`Error during "handleChange": ` + createResponseError(e).error?.message)
       }
