@@ -41,6 +41,8 @@ export const FormTable: React.FC<FormTableProps> = ({
     [fields]
   )
 
+  const filteredFields = fields.filter((field) => !field.hide)
+
   return (
     <form.Field name={tableName} mode='array'>
       {(field) => {
@@ -59,7 +61,7 @@ export const FormTable: React.FC<FormTableProps> = ({
               <TableHeader>
                 <TableRow className='bg-secondary'>
                   <TableHead className={TABLE_STYLES.NUMBER_COLUMN}>No.</TableHead>
-                  {fields.map((fieldConfig) => (
+                  {filteredFields.map((fieldConfig) => (
                     <TableHead
                       key={fieldConfig.name}
                       className={cn(TABLE_STYLES.CELL_MIN_WIDTH, 'pl-0')}
@@ -77,7 +79,7 @@ export const FormTable: React.FC<FormTableProps> = ({
                   <TableRow>
                     <TableCell
                       className='text-center'
-                      colSpan={fields.length + (isEditMode ? 2 : 1)}
+                      colSpan={filteredFields.length + (isEditMode ? 2 : 1)}
                     >
                       {FORM_CONSTANTS.EMPTY_STATE_TEXT}
                     </TableCell>
@@ -90,7 +92,7 @@ export const FormTable: React.FC<FormTableProps> = ({
                           {rowIndex + 1}
                         </div>
                       </TableCell>
-                      {fields.map((fieldConfig) => (
+                      {filteredFields.map((fieldConfig) => (
                         <TableCell
                           key={fieldConfig.name}
                           className={cn(
