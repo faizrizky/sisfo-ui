@@ -170,7 +170,13 @@ function VideoDefault({
 
   return (
     <VideoControls show={!!controls && !useNativeControls} video={video}>
-      <video {...props} data-src={src} ref={videoRef} controls={useNativeControls} />
+      <video
+        {...props}
+        data-src={src}
+        ref={videoRef}
+        controls={useNativeControls}
+        className={cn('max-h-full max-w-full', props.className)}
+      />
     </VideoControls>
   )
 }

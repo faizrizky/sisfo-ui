@@ -3,6 +3,7 @@ import type { FileFieldProps } from '~/compounds/form/field/file-field'
 import type { AnyFormApi } from '@tanstack/react-form'
 import { useMemo } from 'react'
 import { fileTypeFromBlob } from 'file-type'
+import { uuid } from '@tanstack/react-form'
 import { createResponseError, getMediaType, isMimeAccepted } from '~/lib/utils'
 import { useFirstRender } from '~/hooks'
 import { toast } from '~/components/sonner'
@@ -114,7 +115,7 @@ export const useFormFileHandle = (props: FileFieldProps) => {
         url: URL.createObjectURL(file),
         type: file.type,
         name: file.name,
-        id: crypto.randomUUID(),
+        id: uuid(),
         isNew: true,
       }))
 

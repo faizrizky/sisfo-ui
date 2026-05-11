@@ -115,12 +115,7 @@ export const FieldPreviewContent: React.FC<FieldFileOption & CustomFileField> = 
 
   return (
     <div className='flex flex-col overflow-hidden rounded-md'>
-      <div
-        className={cn(
-          'relative aspect-video w-full grow bg-black',
-          '*:h-full *:w-full *:object-contain'
-        )}
-      >
+      <div className='relative h-0 w-full grow bg-black pt-[56.25%] *:top-0 *:not-[svg]:absolute *:not-[svg]:left-0 *:not-[svg]:h-full *:not-[svg]:w-full *:not-[svg]:object-contain'>
         {fileType.startsWith('image') ? (
           <img ref={imageRef} data-src={file.url} />
         ) : fileType.startsWith('video') ? (
@@ -128,7 +123,9 @@ export const FieldPreviewContent: React.FC<FieldFileOption & CustomFileField> = 
             <video ref={videoRef} data-src={file.url} controls />
           ))
         ) : (
-          <File size={72} strokeWidth={0.5} fill='currentColor' stroke='white' />
+          <div className='absolute inset-0 flex items-center justify-center'>
+            <File size={72} strokeWidth={0.5} fill='currentColor' stroke='white' />
+          </div>
         )}
       </div>
       {renderPreviewToolbar?.(file)}

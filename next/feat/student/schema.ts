@@ -70,7 +70,7 @@ export const updateStudentSchema = yup.object().shape({
       {
         id: '2',
         name: 'another-video',
-        url: 'https://videos.pexels.com/video-files/12363703/12363703-uhd_2560_1440_24fps.mp4',
+        url: 'https://videos.pexels.com/video-files/31913417/13593828_1440_2560_32fps.mp4',
       },
     ]),
   stackId: yup.string().optional().default('1'),
