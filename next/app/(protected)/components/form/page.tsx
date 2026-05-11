@@ -4,7 +4,13 @@ import type { InferType } from 'yup'
 import type { FieldOption } from '@sisfo-remake/ui/types'
 import { useState } from 'react'
 import { useForm, useStore } from '@tanstack/react-form'
-import { FormField, Container, Modal } from '@sisfo-remake/ui/src'
+import {
+  FormField,
+  Container,
+  Modal,
+  VideoDefault,
+  FieldPreviewToolbar,
+} from '@sisfo-remake/ui/src'
 import { Badge } from '@sisfo-remake/ui'
 import { updateStudentSchema } from '@/feat/student/schema'
 import { default as dummy } from '@/dummy.json'
@@ -291,15 +297,13 @@ export default function Page() {
                 label: 'Media',
                 required: true,
                 withFilesPreview: true,
+                renderPreviewToolbar: (props) => <FieldPreviewToolbar {...props} />,
+                renderPreviewVideo: (url, ref) => <VideoDefault ref={ref} src={url} controls />,
                 onUploadFile: async (config) => {
                   await new Promise((res) => setTimeout(res, 3000))
 
-                  return config.map(({ url, ...rest }, index) => ({
-                    // url: "http://minio-api"
-                    // path: "temp/5fs392983e"
-                    ...rest,
-                    url: url || `http://minio-api-badiklat/some-path-${index + 1}`,
-                  }))
+                  console.log(config)
+                  return config
                 },
                 inputProps: {
                   accept: 'video/*,image/*',

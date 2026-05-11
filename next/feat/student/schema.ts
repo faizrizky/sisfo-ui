@@ -64,10 +64,14 @@ export const updateStudentSchema = yup.object().shape({
       })
     )
     .default([
-      { id: '4', name: 'example-pdf', url: '/example-pdf.pdf' },
-      { id: '3', name: 'example-image', url: '/example-image.png' },
-      { id: '1', name: 'example-video', url: '/example-video.mov' },
-      { id: '2', name: 'another-video', url: '/example-video.mov' },
+      // { id: '4', name: 'example-pdf', url: '/example-pdf.pdf' },
+      // { id: '3', name: 'example-image', url: '/example-image.png' },
+      // { id: '1', name: 'example-video', url: '/example-video.mov' },
+      {
+        id: '2',
+        name: 'another-video',
+        url: 'https://videos.pexels.com/video-files/12363703/12363703-uhd_2560_1440_24fps.mp4',
+      },
     ]),
   stackId: yup.string().optional().default('1'),
   kindId: yup.string().optional().default(''),

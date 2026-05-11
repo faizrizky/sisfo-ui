@@ -35,6 +35,8 @@ export const FileField: React.FC<FileFieldProps> = (props) => {
     placeholder,
     buttonProps,
     withFilesPreview,
+    renderPreviewToolbar,
+    renderPreviewVideo,
     isUploading,
     handleChange,
     handleRemove,
@@ -44,9 +46,15 @@ export const FileField: React.FC<FileFieldProps> = (props) => {
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>
       <FieldContent
         isViewMode={isViewMode}
-        value={<FieldPreview hide={!withFilesPreview} files={files} />}
         name={field.name}
-        className='flex flex-col'
+        value={
+          <FieldPreview
+            hide={!withFilesPreview}
+            files={files}
+            renderPreviewToolbar={renderPreviewToolbar}
+            renderPreviewVideo={renderPreviewVideo}
+          />
+        }
       >
         <div className='relative flex min-h-50 items-center justify-center p-5'>
           <div className='mx-auto text-center'>

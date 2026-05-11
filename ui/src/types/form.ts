@@ -18,6 +18,8 @@ export interface FieldFileOption {
   name: string
   id: string
   type?: string
+  file?: File
+  isNew?: boolean
 }
 
 export interface BaseFieldConfig {
@@ -51,6 +53,8 @@ export type FileFieldConfig = BaseFieldConfig & {
   inputProps?: Omit<React.ComponentPropsWithoutRef<'input'>, 'type' | 'name'>
   buttonProps?: Omit<ButtonProps, 'type'>
   withFilesPreview?: boolean
+  renderPreviewToolbar?: (props: FieldFileOption) => React.ReactNode
+  renderPreviewVideo?: (value: string, ref: React.Ref<HTMLVideoElement>) => React.ReactNode
 }
 
 export type TextareaFieldConfig = BaseFieldConfig & {

@@ -1,21 +1,39 @@
 'use client'
 
-import type { FieldFileOption } from '~/types'
+import type { FieldFileOption, FileFieldConfig } from '~/types'
 import { useEffect, useRef } from 'react'
 import { default as Link } from 'next/link'
 import { File, Loader } from 'lucide-react'
+import { cn } from '~/lib/utils'
 
-export const FieldPreview: React.FC<{ hide?: boolean; files: FieldFileOption[] }> = ({
+type CustomFileField = Pick<FileFieldConfig, 'renderPreviewVideo' | 'renderPreviewToolbar'>
+
+export interface FieldPreviewProps extends CustomFileField {
+  files: FieldFileOption[]
+  hide?: boolean
+}
+
+export const FieldPreview: React.FC<FieldPreviewProps> = ({
   files,
   hide = false,
+  renderPreviewToolbar,
+  renderPreviewVideo,
 }) => {
   if (!files.length) return '-'
 
   return (
     <div
-      className='grid auto-cols-(--auto-column) grid-flow-col grid-rows-1 gap-4 overflow-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+      className={cn(
+        hide
+          ? 'flex flex-col'
+          : 'grid auto-cols-(--auto-column) grid-flow-col grid-rows-1 gap-4 overflow-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+      )}
       style={
-        { '--auto-column': files.length > 1 ? `min(90%,374px)` : '100%' } as React.CSSProperties
+        hide
+          ? void 0
+          : ({
+              '--auto-column': files.length > 1 ? `min(max(90%, 202.5px),374px)` : '100%',
+            } as React.CSSProperties)
       }
     >
       {hide
@@ -35,18 +53,48 @@ export const FieldPreview: React.FC<{ hide?: boolean; files: FieldFileOption[] }
                 <Loader className='animate-spin opacity-40' />
               </div>
             ) : (
-              <FieldPreviewContent {...file} key={file.id} type={file.type} />
+              <FieldPreviewContent
+                {...file}
+                key={file.id}
+                type={file.type}
+                renderPreviewVideo={renderPreviewVideo}
+                renderPreviewToolbar={renderPreviewToolbar}
+              />
             )
           )}
     </div>
   )
 }
 
-export const FieldPreviewContent: React.FC<Required<FieldFileOption>> = (file) => {
+export const FieldPreviewToolbar: React.FC<FieldFileOption> = (file) => {
+  return (
+    <div className='bg-secondary flex w-full flex-col justify-end border-t p-2'>
+      <Link
+        href={file.url}
+        target='_blank'
+        className='w-[90%] overflow-hidden text-ellipsis whitespace-nowrap text-blue-600'
+        dir='rtl'
+      >
+        {file.name}
+      </Link>
+      <span className='text-xs opacity-70'>{file.type?.split('/')[1].toUpperCase()}</span>
+    </div>
+  )
+}
+
+export const FieldPreviewContent: React.FC<FieldFileOption & CustomFileField> = ({
+  renderPreviewVideo,
+  renderPreviewToolbar,
+  ...file
+}) => {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const imageRef = useRef<HTMLImageElement | null>(null)
+  const fileType = file.type ?? ''
 
   useEffect(() => {
+    if (!imageRef.current && !videoRef.current) return
+
+    const refTarget = imageRef.current ?? videoRef.current
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -58,8 +106,6 @@ export const FieldPreviewContent: React.FC<Required<FieldFileOption>> = (file) =
       })
     })
 
-    const refTarget = imageRef.current ?? videoRef.current
-
     if (refTarget) {
       observer.observe(refTarget)
 
@@ -68,27 +114,24 @@ export const FieldPreviewContent: React.FC<Required<FieldFileOption>> = (file) =
   }, [])
 
   return (
-    <div className='relative flex flex-col overflow-hidden rounded-md'>
-      {file.type.startsWith('image') ? (
-        <img ref={imageRef} data-src={file.url} className='aspect-video bg-black' />
-      ) : file.type.startsWith('video') ? (
-        <video ref={videoRef} data-src={file.url} className='aspect-video bg-black' controls />
-      ) : (
-        <div className='flex aspect-video w-full grow items-center justify-center bg-black p-4'>
+    <div className='flex flex-col overflow-hidden rounded-md'>
+      <div
+        className={cn(
+          'relative aspect-video w-full grow bg-black',
+          '*:h-full *:w-full *:object-contain'
+        )}
+      >
+        {fileType.startsWith('image') ? (
+          <img ref={imageRef} data-src={file.url} />
+        ) : fileType.startsWith('video') ? (
+          (renderPreviewVideo?.(file.url, videoRef) ?? (
+            <video ref={videoRef} data-src={file.url} controls />
+          ))
+        ) : (
           <File size={72} strokeWidth={0.5} fill='currentColor' stroke='white' />
-        </div>
-      )}
-      <div className='bg-secondary flex w-full flex-col justify-end border-t p-2'>
-        <Link
-          href={file.url}
-          target='_blank'
-          className='w-[90%] overflow-hidden text-ellipsis whitespace-nowrap text-blue-600'
-          dir='rtl'
-        >
-          {file.name}
-        </Link>
-        <span className='text-xs opacity-70'>{file.type.split('/')[1].toUpperCase()}</span>
+        )}
       </div>
+      {renderPreviewToolbar?.(file)}
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import type { FieldFileOption, FormFieldProps } from '~/types/form'
 import type { FileFieldProps } from '~/compounds/form/field/file-field'
 import type { AnyFormApi } from '@tanstack/react-form'
-import { useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 import { fileTypeFromBlob } from 'file-type'
 import { createResponseError, getMediaType, isMimeAccepted } from '~/lib/utils'
 import { useFirstRender } from '~/hooks'
@@ -66,11 +66,10 @@ export const useFormFileHandle = (props: FileFieldProps) => {
     ...rest
   } = props
   const files = (field.state.value ?? []) as FieldFileOption[]
-  const maxLength = !inputProps?.multiple ? 1 : Math.max(-1, maxFiles)
+  const maxLength = !inputProps?.multiple ? 1 : Math.max(2, maxFiles)
   const accept = inputProps?.accept ?? '.pdf, application/pdf'
-  const filesRef = useRef(files)
 
-  const isUploading = (id: string) => !filesRef.current.some((file) => file.id === id)
+  const isUploading = (id: string) => !!files.find((file) => file.id === id)?.isNew
   const { isBlob } = useFormFileVerify({
     files,
     enable: withFilesPreview && isViewMode,
@@ -111,14 +110,18 @@ export const useFormFileHandle = (props: FileFieldProps) => {
 
       const validFiles = validatedFiles.filter(({ valid }) => !!valid).map(({ file }) => file)
       const updatedFiles = validFiles.slice(0, maxFiles).map((file) => ({
+        file,
         url: URL.createObjectURL(file),
         type: file.type,
         name: file.name,
         id: crypto.randomUUID(),
+        isNew: true,
       }))
 
       // Include previous value
-      field.handleChange((prev: FieldFileOption[]) => [...prev, ...updatedFiles])
+      field.handleChange((prev: FieldFileOption[]) =>
+        maxLength === 1 ? updatedFiles : [...prev, ...updatedFiles]
+      )
 
       // Show max files length
       if (validFiles.slice(maxLength).length) {
@@ -140,11 +143,11 @@ export const useFormFileHandle = (props: FileFieldProps) => {
       })
 
       try {
-        const filesFromCallback = await Promise.resolve(onUploadFile?.([...files, ...updatedFiles]))
-        const updatedFilesCallback = (filesFromCallback as typeof updatedFiles) ?? updatedFiles
+        const includedFiles = maxLength === 1 ? updatedFiles : [...files, ...updatedFiles]
+        const newFiles = includedFiles.map(({ isNew: _, ...rest }) => ({ ...rest }))
+        const callbackFiles = await Promise.resolve(onUploadFile?.(newFiles) ?? newFiles)
 
-        filesRef.current = updatedFilesCallback
-        field.handleChange(updatedFilesCallback)
+        field.handleChange(callbackFiles ?? updatedFiles)
       } catch (e) {
         toast.error(`Error during "handleChange": ` + createResponseError(e).error?.message)
       }
@@ -188,7 +191,6 @@ export const useFormFileHandle = (props: FileFieldProps) => {
     files,
     accept,
     maxLength,
-    filesRef,
     isBlob,
     handleChange,
     handleRemove,
