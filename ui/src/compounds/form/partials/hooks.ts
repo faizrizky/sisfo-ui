@@ -66,7 +66,7 @@ export const useFormFileHandle = (props: FileFieldProps) => {
     ...rest
   } = props
   const files = (field.state.value ?? []) as FieldFileOption[]
-  const maxLength = !inputProps?.multiple ? 1 : Math.max(-1, maxFiles)
+  const maxLength = !inputProps?.multiple ? 1 : Math.max(2, maxFiles)
   const accept = inputProps?.accept ?? '.pdf, application/pdf'
 
   const isUploading = (id: string) => !!files.find((file) => file.id === id)?.isNew
@@ -119,7 +119,9 @@ export const useFormFileHandle = (props: FileFieldProps) => {
       }))
 
       // Include previous value
-      field.handleChange((prev: FieldFileOption[]) => [...prev, ...updatedFiles])
+      field.handleChange((prev: FieldFileOption[]) =>
+        maxLength === 1 ? updatedFiles : [...prev, ...updatedFiles]
+      )
 
       // Show max files length
       if (validFiles.slice(maxLength).length) {
@@ -141,7 +143,8 @@ export const useFormFileHandle = (props: FileFieldProps) => {
       })
 
       try {
-        const newFiles = [...files, ...updatedFiles].map(({ isNew: _, ...rest }) => ({ ...rest }))
+        const includedFiles = maxLength === 1 ? updatedFiles : [...files, ...updatedFiles]
+        const newFiles = includedFiles.map(({ isNew: _, ...rest }) => ({ ...rest }))
         const callbackFiles = await Promise.resolve(onUploadFile?.(newFiles) ?? newFiles)
 
         field.handleChange(callbackFiles ?? updatedFiles)
