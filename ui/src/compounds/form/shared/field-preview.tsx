@@ -2,7 +2,6 @@
 
 import type { FieldFileOption, FileFieldConfig } from '~/types'
 import { useEffect, useRef } from 'react'
-import { default as Link } from 'next/link'
 import { File, Loader } from 'lucide-react'
 import { cn } from '~/lib/utils'
 
@@ -38,14 +37,13 @@ export const FieldPreview: React.FC<FieldPreviewProps> = ({
     >
       {hide
         ? files.map((file) => (
-            <Link
+            <FieldPreviewLink
               key={file.id}
               href={file.url}
-              target='_blank'
-              className='text-primary w-fit underline hover:opacity-60'
+              className='text-primary w-fit whitespace-normal hover:underline'
             >
               {file.name}
-            </Link>
+            </FieldPreviewLink>
           ))
         : files.map((file) =>
             !file.type ? (
@@ -69,14 +67,9 @@ export const FieldPreview: React.FC<FieldPreviewProps> = ({
 export const FieldPreviewToolbar: React.FC<FieldFileOption> = (file) => {
   return (
     <div className='bg-secondary flex w-full flex-col justify-end border-t p-2'>
-      <Link
-        href={file.url}
-        target='_blank'
-        className='w-[90%] overflow-hidden text-ellipsis whitespace-nowrap text-blue-600'
-        dir='rtl'
-      >
+      <FieldPreviewLink href={file.url} className='text-primary w-fit hover:underline'>
         {file.name}
-      </Link>
+      </FieldPreviewLink>
       <span className='text-xs opacity-70'>{file.type?.split('/')[1].toUpperCase()}</span>
     </div>
   )
@@ -130,5 +123,20 @@ export const FieldPreviewContent: React.FC<FieldFileOption & CustomFileField> = 
       </div>
       {renderPreviewToolbar?.(file)}
     </div>
+  )
+}
+
+export const FieldPreviewLink: React.FC<React.ComponentProps<'a'>> = ({
+  target = '_blank',
+  rel = 'noopener noreferrer',
+  ...props
+}) => {
+  return (
+    <a
+      {...props}
+      target={target}
+      rel={rel}
+      className={cn('max-w-full truncate', props.className)}
+    />
   )
 }

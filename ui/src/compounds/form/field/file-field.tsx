@@ -1,11 +1,10 @@
 'use client'
 
 import type { BaseFieldComponentProps, FileFieldConfig } from '~/types/form'
-import { default as Link } from 'next/link'
 import { Loader, X } from 'lucide-react'
 import { cn } from '~/lib/utils'
 import { FieldWrapper } from '~/compounds/form/shared/field-wrapper'
-import { FieldPreview } from '~/compounds/form/shared/field-preview'
+import { FieldPreview, FieldPreviewLink } from '~/compounds/form/shared/field-preview'
 import { FieldFeedback } from '~/compounds/form/shared/field-feedback'
 import { FieldContent } from '~/compounds/form/shared/field-content'
 import { useFormFileHandle } from '~/compounds/form/partials/hooks'
@@ -94,16 +93,12 @@ export const FileField: React.FC<FileFieldProps> = (props) => {
         </div>
         {files.map(({ id, type, url, name }) => (
           <Alert key={id} className={cn('bg-muted', !url && 'animate-pulse')}>
-            <AlertTitle
-              className='relative line-clamp-none overflow-hidden pr-9 text-ellipsis whitespace-nowrap'
-              dir='rtl'
-            >
-              <Link href={url} target='_blank'>
-                {name}
-              </Link>
-              <button
-                type='button'
-                className='absolute top-0 right-0'
+            <AlertTitle className='relative flex justify-between gap-4'>
+              <FieldPreviewLink href={url}>{name}</FieldPreviewLink>
+              <Button
+                size='icon'
+                className='size-5'
+                variant='ghost'
                 onClick={() => handleRemove({ id, type, url, name })}
               >
                 {isUploading(id) ? (
@@ -111,7 +106,7 @@ export const FileField: React.FC<FileFieldProps> = (props) => {
                 ) : (
                   <X className='text-muted-foreground' size={20} />
                 )}
-              </button>
+              </Button>
             </AlertTitle>
           </Alert>
         ))}

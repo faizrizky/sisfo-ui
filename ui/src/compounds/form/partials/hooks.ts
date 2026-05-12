@@ -1,7 +1,7 @@
 import type { FieldFileOption, FormFieldProps } from '~/types/form'
 import type { FileFieldProps } from '~/compounds/form/field/file-field'
 import type { AnyFormApi } from '@tanstack/react-form'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { fileTypeFromBlob } from 'file-type'
 import { uuid } from '@tanstack/react-form'
 import { createResponseError, getMediaType, isMimeAccepted } from '~/lib/utils'
@@ -48,6 +48,17 @@ export const useFormFileVerify = (config: {
 
     if (enable) validateFilesFromHead()
   })
+
+  // Revoke during unmounting
+  useEffect(() => {
+    return () => {
+      files.forEach(({ url, isNew, ...value }) => {
+        if ('file' in value && !isNew) {
+          URL.revokeObjectURL(url)
+        }
+      })
+    }
+  }, [files])
 
   return { isBlob }
 }
