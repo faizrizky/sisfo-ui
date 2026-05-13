@@ -19,9 +19,15 @@ function VideoScrubber({ video }: { video: HTMLVideoElement | null }) {
   const { isPlaying, seconds, duration } = useVideoPlayer(video)
   const [localState, setLocalState] = useState(seconds)
   const isPlayedBeforeSeeking = useRef(false)
+  const isTouching = useRef(false)
 
-  // Listen native time update from dom event
-  useEffect(() => setLocalState(seconds), [seconds])
+  // Listen native time update from dom event, will race if you
+  // manually clicking in the slider without stopping the video
+  useEffect(() => {
+    if (!isTouching.current) {
+      setLocalState(seconds)
+    }
+  }, [seconds])
 
   return (
     <>
@@ -36,13 +42,18 @@ function VideoScrubber({ video }: { video: HTMLVideoElement | null }) {
           }}
           max={duration}
           step={0.1}
-          onPointerDown={() => (isPlayedBeforeSeeking.current = isPlaying === true)}
+          onPointerDown={() => {
+            isPlayedBeforeSeeking.current = isPlaying === true
+            isTouching.current = true
+          }}
           onPointerUp={() => {
             if (video) video.currentTime = localState
 
             if (isPlayedBeforeSeeking.current) {
               toggleVideoState(video, 'play')
             }
+
+            isTouching.current = false
           }}
         />
       </div>
