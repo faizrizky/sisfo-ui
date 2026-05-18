@@ -77,6 +77,18 @@ export function TableClient({ data, ...pagination }: Pagination<Student[]>) {
               { value: '2', label: 'Moderator' },
             ],
           },
+          {
+            type: 'select',
+            key: 'status',
+            select: {
+              placeholder: 'Pilih status',
+            },
+            title: 'Status',
+            items: [
+              { value: '1', label: 'Aktif' },
+              { value: '2', label: 'Tidak Aktif' },
+            ],
+          },
         ],
       }}
       exports={{

@@ -14,6 +14,14 @@ import { DEBOUNCED_MS } from '~/constants'
 import { DatePicker } from '~/compounds/picker/date-picker'
 import { Tooltip, TooltipContent, TooltipTrigger } from '~/components/tooltip'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '~/components/table'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '~/components/select'
 import { Popover, PopoverContent, PopoverTrigger } from '~/components/popover'
 import { Input } from '~/components/input'
 import { Icon } from '~/components/icon'
@@ -209,6 +217,13 @@ type TableViewOptionsFilterGroup =
       type?: 'combobox'
       items: { value: string; label: string }[]
       combobox?: Partial<React.ComponentProps<typeof Combobox>>
+    })
+
+  // SELECT
+  | (TableViewOptionsFilterGroupBase & {
+      type: 'select'
+      items: { value: string; label: string }[]
+      select: Partial<React.ComponentProps<typeof Select>> & { placeholder?: string }
     })
 
   // CALENDAR
@@ -550,6 +565,40 @@ function TableViewFilterResolver(
           })
         }
       />
+    )
+  }
+
+  if (type === 'select') {
+    const { select, items } = props
+    const { placeholder = 'Pilih' } = select
+    return (
+      <Select
+        {...without({ ...select }, ['placeholder'])}
+        value={searchParams.get(key) ?? ''}
+        onValueChange={
+          select?.onValueChange ??
+          ((value) => {
+            const payload = without({ ...Object.fromEntries(searchParams), [key]: value }, [
+              pageKey,
+            ])
+
+            router.push(qstring(pathname, !value ? without(payload, [key]) : payload), {
+              scroll,
+            })
+          })
+        }
+      >
+        <SelectTrigger className='w-full'>
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            {items.map((item) => (
+              <SelectItem value={item.value}>{item.label}</SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
     )
   }
 
