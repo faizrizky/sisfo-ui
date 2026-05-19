@@ -223,7 +223,7 @@ type TableViewOptionsFilterGroup =
   | (TableViewOptionsFilterGroupBase & {
       type: 'select'
       items: { value: string; label: string }[]
-      select: Partial<React.ComponentProps<typeof Select>> & { placeholder?: string }
+      select?: Partial<React.ComponentProps<typeof Select>> & { placeholder?: string }
     })
 
   // CALENDAR
@@ -569,12 +569,12 @@ function TableViewFilterResolver(
   }
 
   if (type === 'select') {
-    const { select, items } = props
-    const { placeholder = 'Pilih' } = select
+    const { select, items, placeholder } = props
+    // const { placeholder = 'Pilih' } = select
     return (
       <Select
         {...without({ ...select }, ['placeholder'])}
-        value={searchParams.get(key) ?? ''}
+        value={select?.value ?? searchParams.get(key) ?? ''}
         onValueChange={
           select?.onValueChange ??
           ((value) => {
@@ -589,12 +589,14 @@ function TableViewFilterResolver(
         }
       >
         <SelectTrigger className='w-full'>
-          <SelectValue placeholder={placeholder} />
+          <SelectValue placeholder={placeholder?.select ?? 'Pilih'} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            {items.map((item) => (
-              <SelectItem value={item.value}>{item.label}</SelectItem>
+            {items.map((item, key) => (
+              <SelectItem key={key} value={item.value}>
+                {item.label}
+              </SelectItem>
             ))}
           </SelectGroup>
         </SelectContent>
