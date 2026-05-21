@@ -592,8 +592,8 @@ function TableViewFilterResolver(
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            {items.map((item, key) => (
-              <SelectItem key={key} value={item.value}>
+            {items.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
                 {item.label}
               </SelectItem>
             ))}
