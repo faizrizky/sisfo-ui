@@ -1,6 +1,6 @@
 {
   "name": "sisfo-remake",
-  "version": "0.3.59",
+  "version": "0.3.60",
   "pnpm": {
     "peerDependencyRules": {
       "ignoreMissing": [
