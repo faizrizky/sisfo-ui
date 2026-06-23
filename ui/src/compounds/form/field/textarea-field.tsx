@@ -18,13 +18,14 @@ export const TextareaField: React.FC<TextareaFieldProps> = ({
   required,
   placeholder,
   rows,
+  maxLines = 4,
   textareaProps,
 }) => {
   const value = (field.state.value ?? '') as string
 
   return (
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>
-      <FieldContent isViewMode={isViewMode} value={value} name={field.name}>
+      <FieldContent isViewMode={isViewMode} value={value} name={field.name} maxLines={maxLines}>
         <Textarea
           {...textareaProps}
           id={field.name}

@@ -61,6 +61,7 @@ export type TextareaFieldConfig = BaseFieldConfig & {
   type: 'textarea'
   placeholder?: string
   rows?: number
+  maxLines?: number
   textareaProps?: Omit<React.ComponentProps<'textarea'>, 'name'>
 }
 
@@ -150,4 +151,5 @@ export interface BaseFieldComponentProps {
   isInvalid: boolean
   isViewMode: boolean
   required?: boolean
+  maxLines?: number
 }
