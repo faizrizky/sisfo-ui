@@ -3,7 +3,7 @@ import { cn } from '~/lib/utils'
 import { FORM_CONSTANTS } from '~/constants'
 import { FieldWrapper } from '~/compounds/form/shared/field-wrapper'
 import { FieldFeedback } from '~/compounds/form/shared/field-feedback'
-import { FieldContent } from '~/compounds/form/shared/field-content'
+import { FieldContentTextarea } from '~/compounds/form/shared/field-content-textarea'
 import { Textarea } from '~/components/textarea'
 
 export type TextareaFieldProps = BaseFieldComponentProps &
@@ -25,7 +25,12 @@ export const TextareaField: React.FC<TextareaFieldProps> = ({
 
   return (
     <FieldWrapper fieldName={field.name} label={label} required={required} isViewMode={isViewMode}>
-      <FieldContent isViewMode={isViewMode} value={value} name={field.name} maxLines={maxLines}>
+      <FieldContentTextarea
+        isViewMode={isViewMode}
+        value={value}
+        name={field.name}
+        maxLines={maxLines}
+      >
         <Textarea
           {...textareaProps}
           id={field.name}
@@ -43,7 +48,7 @@ export const TextareaField: React.FC<TextareaFieldProps> = ({
         <FieldFeedback isInvalid={isInvalid} errors={field.state.meta.errors}>
           {description}
         </FieldFeedback>
-      </FieldContent>
+      </FieldContentTextarea>
     </FieldWrapper>
   )
 }
